@@ -846,7 +846,7 @@ func (m *Manager) Alive(targetPort int) bool {
 		m.mu.Unlock()
 		return young
 	}
-	lines, err := sendControlCmd(ctrl, reader, "SIGNAL ACTIVE\r\n") // and it wakes up, in case it was resting
+	lines, err := askControl(ctrl, reader, "SIGNAL ACTIVE\r\n", 4*time.Second) // and it wakes up, in case it was resting
 	m.mu.Unlock()
 	if err != nil || !isControlOK(lines) {
 		return false
@@ -933,7 +933,11 @@ func (m *Manager) watchDescriptor(ctx context.Context, cmd *process, ctrlAddr, a
 }
 
 func sendControlCmd(conn net.Conn, r *bufio.Reader, cmd string) ([]string, error) {
-	_ = conn.SetDeadline(time.Now().Add(10 * time.Second))
+	return askControl(conn, r, cmd, 10*time.Second)
+}
+
+func askControl(conn net.Conn, r *bufio.Reader, cmd string, most time.Duration) ([]string, error) {
+	_ = conn.SetDeadline(time.Now().Add(most))
 	defer conn.SetDeadline(time.Time{})
 	if _, err := conn.Write([]byte(cmd)); err != nil {
 		return nil, err

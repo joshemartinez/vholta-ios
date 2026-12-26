@@ -621,11 +621,13 @@ func (a *App) awake() {
 	if near != nil {
 		near.Reopen()
 	}
-	if set.Tor && !a.tor.Alive(e.Port()) {
-		a.tor.Stop()
-		go a.startTor()
-	}
-	a.addressChanged()
+	go func() { // Tor may take its time to answer, or to end
+		if set.Tor && !a.tor.Alive(e.Port()) {
+			a.tor.Stop()
+			a.startTor()
+		}
+		a.addressChanged()
+	}()
 }
 
 func (a *App) puncher() *netx.Puncher {
