@@ -45,6 +45,7 @@ final class Window: UIWindow {
 final class Scene: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private var last = UIBackgroundTaskIdentifier.invalid
+    private var finish: DispatchWorkItem?
 
     func scene(_ scene: UIScene, willConnectTo _: UISceneSession, options: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
@@ -69,7 +70,12 @@ final class Scene: UIResponder, UIWindowSceneDelegate {
         Main.plan()
         Host.shared.radio.behind(true)
         rest()
-        last = UIApplication.shared.beginBackgroundTask { [weak self] in self?.rest() } // half a minute more, for what is on its way
+        last = UIApplication.shared.beginBackgroundTask { [weak self] in self?.rest() }
+        guard last != .invalid else { return }
+        // Finish pending transfers before iOS has to revoke the background assertion.
+        let task = DispatchWorkItem { [weak self] in self?.rest() }
+        finish = task
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15, execute: task)
     }
 
     func sceneWillEnterForeground(_: UIScene) {
@@ -79,6 +85,8 @@ final class Scene: UIResponder, UIWindowSceneDelegate {
     }
 
     private func rest() {
+        finish?.cancel()
+        finish = nil
         guard last != .invalid else { return }
         UIApplication.shared.endBackgroundTask(last)
         last = .invalid
