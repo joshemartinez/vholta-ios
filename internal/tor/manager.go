@@ -502,6 +502,7 @@ func (m *Manager) revive(session, idx int, lived time.Duration) {
 func (m *Manager) bootstrapWatchdog(ctx context.Context, cmd *process, transport string, idx, total, session int) {
 	ticker := time.NewTicker(3 * time.Second)
 	defer ticker.Stop()
+	last := time.Now().Round(0) // the clock of the wall, which goes on while the system has us frozen
 	for {
 		select {
 		case <-ctx.Done():
@@ -513,6 +514,11 @@ func (m *Manager) bootstrapWatchdog(ctx context.Context, cmd *process, transport
 			m.mu.Unlock()
 			return
 		}
+		now := time.Now().Round(0)
+		if now.Sub(last) > 9*time.Second {
+			m.againLocked()
+		}
+		last = now
 		if m.status.Bootstrapped {
 			m.mu.Unlock()
 			return
@@ -542,6 +548,23 @@ func (m *Manager) bootstrapWatchdog(ctx context.Context, cmd *process, transport
 		_, _ = m.launch(idx+1, session)
 		return
 	}
+}
+
+// againLocked gives Tor its time again: while the system had us frozen, it could not make progress either.
+func (m *Manager) againLocked() {
+	if m.status.Running && !m.status.Bootstrapped {
+		m.attemptStart = time.Now()
+		m.lastProgress = m.attemptStart
+	}
+}
+
+// Woke is for when the system had the app frozen for a while. It tells whether Tor is still there for that
+// port, as Alive does.
+func (m *Manager) Woke(targetPort int) bool {
+	m.mu.Lock()
+	m.againLocked()
+	m.mu.Unlock()
+	return m.Alive(targetPort)
 }
 
 // teardown kills a specific tor process without publishing a "Stopped" status (used between attempts).

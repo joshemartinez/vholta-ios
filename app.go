@@ -622,7 +622,7 @@ func (a *App) awake() {
 		near.Reopen()
 	}
 	go func() { // Tor may take its time to answer, or to end
-		if set.Tor && !a.tor.Alive(e.Port()) {
+		if set.Tor && !a.tor.Woke(e.Port()) {
 			a.tor.Stop()
 			a.startTor()
 		}

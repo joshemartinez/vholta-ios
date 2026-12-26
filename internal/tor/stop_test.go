@@ -104,6 +104,32 @@ func TestStartingTwiceLeavesOne(t *testing.T) {
 	quiet(t, h, 0)
 }
 
+// The system froze the app while Tor was starting: that time is not Tor's fault.
+func TestFrozenWhileStarting(t *testing.T) {
+	h := fakeTor(t)
+	m := NewManager(t.TempDir(), nil)
+	defer m.Stop()
+	if _, err := m.Start(context.Background(), 1234, false, os.Args[0], BridgeConfig{Mode: TransportDirect}); err != nil {
+		t.Fatal(err)
+	}
+	m.mu.Lock()
+	m.attemptStart = m.attemptStart.Add(-20 * time.Minute)
+	m.lastProgress = m.attemptStart
+	m.mu.Unlock()
+	if !m.Woke(1234) {
+		t.Fatal("it was starting and it still is")
+	}
+	m.mu.Lock()
+	if time.Since(m.lastProgress) > time.Minute {
+		t.Error("it would move on to a bridge at once")
+	}
+	m.mu.Unlock()
+	if m.Woke(4321) {
+		t.Fatal("that is another port")
+	}
+	quiet(t, h, 1)
+}
+
 // quiet waits until the number of programs settles.
 func quiet(t *testing.T, h *herd, want int) {
 	t.Helper()

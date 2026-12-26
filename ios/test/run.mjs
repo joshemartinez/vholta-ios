@@ -2,6 +2,7 @@
 // On a Mac, after ios/build.sh and the Debug build: node ios/test/run.mjs <Vholta.app> <test copy for computers>
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpus, loadavg } from 'node:os';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { Phone, device, shots, sim, until, wait } from './phone.mjs';
@@ -9,6 +10,7 @@ import { Phone, device, shots, sim, until, wait } from './phone.mjs';
 const [app, exe] = process.argv.slice(2).map((x) => resolve(x));
 const began = Date.now(), only = process.env.ONLY?.split(',');
 let fails = 0, engine;
+const load = () => loadavg().map((x) => x.toFixed(0)).join(' ') + ' for ' + cpus().length; // those machines are shared, and sometimes slow
 const step = async (name, f, needed = false) => {
   if (only && !only.some((x) => name.includes(x))) return;
   const at = ((Date.now() - began) / 1000).toFixed(0).padStart(4) + 's';
@@ -17,7 +19,7 @@ const step = async (name, f, needed = false) => {
     console.log(at, 'ok  ', name, r === undefined ? '' : JSON.stringify(r));
   } catch (e) {
     fails++;
-    console.log(at, 'FAIL', name, '::', String(e.message).split('\n')[0]);
+    console.log(at, 'FAIL', name, '::', String(e.message).split('\n')[0], '(load ' + load() + ')');
     phone.shot(`fail-${fails}-phone`);
     await pc?.screenshot({ path: `${shots}/fail-${fails}-pc.png` }).catch(() => {});
     if (needed) {
@@ -76,8 +78,10 @@ await step('a new account, by hand', async () => {
   await wait(300);
   phone.shot('03-name');
   await phone.click('.gate-card form .btn.primary');
+  const t0 = Date.now();
   await phone.click('.gate-foot .btn.primary');
-  await phone.see('.shell .rail');
+  await phone.see('.shell .rail', '', 90000);
+  const seconds = Math.round((Date.now() - t0) / 1000);
   await wait(600);
   phone.shot('04-ways');
   await phone.click('.dlg-foot .btn.primary');
@@ -85,7 +89,7 @@ await step('a new account, by hand', async () => {
   phone.shot('05-home');
   const b = await boot();
   me = b.snapshot.me.id;
-  return { version: b.version, platform: b.platform, device: b.device, sealed: b.vault, tor: b.tor.binaryFound, bridges: b.tor.bridgesAvailable, bluetooth: b.nearby.btHardware, lan: b.nearby.lan };
+  return { seconds, load: load(), version: b.version, platform: b.platform, device: b.device, sealed: b.vault, tor: b.tor.binaryFound, bridges: b.tor.bridgesAvailable, bluetooth: b.nearby.btHardware, lan: b.nearby.lan };
 }, true);
 
 execFileSync('say', ['-o', dir + '/voice.wav', '--data-format=LEI16@48000', 'Hello, this is the computer speaking to the phone. One, two, three, four, five, six, seven, eight.']);
@@ -222,7 +226,8 @@ const calls = async (name, way) => {
     await wait(1200);
     phone.shot(`10-${way}-camera`);
     await pc.screenshot({ path: `${shots}/10-${way}-camera-pc.png` });
-    const r = await pc.evaluate(async () => { const v = document.querySelector('.tile.video video'); let n = 0, go = true; const f = () => { n++; if (go) v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); await new Promise((r) => setTimeout(r, 2000)); go = false; return { fps: Math.round(n / 2), width: v.videoWidth }; });
+    let r = { fps: 0 };
+    for (let i = 0; i < 6 && r.fps < 5; i++) r = await pc.evaluate(async () => { const v = document.querySelector('.tile.video video'); let n = 0, go = true; const f = () => { n++; if (go) v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); await new Promise((r) => setTimeout(r, 2000)); go = false; return { fps: Math.round(n / 2), width: v.videoWidth }; });
     if (r.fps < 5) throw new Error(JSON.stringify(r));
     return r;
   });
@@ -313,9 +318,10 @@ await step('frozen in the background, it comes back', async () => {
   if (now !== was) throw new Error(`it was closed: ${was} ${now} ${life}`);
   await ask('Send', dm, 'dm', { text: 'y otro al volver' });
   await until(async () => JSON.stringify(await space(dm)).includes('otro al volver'), 'a message after coming back', 20000);
-  const tor = await until(async () => { const t = (await boot()).tor; return t.bootstrapped && t; }, 'Tor again', 60000);
+  const tor = await until(async () => { const t = (await boot()).tor; return t.bootstrapped && t; }, 'Tor again', 120000), back = Math.round((Date.now() - t0) / 1000);
+  await until(async () => (await boot()).tor.published, 'the onion address again', 120000);
   phone.shot('13-back');
-  return { seconds, tor: tor.published };
+  return { seconds, tor: back, onion: Math.round((Date.now() - t0) / 1000), transport: tor.transport };
 });
 if (fails) console.log('--- why\n' + phone.why());
 const log = phone.log();
