@@ -6,6 +6,19 @@ import WebKit
 enum Script {
     private static var clock: Timer?
 
+    /// Tells us what the page complains about.
+    static let ears = """
+    (() => {
+      const post = (text) => webkit.messageHandlers.vholta.postMessage({ op: 'log', text: String(text).slice(0, 2000) });
+      for (const k of ['error', 'warn']) { const old = console[k]; console[k] = (...a) => { post(k + ' ' + a.map((x) => x?.stack ? x + ' ' + x.stack : x).join(' ')); old.apply(console, a); }; }
+      addEventListener('error', (e) => post('error ' + (e.message ?? 'could not load ' + (e.target?.src ?? e.target?.href)) + ' ' + (e.error?.stack ?? '')), true);
+      addEventListener('unhandledrejection', (e) => post('rejection ' + e.reason + ' ' + (e.reason?.stack ?? '')));
+      addEventListener('securitypolicyviolation', (e) => post('policy ' + e.violatedDirective + ' ' + e.blockedURI));
+    })();
+    """
+
+    static func log(_ text: String) { fputs("[page] \(text)\n", stderr) }
+
     static func run(on web: WKWebView) {
         guard let dir = ProcessInfo.processInfo.environment["VHOLTA_TEST"].map({ URL(fileURLWithPath: $0) }) else { return }
         try? Data().write(to: dir.appendingPathComponent("ready"))
@@ -18,7 +31,7 @@ enum Script {
                 web.callAsyncJavaScript(code, arguments: [:], in: nil, in: .page) { r in
                     var out: [String: Any] = [:]
                     switch r {
-                    case .success(let v): out["ok"] = v is NSNull ? nil : v
+                    case .success(let v): if JSONSerialization.isValidJSONObject([v]) { out["ok"] = v } // "undefined" is not
                     case .failure(let e):
                         let why = (e as NSError).userInfo
                         out["error"] = "\(why["WKJavaScriptExceptionMessage"] ?? e.localizedDescription)"

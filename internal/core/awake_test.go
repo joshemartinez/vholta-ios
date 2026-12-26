@@ -67,3 +67,31 @@ func TestAwake(t *testing.T) {
 		t.Fatal("a link that answers has to stay")
 	}
 }
+
+// Phones close apps without a word. Whoever was just met must be found again after that.
+func TestClosedRightAfterJoining(t *testing.T) {
+	ana, beto := newPeer(t, "ana"), newPeer(t, "beto")
+	space, err := ana.CreateCommunity("Casa", "", Template{Categories: []TemplateCategory{{Name: "Texto", Text: []string{"general"}}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, err := ana.CreateInvite(space, 0, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	beto.link(ana)
+	if _, err := beto.Join(code); err != nil {
+		t.Fatal(err)
+	}
+	until(t, "beto is in", func() bool { return beto.members(space) == 2 })
+	began := time.Now()
+	until(t, "ana is on the disk of beto", func() bool {
+		var doc peopleDoc
+		_, _ = beto.store.LoadDoc("people", &doc)
+		x := doc.Known[ana.me]
+		return x != nil && len(x.Devs) > 0
+	})
+	if d := time.Since(began); d > 700*time.Millisecond {
+		t.Fatal("it took", d)
+	}
+}

@@ -1,5 +1,6 @@
 import UIKit
 import UniformTypeIdentifiers
+import WebKit
 
 /// The screen: it shows the page and opens the dialogs of iOS.
 final class Screen: UIViewController {
@@ -12,7 +13,7 @@ final class Screen: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = Self.dark
         Host.shared.screen = self
-        let web = Host.shared.page.web
+        let web: WKWebView = Host.shared.page.web
         web.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(web)
         let safe = view.safeAreaLayoutGuide

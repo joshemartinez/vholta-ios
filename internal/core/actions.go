@@ -490,6 +490,7 @@ func (e *Engine) afterSync(s *Space, from string) {
 			}
 		}
 		en.Joining = nil
+		e.peopleWithin(150 * time.Millisecond) // whoever let us in, before anything can happen to us
 		e.save()
 		e.emit("joined", s.ID)
 		e.sendPresence(false)

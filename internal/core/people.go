@@ -200,9 +200,11 @@ func (e *Engine) savePeople() {
 	e.accountChanged()
 }
 
-func (e *Engine) peopleSoon() {
-	if e.people.saveAt.IsZero() {
-		e.people.saveAt = time.Now().Add(1200 * time.Millisecond)
+func (e *Engine) peopleSoon() { e.peopleWithin(1200 * time.Millisecond) }
+
+func (e *Engine) peopleWithin(d time.Duration) {
+	if at := time.Now().Add(d); e.people.saveAt.IsZero() || at.Before(e.people.saveAt) {
+		e.people.saveAt = at
 	}
 }
 
@@ -896,6 +898,9 @@ func (e *Engine) takeCard(m *Signed) {
 		x.Devs[m.D], d.signed, d.card, x.Addr = m, m, c, nil
 		e.beaconsStale = true
 		e.node.Retry(m.U)
+		if old == nil { // phones close apps without a word, and without this we could not find them again
+			e.peopleWithin(150 * time.Millisecond)
+		}
 	default:
 		return
 	}

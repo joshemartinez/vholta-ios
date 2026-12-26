@@ -9,13 +9,14 @@ final class Page: NSObject {
         "png": "image/png", "svg": "image/svg+xml", "woff2": "font/woff2", "mp3": "audio/mpeg", "wav": "audio/wav", "ogg": "audio/ogg", "wasm": "application/wasm",
     ]
 
-    let web: WKWebView
+    private(set) var web: WKWebView!
     private var ready = false, onScreen = false
     private var can = ["bluetooth": Radio.allowed, "notices": false, "battery": true]
     private var live = Set<ObjectIdentifier>() // requests that the page still wants
     private let ui = Bundle.main.bundleURL.appendingPathComponent("ui", isDirectory: true).standardizedFileURL
 
     override init() {
+        super.init()
         let c = WKWebViewConfiguration()
         c.allowsInlineMediaPlayback = true
         c.mediaTypesRequiringUserActionForPlayback = [] // the sounds of calls and messages
@@ -25,10 +26,9 @@ final class Page: NSObject {
         #if DEBUG
         c.preferences.setValue(true, forKey: "mockCaptureDevicesEnabled") // the simulator has no camera
         #endif
-        web = WKWebView(frame: .zero, configuration: c)
-        super.init()
         c.userContentController.add(Weak(self), name: "vholta")
         c.setURLSchemeHandler(self, forURLScheme: Self.scheme)
+        web = WKWebView(frame: .zero, configuration: c) // it keeps a copy: nothing of c counts after this
         web.uiDelegate = self
         web.navigationDelegate = self
         web.isOpaque = false
@@ -48,6 +48,9 @@ final class Page: NSObject {
         let c = web.configuration.userContentController
         c.removeAllUserScripts()
         c.addUserScript(WKUserScript(source: shim(), injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #if DEBUG
+        c.addUserScript(WKUserScript(source: Script.ears, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #endif
         web.load(URLRequest(url: Self.home))
     }
 
@@ -149,6 +152,9 @@ extension Page {
             default: break
             }
         case "share": Host.shared.screen?.share(b["text"] as? String ?? "")
+        #if DEBUG
+        case "log": Script.log(b["text"] as? String ?? "")
+        #endif
         default: break
         }
     }
@@ -251,5 +257,15 @@ extension Page: WKUIDelegate, WKNavigationDelegate {
     func webView(_: WKWebView, createWebViewWith _: WKWebViewConfiguration, for _: WKNavigationAction, windowFeatures _: WKWindowFeatures) -> WKWebView? { nil }
 
     /// iOS wanted its memory back.
-    func webViewWebContentProcessDidTerminate(_: WKWebView) { load() }
+    func webViewWebContentProcessDidTerminate(_: WKWebView) {
+        #if DEBUG
+        Script.log("the page was closed by the system")
+        #endif
+        load()
+    }
+
+    #if DEBUG
+    func webView(_: WKWebView, didFailProvisionalNavigation _: WKNavigation!, withError e: Error) { Script.log("the page did not load: \(e)") }
+    func webView(_: WKWebView, didFail _: WKNavigation!, withError e: Error) { Script.log("the page stopped loading: \(e)") }
+    #endif
 }

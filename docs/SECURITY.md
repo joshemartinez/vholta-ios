@@ -69,7 +69,8 @@ independent reviews it, do not bet your life or your freedom on it.
 **On disk**
 
 - Everything is encrypted with AES-256-GCM inside XChaCha20-Poly1305, with unrelated keys.
-- Without a password, the key is sealed by the system: DPAPI on Windows, Keystore on Android. The files
+- Without a password, the key is sealed by the system: DPAPI on Windows, Keystore on Android, and on
+  iOS a key that never leaves the Secure Enclave. The files
   alone, copied to another place, do not open. A recovery code (120 bits) opens them if the system is
   reinstalled.
 - With a password, the key comes from Argon2id. The panic PIN erases the keys before anything else.
@@ -119,6 +120,8 @@ Known limits, so that nobody finds them the hard way.
     stranger. A phone and a computer that are friends do find each other.
 13. **Android** has no push server behind: the app stays open with a permanent notice, and some
     manufacturers close it anyway unless it is left out of the battery saving.
+    **iOS** goes further: it stops the app seconds after leaving it. Messages wait until it is opened, except during
+    a call. Only a server could wake it up, and there is none.
 14. **On Linux** (the always-on node) there is no system keyring in use: the key is in the folder, readable
     by that user. It only opens the identity of the node, never the content it keeps.
 15. **The Windows program has no Authenticode certificate**, so Windows shows a warning the first time.
@@ -130,7 +133,12 @@ Known limits, so that nobody finds them the hard way.
 18. **Automatic filters hide, they do not prevent.** Every member's program applies them. The message still exists and
     a modified program can show it.
 19. **Asking for the preview of a link** tells that site that someone looked at it, from your address if Tor is off.
-20. **Keys that work inside other programs** (push to talk) only watch the keys you chose, and only during a call.
+20. **On iOS, Tor and its bridges run inside the app**, because the system does not let it start other programs. A fault
+    in Tor would be a fault in Vholta. The library is built by the iCepa project (Onion Browser, Orbot) and is only
+    accepted with the exact SHA-256 written in `ios/build.sh`. Only the Snowflake and WebTunnel bridges are there.
+21. **The iOS app is not signed by us.** Whoever installs it signs it with their own Apple account, so what tells a good
+    copy from a bad one is the SHA-256 that GitHub Actions publishes next to it.
+22. **Keys that work inside other programs** (push to talk) only watch the keys you chose, and only during a call.
 
 ## Keys that must not be lost
 
@@ -152,7 +160,7 @@ Where to look first, by how much would be lost if it were wrong:
 | Announcements | `internal/core/beacon.go`, `internal/nearby` |
 | Several devices and pairing | `internal/core/account.go`, `pair.go` |
 | Things kept for others, own node | `internal/core/depot.go`, `keeper.go` |
-| Storage, password, system keyring | `internal/vault` |
+| Storage, password, system keyring | `internal/vault`, and `ios/Vholta/Guard.swift` on iOS |
 | Someone in the middle of a call | `internal/core/relay.go` |
 | Bots and what they can reach | `internal/bots` |
 | Visiting a link to show it | `internal/preview` |

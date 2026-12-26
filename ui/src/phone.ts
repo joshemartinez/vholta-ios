@@ -68,8 +68,9 @@ export async function phoneSend(path: string, piece?: Blob): Promise<string> {
 
 if (phone) document.documentElement.dataset.phone = phone.system ?? '';
 
-// Safari does not tell when something is touched for long.
+// Safari does not tell when something is touched for long, and enlarges the page to write in small letters.
 if (ios) {
+  document.querySelector('meta[name=viewport]')?.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1');
   let wait = 0, x = 0, y = 0, opened = false;
   addEventListener('touchstart', (e) => {
     clearTimeout(wait);

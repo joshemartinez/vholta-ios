@@ -452,6 +452,9 @@ func (e *Engine) flushViews() {
 		}
 	}
 	now := time.Now()
+	if at := e.people.saveAt; !at.IsZero() && now.After(at) {
+		e.savePeople()
+	}
 	for id, at := range e.newsAt {
 		if now.After(at) {
 			delete(e.newsAt, id)

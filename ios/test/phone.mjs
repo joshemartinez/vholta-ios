@@ -19,12 +19,20 @@ export const sim = (...a) => execFileSync('xcrun', ['simctl', ...a], { encoding:
 
 /** The newest system there is, on the wanted model. */
 export function device(model) {
-  const { runtimes, devicetypes } = JSON.parse(sim('list', '-j'));
+  const { runtimes, devicetypes, devices } = JSON.parse(sim('list', '-j'));
+  for (const [r, list] of Object.entries(devices)) {
+    const old = list.find((d) => d.name === 'Vholta ' + model && d.isAvailable);
+    if (old) return { id: old.udid, system: r.replace(/.*iOS-/, '').replace('-', '.') };
+  }
   const order = (a, b) => a.version.localeCompare(b.version, 'en', { numeric: true });
   const list = runtimes.filter((r) => r.isAvailable && r.platform === 'iOS').sort(order).reverse();
   for (const r of list) {
     const type = (r.supportedDeviceTypes ?? devicetypes).find((d) => d.name === model);
-    if (type) return { id: sim('create', 'Vholta ' + model, type.identifier, r.identifier), system: r.version };
+    if (type) {
+      const id = sim('create', 'Vholta ' + model, type.identifier, r.identifier);
+      sim('boot', id);
+      return { id, system: r.version };
+    }
   }
   throw new Error('No ' + model + ' in ' + list.map((r) => r.version));
 }
@@ -45,9 +53,13 @@ export class Phone {
     for (const k in env) e['SIMCTL_CHILD_' + k] = env[k];
     execFileSync('xcrun', ['simctl', 'launch', '--terminate-running-process', `--stdout=${out}`, `--stderr=${out}`, this.id, 'app.vholta'], { env: e, stdio: 'pipe' });
   }
-  ready = () => until(() => existsSync(join(this.dir, 'ready')), this.name + ' shows the page', 60000);
+  ready = () => until(() => existsSync(join(this.dir, 'ready')), this.name + ' shows the page', 90000);
   close() { sim('terminate', this.id, 'app.vholta'); }
   shot(name) { try { sim('io', this.id, 'screenshot', join(shots, name + '.png')); } catch (e) { console.log('no picture', String(e.message).slice(0, 200)); } }
+  /** What the system says about the app. */
+  system() {
+    try { return sim('spawn', this.id, 'log', 'show', '--style', 'compact', '--last', '3m', '--predicate', 'process == "Vholta" AND (messageType == error OR messageType == fault OR subsystem == "com.apple.WebKit")').split('\n').slice(-60).join('\n'); } catch (e) { return String(e.message).slice(0, 300); }
+  }
   log = () => (existsSync(join(this.dir, 'log.txt')) ? readFileSync(join(this.dir, 'log.txt'), 'utf8') : '');
 
   /** Runs a function in the page. */

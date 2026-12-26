@@ -8,8 +8,8 @@ import { Phone, device, shots, sim, until, wait } from './phone.mjs';
 
 const [app, exe] = process.argv.slice(2).map((x) => resolve(x));
 const began = Date.now(), only = process.env.ONLY?.split(',');
-let fails = 0;
-const step = async (name, f) => {
+let fails = 0, engine;
+const step = async (name, f, needed = false) => {
   if (only && !only.some((x) => name.includes(x))) return;
   const at = ((Date.now() - began) / 1000).toFixed(0).padStart(4) + 's';
   try {
@@ -20,11 +20,16 @@ const step = async (name, f) => {
     console.log(at, 'FAIL', name, '::', String(e.message).split('\n')[0]);
     phone.shot(`fail-${fails}-phone`);
     await pc?.screenshot({ path: `${shots}/fail-${fails}-pc.png` }).catch(() => {});
+    if (needed) {
+      console.log(phone.log().slice(-6000), '\n--- system\n', phone.system());
+      engine?.kill();
+      process.exit(1);
+    }
   }
 };
 
 const { id, system } = device(process.env.MODEL ?? 'iPhone 18 Pro');
-sim('boot', id);
+if (!app) process.exit(0); // it starts while the app is being built, because the first time takes minutes
 sim('bootstatus', id, '-b');
 sim('status_bar', id, 'override', '--time', '9:41', '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4');
 sim('install', id, app);
@@ -36,7 +41,7 @@ console.log('iOS', system);
 const port = 19050, dir = resolve('build/ios/test/pc');
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
-const engine = spawn(exe, [], { cwd: process.cwd(), env: { ...process.env, VHOLTA_BRIDGE: `127.0.0.1:${port}`, VHOLTA_DATA_DIR: dir }, stdio: ['ignore', 'ignore', 'ignore'] });
+engine = spawn(exe, [], { cwd: process.cwd(), env: { ...process.env, VHOLTA_BRIDGE: `127.0.0.1:${port}`, VHOLTA_DATA_DIR: dir }, stdio: ['ignore', 'ignore', 'ignore'] });
 const ask = async (m, ...a) => {
   const r = await fetch(`http://127.0.0.1:${port}/bridge/call/${m}`, { method: 'POST', body: JSON.stringify(a) }), x = await r.text();
   if (!r.ok) throw new Error(m + ': ' + x);
@@ -58,7 +63,7 @@ await step('it opens', async () => {
     has: Object.fromEntries(['AudioEncoder', 'AudioDecoder', 'VideoEncoder', 'VideoDecoder', 'MediaStreamTrackProcessor', 'MediaStreamTrackGenerator', 'VideoFrame', 'AudioWorkletNode', 'RTCPeerConnection'].map((x) => [x, x in window])),
     media: !!navigator.mediaDevices?.getUserMedia,
   }));
-});
+}, true);
 await step('codecs', () => phone.run(async () => {
   const v = async (codec) => { const e = await VideoEncoder.isConfigSupported({ codec, width: 640, height: 480, bitrate: 5e5, framerate: 24, latencyMode: 'realtime', bitrateMode: 'variable' }).then((x) => x.supported, (e) => String(e)); const d = await VideoDecoder.isConfigSupported({ codec }).then((x) => x.supported, (e) => String(e)); return [e, d]; };
   const a = (o) => AudioEncoder.isConfigSupported({ codec: 'opus', sampleRate: 48000, numberOfChannels: 1, bitrate: 28000, ...o }).then((x) => x.supported, (e) => String(e));
@@ -81,7 +86,7 @@ await step('a new account, by hand', async () => {
   const b = await boot();
   me = b.snapshot.me.id;
   return { version: b.version, platform: b.platform, device: b.device, sealed: b.vault, tor: b.tor.binaryFound, bridges: b.tor.bridgesAvailable, bluetooth: b.nearby.btHardware, lan: b.nearby.lan };
-});
+}, true);
 
 execFileSync('say', ['-o', dir + '/voice.wav', '--data-format=LEI16@48000', 'Hello, this is the computer speaking to the phone. One, two, three, four, five, six, seven, eight.']);
 const chrome = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required', `--use-file-for-fake-audio-capture=${dir}/voice.wav`] });
@@ -91,18 +96,18 @@ await step('the computer', async () => {
   await ask('Create', { name: 'Ana', avatar: '', color: '', bio: '', password: '', old: '' });
   ana = (await ask('Boot')).snapshot.me.id;
   pc = await (await chrome.newContext({ viewport: { width: 1180, height: 780 }, permissions: ['microphone', 'camera'] })).newPage();
-  pc.setDefaultTimeout(9000);
+  pc.setDefaultTimeout(20000);
   pc.on('pageerror', (e) => { fails++; console.log('PAGEERROR', String(e.stack).slice(0, 300)); });
   await pc.goto(`http://127.0.0.1:${port}/`);
   await pc.waitForSelector('.shell .rail');
-});
+}, true);
 await step('they become friends', async () => {
   await phone.ask('AddFriend', await ask('MyCode'), '');
   await until(async () => (await ask('Boot')).snapshot.friends.some((f) => f.state === 'in'), 'the request arrives', 30000);
   await ask('AcceptFriend', me);
   await until(async () => (await boot()).snapshot.friends.some((f) => f.id === ana && f.state === 'friend'), 'friends', 20000);
   return (await boot()).snapshot.net;
-});
+}, true);
 await step('messages in both directions', async () => {
   dm = await ask('OpenDM', me);
   await ask('Send', dm, 'dm', { text: 'hola desde el **ordenador**' });
@@ -206,7 +211,7 @@ const change = async (o) => {
 };
 await calls('direct call', 'direct');
 await hang();
-await change({ privateCall: true });
+await step('only inside the links', () => change({ privateCall: true }));
 await calls('call inside the links', 'private');
 await hang();
 
@@ -252,7 +257,8 @@ await step('frozen in the background, it comes back', async () => {
   return { seconds: Math.round((Date.now() - t0) / 1000) };
 });
 const log = phone.log();
-if (/panic|fatal error/i.test(log)) { fails++; console.log(log.slice(-4000)); }
+if (/panic|fatal error/i.test(log)) fails++;
+console.log('--- what the page complained about\n' + [...new Set(log.split('\n'))].slice(-60).join('\n').slice(-6000));
 console.log(fails ? fails + ' FAILURES' : 'ALL OK');
 await chrome.close();
 engine.kill();

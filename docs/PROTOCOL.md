@@ -48,10 +48,19 @@ for each purpose. Whoever has the card computes the tokens of the epoch, the one
 | --- | --- |
 | Local network, UDP 7743, every 3 s | `0x33` ‖ flags ‖ token (8) ‖ nonce ‖ sealed address and port ‖ name for neighbours (8) and port ‖ optional open card |
 | Bluetooth LE, company 0xFFFF | `0x30`+flags ‖ token (8) ‖ masked address and channel; or flags ‖ name for neighbours (8) ‖ channel |
+| Bluetooth LE, from an iPhone | the first 16 bytes of the same, as a service of 128 bits, next to the service `FFF7` |
 | Mesh | packet `here` with the token and the sealed route name |
 
 Whoever is invisible sends random bytes of the same size in the local network and nothing by Bluetooth. Computers
 only announce themselves to friends by Bluetooth, because that announcement carries a fixed address (masked).
+
+Flag `8` in the local network means "I cannot hear what is said to everybody": iOS keeps that for programs with a
+permission that Apple gives by hand. Whoever hears it has to call, and may answer with its own announcement to that
+address alone, at most once every 5 seconds. An iPhone sends its announcement to each address of the network, one by one,
+every 40 seconds.
+
+By Bluetooth iOS can hear the bytes of a company but not send them. An iPhone hears an Android phone and calls it; the
+Android phone does not hear the iPhone.
 
 Bluetooth channels: 1–30 are RFCOMM (computers), 128 and up are L2CAP over LE (phones, Android 10 or later).
 
