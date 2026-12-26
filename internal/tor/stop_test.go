@@ -1,12 +1,16 @@
 package tor
 
 import (
+	"bufio"
 	"context"
+	"io"
 	"net"
 	"os"
 	"sync"
 	"testing"
 	"time"
+
+	"acr/internal/model"
 )
 
 // The test program plays the part of tor.exe: it stays open and holds a connection, so that the test knows
@@ -116,7 +120,7 @@ func TestFrozenWhileStarting(t *testing.T) {
 	m.attemptStart = m.attemptStart.Add(-20 * time.Minute)
 	m.lastProgress = m.attemptStart
 	m.mu.Unlock()
-	if !m.Woke(1234) {
+	if !m.Woke(context.Background(), 1234) {
 		t.Fatal("it was starting and it still is")
 	}
 	m.mu.Lock()
@@ -124,10 +128,65 @@ func TestFrozenWhileStarting(t *testing.T) {
 		t.Error("it would move on to a bridge at once")
 	}
 	m.mu.Unlock()
-	if m.Woke(4321) {
+	if m.Woke(context.Background(), 4321) {
 		t.Fatal("that is another port")
 	}
 	quiet(t, h, 1)
+}
+
+// The local ports are healthy, but the SOCKS server can still reject the onion route.
+func TestWokeChecksOnionRoute(t *testing.T) {
+	for name, replies := range map[string][]byte{"healthy": {0}, "retry": {4, 0}, "unreachable": {4, 4}} {
+		t.Run(name, func(t *testing.T) {
+			ln, err := net.Listen("tcp", "127.0.0.1:0")
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer ln.Close()
+			ctrl, server := net.Pipe()
+			defer ctrl.Close()
+			defer server.Close()
+			go func() {
+				r := bufio.NewReader(server)
+				for {
+					if _, err := r.ReadString('\n'); err != nil {
+						return
+					}
+					_, _ = io.WriteString(server, "250 OK\r\n")
+				}
+			}()
+			m := NewManager(t.TempDir(), nil)
+			m.ctrlConn, m.ctrlReader = ctrl, bufio.NewReader(ctrl)
+			m.targetPort = 1234
+			m.status = model.TorStatus{Running: true, Bootstrapped: true, Published: true,
+				SocksAddr: ln.Addr().String(), OnionAddr: "self.onion"}
+			go func() {
+				for _, reply := range replies {
+					c, err := ln.Accept()
+					if err != nil {
+						return
+					}
+					_ = c.SetDeadline(time.Now().Add(2 * time.Second))
+					if _, err := io.ReadFull(c, make([]byte, 3)); err != nil {
+						c.Close()
+						return
+					}
+					_, _ = c.Write([]byte{5, 0})
+					req := make([]byte, 5+len("self.onion")+2)
+					if _, err := io.ReadFull(c, req); err != nil || string(req[5:len(req)-2]) != "self.onion" {
+						t.Error("expected the local onion service")
+					}
+					_, _ = c.Write([]byte{5, reply, 0, 1, 0, 0, 0, 0, 0, 0})
+					c.Close()
+				}
+			}()
+			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+			defer cancel()
+			if got, want := m.Woke(ctx, 1234), replies[len(replies)-1] == 0; got != want {
+				t.Fatalf("Woke = %v, want %v", got, want)
+			}
+		})
+	}
 }
 
 // quiet waits until the number of programs settles.

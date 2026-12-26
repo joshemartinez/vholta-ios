@@ -46,20 +46,21 @@ type App struct {
 	life    sync.Mutex // unlocking, locking and restoring, one at a time
 	started chan struct{}
 
-	mu      sync.Mutex
-	set     Settings
-	eng     *core.Engine
-	near    *nearby.Manager
-	punch   *netx.Puncher
-	netStop context.CancelFunc
-	linking context.CancelFunc
-	calls   map[string]time.Time // neighbours called a moment ago
-	quit    bool
-	torUp   int // 0 not yet, 1 connected, 2 others can find us
-	hint    core.PeerHint
-	kinds   map[string]bool // platforms of the devices of this account
-	uploads map[string]*upload
-	keyStop context.CancelFunc // while the keys of a call are watched
+	mu        sync.Mutex
+	set       Settings
+	eng       *core.Engine
+	near      *nearby.Manager
+	punch     *netx.Puncher
+	netStop   context.CancelFunc
+	wakeCheck context.CancelFunc
+	linking   context.CancelFunc
+	calls     map[string]time.Time // neighbours called a moment ago
+	quit      bool
+	torUp     int // 0 not yet, 1 connected, 2 others can find us
+	hint      core.PeerHint
+	kinds     map[string]bool // platforms of the devices of this account
+	uploads   map[string]*upload
+	keyStop   context.CancelFunc // while the keys of a call are watched
 
 	bots  *bots.Runner
 	botMu sync.Mutex // of the document where they are kept
@@ -333,6 +334,10 @@ func (a *App) unlinked() {
 
 func (a *App) goOffline() {
 	a.mu.Lock()
+	if a.wakeCheck != nil {
+		a.wakeCheck()
+		a.wakeCheck = nil
+	}
 	e, near, stop, punch := a.eng, a.near, a.netStop, a.punch
 	a.eng, a.near, a.netStop, a.punch = nil, nil, nil, nil
 	for id, u := range a.uploads {
@@ -599,7 +604,8 @@ func (a *App) applyPunch(e *core.Engine) {
 	}
 }
 
-// awake is for when the system froze the app for a while, as phones do: what was open may be gone.
+// A network change and a return to the foreground can arrive together.
+// Only the most recent check may restart Tor.
 func (a *App) awake() {
 	a.life.Lock()
 	defer a.life.Unlock()
@@ -609,6 +615,11 @@ func (a *App) awake() {
 	}
 	e.Awake()
 	a.mu.Lock()
+	if a.wakeCheck != nil {
+		a.wakeCheck()
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	a.wakeCheck = cancel
 	near, punch := a.near, a.punch
 	a.punch = nil
 	a.mu.Unlock()
@@ -621,12 +632,24 @@ func (a *App) awake() {
 	if near != nil {
 		near.Reopen()
 	}
-	go func() { // Tor may take its time to answer, or to end
-		if set.Tor && !a.tor.Woke(e.Port()) {
-			a.tor.Stop()
-			a.startTor()
+	a.addressChanged()
+	go func() {
+		defer cancel()
+		if !set.Tor || ctx.Err() != nil {
+			return
 		}
-		a.addressChanged()
+		alive := a.tor.Woke(ctx, e.Port())
+		a.life.Lock()
+		defer a.life.Unlock()
+		if ctx.Err() != nil || !a.settings().Tor {
+			return
+		}
+		if !alive {
+			a.tor.Stop()
+			go a.startTor()
+			return
+		}
+		e.RetryAll()
 	}()
 }
 

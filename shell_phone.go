@@ -125,6 +125,8 @@ func down(what string, data []byte) ([]byte, error) {
 		a.emit("open", string(data))
 	case "net":
 		go a.addressChanged()
+	case "awake":
+		go a.awake()
 	case "tor.ended":
 		torEnded()
 	case "bt":

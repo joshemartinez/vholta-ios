@@ -27,7 +27,11 @@ final class Host {
         let start = ["data": home.path, "lib": "", "cache": cache.path, "device": UIDevice.current.name, "zone": TimeZone.current.identifier]
         do { _ = try Engine.ask("start", JSONSerialization.data(withJSONObject: start)) } catch { fatalError("Vholta could not start: \(error)") }
         page = Page()
-        watch.pathUpdateHandler = { _ in Engine.tell("net") }
+        var firstPath = true
+        watch.pathUpdateHandler = { path in
+            defer { firstPath = false }
+            Engine.tell(!firstPath && path.status == .satisfied ? "awake" : "net")
+        }
         watch.start(queue: .global())
     }
 

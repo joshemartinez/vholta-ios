@@ -74,6 +74,7 @@ final class Scene: UIResponder, UIWindowSceneDelegate {
 
     func sceneWillEnterForeground(_: UIScene) {
         Host.shared.radio.behind(false)
+        Engine.tell("awake")
         rest()
     }
 

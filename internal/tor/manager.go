@@ -558,13 +558,39 @@ func (m *Manager) againLocked() {
 	}
 }
 
-// Woke is for when the system had the app frozen for a while. It tells whether Tor is still there for that
-// port, as Alive does.
-func (m *Manager) Woke(targetPort int) bool {
+// Woke checks the route through Tor after a suspension or network change.
+// Use our own service so the check needs neither an online friend nor a third party.
+func (m *Manager) Woke(ctx context.Context, targetPort int) bool {
 	m.mu.Lock()
 	m.againLocked()
+	cmd := m.cmd
+	st := m.status
 	m.mu.Unlock()
-	return m.Alive(targetPort)
+	// Let the normal bootstrap and publication finish before trying a circuit.
+	if !st.Bootstrapped || !st.Published || st.OnionAddr == "" {
+		return m.Alive(targetPort)
+	}
+	if _, ok := m.activate(targetPort); !ok {
+		return false
+	}
+	addr := net.JoinHostPort(st.OnionAddr, "80")
+	for range 2 {
+		attempt, cancel := context.WithTimeout(ctx, 15*time.Second)
+		conn, err := dialSOCKS(attempt, st.SocksAddr, "tcp", addr)
+		cancel()
+		if err == nil {
+			_ = conn.Close()
+			return true
+		}
+		m.mu.Lock()
+		changed := m.cmd != cmd || m.status.OnionAddr != st.OnionAddr
+		m.mu.Unlock()
+		if changed || ctx.Err() != nil {
+			return true
+		}
+		m.forgetFailures()
+	}
+	return false
 }
 
 // teardown kills a specific tor process without publishing a "Stopped" status (used between attempts).
@@ -863,32 +889,31 @@ func (m *Manager) ActiveSocksAddr() string {
 
 // Alive asks Tor whether it is there. After the system froze the app its sockets may be gone.
 func (m *Manager) Alive(targetPort int) bool {
-	m.mu.Lock()
-	ctrl, reader, st, port := m.ctrlConn, m.ctrlReader, m.status, m.targetPort
-	if !st.Running {
-		m.mu.Unlock()
-		return false
+	socks, ok := m.activate(targetPort)
+	if !ok || socks == "" {
+		return ok
 	}
-	if port != targetPort {
-		m.mu.Unlock()
-		return false
-	}
-	if ctrl == nil { // it may be starting
-		young := time.Since(m.attemptStart) < time.Minute
-		m.mu.Unlock()
-		return young
-	}
-	lines, err := askControl(ctrl, reader, "SIGNAL ACTIVE\r\n", 4*time.Second) // and it wakes up, in case it was resting
-	m.mu.Unlock()
-	if err != nil || !isControlOK(lines) {
-		return false
-	}
-	c, err := net.DialTimeout("tcp", st.SocksAddr, time.Second)
+	c, err := net.DialTimeout("tcp", socks, time.Second)
 	if err != nil {
 		return false
 	}
 	_ = c.Close()
 	return true
+}
+
+// While Tor is starting, there is no SOCKS port to check yet.
+func (m *Manager) activate(targetPort int) (string, bool) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	ctrl, reader, st, port := m.ctrlConn, m.ctrlReader, m.status, m.targetPort
+	if !st.Running || port != targetPort {
+		return "", false
+	}
+	if ctrl == nil { // it may be starting
+		return "", time.Since(m.attemptStart) < time.Minute
+	}
+	lines, err := askControl(ctrl, reader, "SIGNAL ACTIVE\r\n", 4*time.Second) // and it wakes up, in case it was resting
+	return st.SocksAddr, err == nil && isControlOK(lines)
 }
 
 // DialContext routes TCP connections through Tor SOCKS5 (supports .onion hostnames natively).
@@ -900,20 +925,19 @@ func (m *Manager) DialContext(ctx context.Context, network string, addr string) 
 	if socks == "" {
 		return nil, errors.New("Tor SOCKS5 proxy is not running — enable Tor in Settings > Tor & Mesh P2P")
 	}
-	d, err := proxy.SOCKS5("tcp", socks, nil, proxy.Direct)
-	if err != nil {
-		return nil, err
-	}
-	var conn net.Conn
-	if cd, ok := d.(proxy.ContextDialer); ok {
-		conn, err = cd.DialContext(ctx, network, addr)
-	} else {
-		conn, err = d.Dial(network, addr)
-	}
+	conn, err := dialSOCKS(ctx, socks, network, addr)
 	if err != nil && strings.Contains(addr, ".onion") {
 		go m.forgetFailures()
 	}
 	return conn, err
+}
+
+func dialSOCKS(ctx context.Context, socks, network, addr string) (net.Conn, error) {
+	d, err := proxy.SOCKS5("tcp", socks, nil, proxy.Direct)
+	if err != nil {
+		return nil, err
+	}
+	return d.(proxy.ContextDialer).DialContext(ctx, network, addr)
 }
 
 // forgetFailures lets Tor look up onion addresses again. When it does not find one, it refuses to ask
