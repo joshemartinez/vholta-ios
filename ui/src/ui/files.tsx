@@ -101,7 +101,7 @@ function Video({ space, m, n }: { space: string; m: Msg; n: number }) {
   return (
     <div class="pic video" style={box(x.f)} onContextMenu={(e) => fileMenu(e, space, m, n)}>
       {!shown ? <button type="button" class="cover" onClick={() => show(true)}><span class="cover-chip"><Icon n="eyeOff" size={16} />{t('msg.spoiler')}</span></button>
-        : x.state === 'here' ? <video src={x.url} controls preload="metadata" poster={undefined} />
+        : x.state === 'here' ? <video src={x.url} controls playsInline preload="metadata" poster={undefined} />
           : <Cover {...x} icon="play" />}
     </div>
   );

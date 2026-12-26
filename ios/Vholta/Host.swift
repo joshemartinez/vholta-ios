@@ -15,6 +15,7 @@ final class Host {
     /// Starts the engine once.
     func run() {
         guard page == nil else { return }
+        signal(SIGPIPE, SIG_IGN) // Tor also writes to connections that others have closed
         Engine.connect()
         let files = FileManager.default
         var home = files.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]

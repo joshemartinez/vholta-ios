@@ -1,6 +1,11 @@
 import UIKit
 import WebKit
 
+/// Without the bar that Safari puts over the keyboard to go from one field to another.
+private final class Web: WKWebView {
+    override var inputAccessoryView: UIView? { nil }
+}
+
 /// The interface: the same page as on a computer. It outlives the screen.
 final class Page: NSObject {
     static let scheme = "vholta", home = URL(string: "vholta://app/index.html")!
@@ -28,7 +33,7 @@ final class Page: NSObject {
         #endif
         c.userContentController.add(Weak(self), name: "vholta")
         c.setURLSchemeHandler(self, forURLScheme: Self.scheme)
-        web = WKWebView(frame: .zero, configuration: c) // it keeps a copy: nothing of c counts after this
+        web = Web(frame: .zero, configuration: c) // it keeps a copy: nothing of c counts after this
         web.uiDelegate = self
         web.navigationDelegate = self
         web.isOpaque = false

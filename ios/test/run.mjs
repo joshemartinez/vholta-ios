@@ -271,19 +271,31 @@ await step('it opens again with the same account', async () => {
   await until(async () => (await space(dm)).last?.text?.includes('después') || JSON.stringify(await space(dm)).includes('después'), 'a message after opening again', 40000);
 });
 await step('frozen in the background, it comes back', async () => {
+  const was = phone.pid(), life = [];
   sim('launch', id, 'com.apple.Preferences');
   await wait(4000);
   await ask('Send', dm, 'dm', { text: 'aviso mientras estás fuera' });
   await wait(3000);
   phone.shot('12-notice');
-  await wait(40000);
+  for (let i = 0; i < 9; i++) {
+    life.push(phone.pid() === was);
+    await wait(4500);
+  }
   await ask('Send', dm, 'dm', { text: 'mensaje durante el sueño' });
   await wait(3000);
-  sim('launch', id, 'app.vholta');
+  const now = phone.pid();
+  phone.open({}, true);
   const t0 = Date.now();
   await until(async () => JSON.stringify(await space(dm)).includes('durante el sueño'), 'the message that waited', 60000);
-  return { seconds: Math.round((Date.now() - t0) / 1000) };
+  const seconds = Math.round((Date.now() - t0) / 1000);
+  if (now !== was) throw new Error(`it was closed: ${was} ${now} ${life}`);
+  await ask('Send', dm, 'dm', { text: 'y otro al volver' });
+  await until(async () => JSON.stringify(await space(dm)).includes('otro al volver'), 'a message after coming back', 20000);
+  const tor = await until(async () => { const t = (await boot()).tor; return t.bootstrapped && t; }, 'Tor again', 60000);
+  phone.shot('13-back');
+  return { seconds, tor: tor.published };
 });
+if (fails) console.log('--- why\n' + phone.why());
 const log = phone.log();
 if (/panic|fatal error/i.test(log)) fails++;
 console.log('--- what the page complained about\n' + [...new Set(log.split('\n'))].slice(-60).join('\n').slice(-6000));

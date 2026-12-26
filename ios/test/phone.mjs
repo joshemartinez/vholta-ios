@@ -46,12 +46,18 @@ export class Phone {
     rmSync(this.dir, { recursive: true, force: true });
     mkdirSync(this.dir, { recursive: true });
   }
-  open(env = {}) {
-    rmSync(join(this.dir, 'ready'), { force: true });
-    const out = join(this.dir, 'log.txt');
+  open(env = {}, again = false) {
+    if (!again) rmSync(join(this.dir, 'ready'), { force: true });
+    const out = join(this.dir, again ? 'log-again.txt' : 'log.txt');
     const e = { ...process.env, SIMCTL_CHILD_VHOLTA_TEST: this.dir };
     for (const k in env) e['SIMCTL_CHILD_' + k] = env[k];
-    execFileSync('xcrun', ['simctl', 'launch', '--terminate-running-process', `--stdout=${out}`, `--stderr=${out}`, this.id, 'app.vholta'], { env: e, stdio: 'pipe' });
+    execFileSync('xcrun', ['simctl', 'launch', ...(again ? [] : ['--terminate-running-process']), `--stdout=${out}`, `--stderr=${out}`, this.id, 'app.vholta'], { env: e, stdio: 'pipe' });
+  }
+  /** Its process, or nothing when it is not running. */
+  pid = () => sim('spawn', this.id, 'launchctl', 'list').split('\n').find((l) => l.includes('app.vholta'))?.split(/\s+/).find((x) => /^\d+$/.test(x)) ?? '';
+  /** Why the system closed it. */
+  why() {
+    try { return sim('spawn', this.id, 'log', 'show', '--style', 'compact', '--last', '3m', '--predicate', 'eventMessage CONTAINS "vholta" AND (process == "runningboardd" OR process == "SpringBoard" OR process == "launchd_sim" OR process == "ReportCrash")').split('\n').filter((l) => /terminat|exit|kill|suspend|crash|expir|jetsam|signal|status/i.test(l)).slice(-50).map((l) => l.slice(0, 420)).join('\n'); } catch (e) { return String(e.message).slice(0, 300); }
   }
   ready = () => until(() => existsSync(join(this.dir, 'ready')), this.name + ' shows the page', 90000);
   close() { sim('terminate', this.id, 'app.vholta'); }
