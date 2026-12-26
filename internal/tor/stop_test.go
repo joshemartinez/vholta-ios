@@ -136,7 +136,10 @@ func TestFrozenWhileStarting(t *testing.T) {
 
 // The local ports are healthy, but the SOCKS server can still reject the onion route.
 func TestWokeChecksOnionRoute(t *testing.T) {
-	for name, replies := range map[string][]byte{"healthy": {0}, "retry": {4, 0}, "unreachable": {4, 4}} {
+	for name, replies := range map[string][]byte{
+		"healthy": {0}, "retry": {4, 0}, "unreachable": {4, 4},
+		"missed publication": {0}, "unpublished and unreachable": {4, 4},
+	} {
 		t.Run(name, func(t *testing.T) {
 			ln, err := net.Listen("tcp", "127.0.0.1:0")
 			if err != nil {
@@ -158,7 +161,7 @@ func TestWokeChecksOnionRoute(t *testing.T) {
 			m := NewManager(t.TempDir(), nil)
 			m.ctrlConn, m.ctrlReader = ctrl, bufio.NewReader(ctrl)
 			m.targetPort = 1234
-			m.status = model.TorStatus{Running: true, Bootstrapped: true, Published: true,
+			m.status = model.TorStatus{Running: true, Bootstrapped: true, Published: name != "missed publication" && name != "unpublished and unreachable",
 				SocksAddr: ln.Addr().String(), OnionAddr: "self.onion"}
 			go func() {
 				for _, reply := range replies {
@@ -184,6 +187,12 @@ func TestWokeChecksOnionRoute(t *testing.T) {
 			defer cancel()
 			if got, want := m.Woke(ctx, 1234), replies[len(replies)-1] == 0; got != want {
 				t.Fatalf("Woke = %v, want %v", got, want)
+			}
+			if name == "missed publication" && !m.Status().Published {
+				t.Fatal("a successful onion connection should confirm publication")
+			}
+			if name == "unpublished and unreachable" && m.Status().Published {
+				t.Fatal("a failed connection cannot confirm publication")
 			}
 		})
 	}

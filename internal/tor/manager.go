@@ -520,7 +520,11 @@ func (m *Manager) bootstrapWatchdog(ctx context.Context, cmd *process, transport
 		}
 		last = now
 		if m.status.Bootstrapped {
+			check := Inside != nil && !m.status.Published && m.targetPort > 0
 			m.mu.Unlock()
+			if check {
+				m.checkPublication(ctx, cmd)
+			}
 			return
 		}
 		stalled := time.Since(m.lastProgress) > stallTimeout(transport)
@@ -550,6 +554,23 @@ func (m *Manager) bootstrapWatchdog(ctx context.Context, cmd *process, transport
 	}
 }
 
+// The embedded Tor can lose its descriptor event during a network transition.
+// Give the directories time to respond before checking the service directly.
+func (m *Manager) checkPublication(ctx context.Context, cmd *process) {
+	select {
+	case <-ctx.Done():
+		return
+	case <-time.After(25 * time.Second):
+	}
+	m.mu.Lock()
+	st := m.status
+	current := m.cmd == cmd && !st.Published && st.OnionAddr != ""
+	m.mu.Unlock()
+	if current {
+		m.checkOnion(ctx, cmd, st)
+	}
+}
+
 // againLocked gives Tor its time again: while the system had us frozen, it could not make progress either.
 func (m *Manager) againLocked() {
 	if m.status.Running && !m.status.Bootstrapped {
@@ -566,13 +587,20 @@ func (m *Manager) Woke(ctx context.Context, targetPort int) bool {
 	cmd := m.cmd
 	st := m.status
 	m.mu.Unlock()
-	// Let the normal bootstrap and publication finish before trying a circuit.
-	if !st.Bootstrapped || !st.Published || st.OnionAddr == "" {
+	// A missed HS_DESC event can leave Published false even when the service is reachable.
+	if !st.Bootstrapped {
 		return m.Alive(targetPort)
+	}
+	if st.OnionAddr == "" {
+		return false
 	}
 	if _, ok := m.activate(targetPort); !ok {
 		return false
 	}
+	return m.checkOnion(ctx, cmd, st)
+}
+
+func (m *Manager) checkOnion(ctx context.Context, cmd *process, st model.TorStatus) bool {
 	addr := net.JoinHostPort(st.OnionAddr, "80")
 	for range 2 {
 		attempt, cancel := context.WithTimeout(ctx, 15*time.Second)
@@ -580,6 +608,12 @@ func (m *Manager) Woke(ctx context.Context, targetPort int) bool {
 		cancel()
 		if err == nil {
 			_ = conn.Close()
+			m.mu.Lock()
+			if m.cmd == cmd && m.status.OnionAddr == st.OnionAddr && !m.status.Published {
+				m.status.Published = true
+				m.emitLocked()
+			}
+			m.mu.Unlock()
 			return true
 		}
 		m.mu.Lock()
