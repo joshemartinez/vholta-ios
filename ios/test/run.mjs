@@ -98,6 +98,18 @@ await step('the computer', async () => {
   pc = await (await chrome.newContext({ viewport: { width: 1180, height: 780 }, permissions: ['microphone', 'camera'] })).newPage();
   pc.setDefaultTimeout(20000);
   pc.on('pageerror', (e) => { fails++; console.log('PAGEERROR', String(e.stack).slice(0, 300)); });
+  await pc.addInitScript(() => { // a camera with something that moves
+    const old = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = (o) => {
+      if (!o.video) return old(o);
+      const c = document.createElement('canvas');
+      c.width = 1280; c.height = 720;
+      const x = c.getContext('2d');
+      let n = 0;
+      setInterval(() => { x.fillStyle = '#1c8a4a'; x.fillRect(0, 0, 1280, 720); x.fillStyle = '#fff'; x.fillRect((n += 9) % 1280, 400, 120, 120); }, 33);
+      return Promise.resolve(c.captureStream(30));
+    };
+  });
   await pc.goto(`http://127.0.0.1:${port}/`);
   await pc.waitForSelector('.shell .rail');
 }, true);
@@ -108,11 +120,18 @@ await step('they become friends', async () => {
   await until(async () => (await boot()).snapshot.friends.some((f) => f.id === ana && f.state === 'friend'), 'friends', 20000);
   return (await boot()).snapshot.net;
 }, true);
+const openChat = async (picture) => {
+  await phone.click('.burger');
+  await wait(500);
+  if (picture) phone.shot(picture);
+  await phone.click('.side .chan.dm');
+  await phone.see('.composer textarea');
+};
 await step('messages in both directions', async () => {
   dm = await ask('OpenDM', me);
   await ask('Send', dm, 'dm', { text: 'hola desde el **ordenador**' });
   await until(async () => (await space(dm))?.last, 'the message arrives');
-  await phone.run(() => document.querySelector('.rail-dm, .chan.dm').click());
+  await openChat('06-drawer');
   await phone.see('.msg-text', 'hola desde el ordenador');
   await phone.write('.composer textarea', 'hola desde el iPhone 👋');
   await wait(300);
@@ -150,7 +169,7 @@ await step('a picture and a video come out of the sealed store', async () => {
   const pic = await until(() => phone.run(() => { const i = document.querySelector('.pic img'); return i?.complete && i.naturalWidth ? [i.naturalWidth, i.src.slice(0, 40)] : 0; }), 'the picture', 25000);
   const video = await until(() => phone.run(async () => {
     const v = document.querySelector('.pic.video video');
-    if (!v) { document.querySelector('.pic.video button, .pic.video')?.click(); return 0; }
+    if (!v) { document.querySelector('.pic.video button')?.click(); return 0; }
     if (v.readyState < 2) { v.load(); await v.play().catch(() => 0); await new Promise((r) => setTimeout(r, 1500)); }
     return v.readyState >= 2 ? [v.videoWidth, v.currentTime > 0, v.currentSrc.slice(-24)] : v.error ? ['error ' + v.error.message] : 0;
   }), 'the video', 25000);
@@ -182,7 +201,7 @@ const calls = async (name, way) => {
   if (way === 'private') return;
   await step(`${name}: video from the computer`, async () => {
     await pc.click('.callbar .round >> nth=2');
-    await until(() => phone.run(() => { const v = document.querySelector('.tile.person.video video'); return v?.videoWidth; }), 'the picture', 20000);
+    await until(() => phone.run(() => document.querySelector('.tile.person.video video')?.videoWidth ?? 0), 'the picture', 20000);
     await wait(1200);
     phone.shot(`09-${way}-video`);
     return phone.run(async () => { const v = document.querySelector('.tile.video video'); let n = 0, go = true; const f = () => { n++; if (go) v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); await new Promise((r) => setTimeout(r, 2000)); go = false; return { fps: Math.round(n / 2), width: v.videoWidth }; });
@@ -205,13 +224,22 @@ const hang = () => step('hang up', async () => {
   await pc.waitForSelector('.calldock', { state: 'detached' });
   await wait(1500);
 });
+// The pages read the settings when they open.
 const change = async (o) => {
   for (const x of [ask, phone.ask]) await x('SaveSettings', { ...(await x('Boot')).settings, ...o });
-  await wait(300);
+  await pc.reload();
+  await phone.run(() => { window.old = true; setTimeout(() => location.reload(), 50); });
+  await until(() => phone.run(() => !window.old && !!document.querySelector('.shell .rail')), 'the page again', 30000);
+  await openChat();
+  await pc.click('.chan.dm');
+  await pc.waitForSelector('.composer textarea');
 };
 await calls('direct call', 'direct');
 await hang();
-await step('only inside the links', () => change({ privateCall: true }));
+await step('nobody sees addresses', () => change({ privateCall: true }));
+await calls('call through the other', 'relay');
+await hang();
+await step('nobody in the middle', () => change({ privateCall: true, callRelay: 'off' }));
 await calls('call inside the links', 'private');
 await hang();
 
