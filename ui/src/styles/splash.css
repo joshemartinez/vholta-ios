@@ -1,0 +1,70 @@
+/* While Vholta opens: one scene for each look */
+.boot { position: fixed; inset: 0; z-index: 95; height: auto; user-select: none; --turn: 1.2s; }
+.boot.off { pointer-events: none; opacity: 0; transition: opacity .3s cubic-bezier(.4, 0, .6, 1); }
+.boot.shell .titlebar.bare { background: none; border-color: transparent; }
+.boot-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; padding: 0 24px calc(var(--bar) + 12px); overflow: hidden; transition: transform .34s cubic-bezier(.3, 0, .7, .4); }
+.boot.off .boot-stage { transform: scale(1.05); }
+.boot-tip { max-width: 46ch; min-height: 3em; text-align: center; text-wrap: balance; line-height: 1.5; color: var(--tx2); animation: boot-in .6s .25s cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes boot-in { from { opacity: 0; transform: translateY(8px); } }
+.boot svg { display: block; overflow: visible; }
+.boot svg * { transform-box: view-box; transform-origin: 512px 512px; }
+.boot .b-blink { transform-origin: 546px 442px; }
+@keyframes b-blink { 0%, 91%, 100% { transform: none; } 95% { transform: scaleY(.08); } }
+
+/* Vholta: the ring goes round and the eyes follow its opening */
+.boot-rings { width: 148px; height: 148px; color: var(--tx0); animation: boot-in .45s cubic-bezier(.16, 1, .3, 1) backwards; }
+.boot-rings path { fill: none; stroke: currentColor; stroke-width: 61; } .boot-rings .b-head { fill: currentColor; stroke: none; }
+.boot-rings .b-outer { stroke: var(--accent-tx); stroke-width: 80; animation: b-round var(--turn) cubic-bezier(.62, .02, .3, 1) infinite; }
+.boot-rings .b-eyes { fill: var(--bg0); }
+.boot-rings .b-look { animation: b-follow var(--turn) cubic-bezier(.62, .02, .3, 1) infinite; }
+.boot-rings .b-blink { animation: b-blink calc(var(--turn) * 2) .5s infinite; }
+@keyframes b-round { to { transform: rotate(360deg); } }
+@keyframes b-follow { from { transform: rotate(0) translate(17px) rotate(0); } to { transform: rotate(360deg) translate(17px) rotate(-360deg); } }
+
+/* Modern: the rings turn until they fit and the name comes out */
+[data-look=modern] .boot { background: radial-gradient(ellipse 74% 58% at 50% 44%, var(--bg2), var(--bg0)); }
+.boot-lockup { width: min(500px, 82vw); height: auto; --m1: #f5f6f8; --m2: #d6d7dc; --m3: #9b9ea8; --m4: #6b6d74; }
+[data-mode=light] .boot-lockup { --m1: #4a4a5a; --m2: #30303d; --m3: #1f1f2a; --m4: #14141c; }
+.b-m1 { stop-color: var(--m1); } .b-m2 { stop-color: var(--m2); } .b-m3 { stop-color: var(--m3); } .b-m4 { stop-color: var(--m4); }
+.b-slide { animation: b-slide .7s 2.2s cubic-bezier(.22, 1, .36, 1) backwards, boot-in .42s cubic-bezier(.16, 1, .3, 1) backwards; }
+.b-name { font: 800 740px Outfit, Figtree, sans-serif; animation: b-name .62s 2.32s cubic-bezier(.16, 1, .3, 1) backwards; }
+.boot-lockup .b-outer { animation: b-outer 2.25s cubic-bezier(.22, .88, .26, 1) backwards; }
+.boot-lockup .b-inner { animation: b-inner 2.25s cubic-bezier(.22, .88, .26, 1) backwards; }
+.boot-lockup .b-bar { stroke-dasharray: 640; animation: b-bar .7s 1.55s cubic-bezier(.22, 1, .36, 1) backwards; }
+.boot-lockup .b-tilt { animation: b-tilt 2.25s ease-in-out backwards; }
+.boot-lockup .b-look { animation: b-glance 2.25s cubic-bezier(.37, 0, .25, 1) backwards; }
+.boot-lockup .b-blink { animation: b-blink 2.4s -.4s infinite; }
+@keyframes b-slide { from { transform: translate(1296px); } }
+@keyframes b-name { from { opacity: 0; transform: translate(-190px); } }
+@keyframes b-outer { from { transform: rotate(-720deg); } }
+@keyframes b-inner { from { transform: rotate(360deg); } }
+@keyframes b-bar { from { stroke-dashoffset: 640; opacity: 0; } 12% { opacity: 1; } }
+@keyframes b-tilt { 18% { transform: rotate(-3.2deg) translate(-4px, -4px); } 46% { transform: rotate(3.4deg) translate(5px, -3px); } 72% { transform: rotate(-1.8deg) translate(-2px, 3px); } }
+@keyframes b-glance { 0%, 10% { transform: none; } 20%, 33% { transform: translate(-26px, -10px); } 43%, 58% { transform: translate(18px, -6px); } 68%, 79% { transform: translate(-18px, 12px); } 88% { transform: none; } }
+
+/* Retro: the wordmark locks in, light runs over it and the meter fills */
+[data-look=retro] .boot-stage { gap: 26px; }
+.boot-word { position: relative; width: min(540px, 82vw); overflow: hidden; }
+.boot-word img { display: block; width: 100%; height: auto; animation: b-lock .48s cubic-bezier(.16, 1, .3, 1) backwards; }
+[data-mode=light] .boot-word img { filter: brightness(.3); }
+.boot-word i { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: plus-lighter; mask: url(/logos/vholta-wordmark.png) center / 100% 100% no-repeat; }
+.boot-word i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(112deg, #0000 26%, #ffffff40 38%, #fffffff0 50%, #ffffff40 62%, #0000 74%); transform: translateX(-120%); animation: b-glint 1.3s .5s ease-in-out 2; }
+.boot-meter { display: grid; grid-template-columns: repeat(24, 1fr); gap: 4px; width: min(540px, 82vw); padding: 5px; border: 1px solid var(--frame); background: var(--field); }
+.boot-meter i { height: 11px; border: 1px solid var(--frame2); background: var(--bg3); }
+.boot-meter .lit { background: var(--accent); border-color: var(--accent-hi); box-shadow: inset 0 1px 0 #ffffff59; } .boot-meter .hot { background: var(--tx0); border-color: var(--tx0); }
+@keyframes b-lock { 0% { opacity: 0; transform: translateX(-10px) scaleY(1.05); filter: brightness(2.1) drop-shadow(4px 0 0 #d9434373) drop-shadow(-4px 0 0 #58c4dc66); } 28% { opacity: .92; transform: translateX(5px) skewX(-3.5deg); filter: brightness(1.35) drop-shadow(-3px 0 0 #d9434366) drop-shadow(3px 0 0 #58c4dc59); } 52% { opacity: .82; transform: translateX(-2px) skewX(1.2deg); filter: brightness(1.12); } }
+@keyframes b-glint { 78%, 100% { transform: translateX(120%); } }
+
+/* IRC: the welcome of a server, line by line */
+[data-look=irc] .boot-stage { align-items: stretch; width: min(600px, 100%); margin: 0 auto; gap: 16px; }
+.boot-motd { color: var(--ink); } .boot-motd svg { width: 100%; height: auto; fill: var(--ink); animation: b-print .55s steps(7) backwards; }
+.boot-ver { margin: 14px 0 18px; padding-top: 10px; border-top: 1px solid var(--ink); font: 700 1.15rem/1.2 var(--head); color: var(--ink-hi); }
+.boot-lines { min-height: 4.8em; line-height: 1.6; } .boot-lines p { display: flex; gap: 8px; animation: b-print .1s steps(1) backwards; } .boot-lines i { flex: 1; min-width: 12px; height: .95em; border-bottom: 1px dotted var(--ink-dim); } .boot-lines b { color: var(--ink-hi); white-space: nowrap; }
+.boot-bar { margin-top: 14px; white-space: pre; overflow: hidden; } [data-look=irc] .boot-tip { max-width: none; text-align: left; color: var(--ink-dim); }
+[data-look=irc] .boot.off { opacity: 1; clip-path: inset(0 0 100%); transition: clip-path .3s steps(9); } [data-look=irc] .boot.off .boot-stage { transform: none; }
+@keyframes b-print { from { clip-path: inset(0 0 100%); } }
+
+@media (max-width: 760px) { .boot-rings { width: 124px; height: 124px; } .boot-bar { font-size: .8rem; } .boot-lines { font-size: .8rem; } }
+/* Without motion everything is already in its place */
+:root[data-still=true] .boot *, :root[data-still=true] .boot *::after { animation-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) { .boot *, .boot *::after { animation-delay: 0s !important; } }

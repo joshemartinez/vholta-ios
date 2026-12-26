@@ -1,0 +1,11 @@
+build/
+ui/dist/
+node_modules/
+ios/Licences.txt
+xcuserdata/
+vholta-data*/
+.DS_Store
+*.key
+*.p12
+*.pem
+.env*

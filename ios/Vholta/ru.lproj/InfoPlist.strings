@@ -1,0 +1,5 @@
+// Why each permission is needed
+"NSMicrophoneUsageDescription" = "Vholta использует микрофон в звонках и голосовых сообщениях. Без вас ничего не записывается.";
+"NSCameraUsageDescription" = "Vholta использует камеру в видеозвонках, для фото и чтения кодов друзей.";
+"NSBluetoothAlwaysUsageDescription" = "Vholta находит людей рядом и общается с ними по Bluetooth, без интернета.";
+"NSLocalNetworkUsageDescription" = "Vholta находит устройства в вашей сети и общается с ними напрямую, без сервера.";

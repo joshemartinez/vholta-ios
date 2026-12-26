@@ -1,0 +1,728 @@
+[
+  {
+    "id": "cristal",
+    "name": "Cristal",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#000000","foreground":"#f5f5f7","card":"#1c1c1e","cardForeground":"#f5f5f7","popover":"#2c2c2e","popoverForeground":"#f5f5f7","primary":"#f5f5f7","primaryForeground":"#000000","secondary":"#2c2c2e","secondaryForeground":"#f5f5f7","muted":"#1c1c1e","mutedForeground":"#98989d","accent":"#3a3a3c","accentForeground":"#f5f5f7","destructive":"#ff453a","border":"rgba(255, 255, 255, 0.10)","input":"rgba(255, 255, 255, 0.14)","ring":"#636366","sidebar":"#1c1c1e","sidebarForeground":"#f5f5f7","sidebarPrimary":"#0a84ff","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#2c2c2e","sidebarAccentForeground":"#f5f5f7","sidebarBorder":"rgba(255, 255, 255, 0.10)","sidebarRing":"#636366"},
+        "terminal": {"background":"#1c1c1e","foreground":"#f5f5f7","cursor":"#0a84ff","cursorAccent":"#ffffff","selection":"rgba(10, 132, 255, 0.32)","ansi":["#3a3a3c","#ff453a","#32d74b","#ffd60a","#0a84ff","#bf5af2","#64d2ff","#e5e5ea","#8e8e93","#ff6961","#4ae168","#ffe34d","#409cff","#da8fff","#8be0ff","#ffffff"]}
+      },
+      "light": {
+        "colors": {"background":"#f5f5f7","foreground":"#1d1d1f","card":"#ffffff","cardForeground":"#1d1d1f","popover":"#ffffff","popoverForeground":"#1d1d1f","primary":"#1d1d1f","primaryForeground":"#ffffff","secondary":"#ededf0","secondaryForeground":"#1d1d1f","muted":"#f2f2f7","mutedForeground":"#6e6e73","accent":"#e5e5ea","accentForeground":"#1d1d1f","destructive":"#e5372b","border":"rgba(0, 0, 0, 0.08)","input":"rgba(0, 0, 0, 0.11)","ring":"#aeaeb2","sidebar":"#ffffff","sidebarForeground":"#1d1d1f","sidebarPrimary":"#0071e3","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#ededf0","sidebarAccentForeground":"#1d1d1f","sidebarBorder":"rgba(0, 0, 0, 0.08)","sidebarRing":"#aeaeb2"},
+        "terminal": {"background":"#ffffff","foreground":"#1d1d1f","cursor":"#0071e3","cursorAccent":"#ffffff","selection":"rgba(0, 113, 227, 0.22)","ansi":["#1d1d1f","#d70015","#248a3d","#a05a00","#0040dd","#8944ab","#0071a4","#d1d1d6","#6e6e73","#e5372b","#1e9e4a","#c67a00","#0071e3","#a550c8","#0089bd","#1d1d1f"]}
+      },
+      "soft": {
+        "colors": {"background":"#f1ece4","foreground":"#35322e","card":"#faf6f0","cardForeground":"#35322e","popover":"#fbf9f3","popoverForeground":"#35322e","primary":"#35322e","primaryForeground":"#faf6f0","secondary":"#e9e3da","secondaryForeground":"#35322e","muted":"#eee9e1","mutedForeground":"#6c645e","accent":"#e3dcd2","accentForeground":"#35322e","destructive":"#c24e42","border":"rgba(58, 45, 29, 0.116)","input":"rgba(58, 45, 29, 0.153)","ring":"#b2aa9c","sidebar":"#f6f3ec","sidebarForeground":"#35322e","sidebarPrimary":"#0071e3","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e9e3da","sidebarAccentForeground":"#35322e","sidebarBorder":"rgba(58, 45, 29, 0.116)","sidebarRing":"#b2aa9c"},
+        "terminal": {"background":"#faf6f0","foreground":"#35322e","cursor":"#0071e3","cursorAccent":"#ffffff","selection":"rgba(0, 113, 227, 0.22)","ansi":["#1d1d1f","#d70015","#248a3d","#a05a00","#0040dd","#8944ab","#0071a4","#d1d1d6","#6e6e73","#e5372b","#1e9e4a","#c67a00","#0071e3","#a550c8","#0089bd","#1d1d1f"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-amatista-negra",
+    "name": "Amatista negra",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#16111e","foreground":"#e9e1f2","card":"#1b1227","cardForeground":"#e9e1f2","popover":"#20162d","popoverForeground":"#e9e1f2","primary":"#b58aef","primaryForeground":"#100817","secondary":"#291b3b","secondaryForeground":"#e9e1f2","muted":"#23182f","mutedForeground":"#aa98ba","accent":"#352148","accentForeground":"#f1e7ff","destructive":"#ef829d","border":"#3c294e","input":"#49315f","ring":"#b58aef","sidebar":"#08050c","sidebarForeground":"#e9e1f2","sidebarPrimary":"#b58aef","sidebarPrimaryForeground":"#100817","sidebarAccent":"#291b3b","sidebarAccentForeground":"#f1e7ff","sidebarBorder":"#3c294e","sidebarRing":"#b58aef","radius":"0.5rem"},
+        "terminal": {"background":"#000000","foreground":"#e9e1f2","cursor":"#b58aef","cursorAccent":"#000000","selection":"rgba(181, 138, 239, 0.28)","ansi":["#291b3b","#df7893","#8fbc9d","#d1b27e","#969ee0","#b58aef","#88b7c6","#d4c9df","#82708f","#f29aaf","#acdbb9","#ebcf9c","#b3baff","#d0aaff","#a4d4e1","#f1e7ff"]}
+      },
+      "light": {
+        "colors": {"background":"#f1edf6","foreground":"#2d1d3d","card":"#faf7fe","cardForeground":"#2d1d3d","popover":"#faf7fe","popoverForeground":"#2d1d3d","primary":"#7442a8","primaryForeground":"#ffffff","secondary":"#e5dbef","secondaryForeground":"#2d1d3d","muted":"#e9e1f0","mutedForeground":"#705b81","accent":"#ddcbed","accentForeground":"#38204e","destructive":"#ad365b","border":"#cbb9db","input":"#baa2cf","ring":"#7442a8","sidebar":"#e8dfef","sidebarForeground":"#2d1d3d","sidebarPrimary":"#7442a8","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#ddcbed","sidebarAccentForeground":"#38204e","sidebarBorder":"#cbb9db","sidebarRing":"#7442a8","radius":"0.5rem"},
+        "terminal": {"background":"#f1edf6","foreground":"#2d1d3d","cursor":"#7442a8","cursorAccent":"#ffffff","selection":"rgba(116, 66, 168, 0.18)","ansi":["#2d1d3d","#a83256","#356d49","#7c5d1e","#4c59a4","#7442a8","#276c7e","#705b81","#806b91","#b73860","#397750","#896519","#5663b5","#8750bb","#30798b","#38204e"]}
+      },
+      "soft": {
+        "colors": {"background":"#f0eae4","foreground":"#393237","card":"#f9f4f0","cardForeground":"#393237","popover":"#faf6f2","popoverForeground":"#393237","primary":"#4d3c54","primaryForeground":"#faf6f0","secondary":"#e6ded9","secondaryForeground":"#393237","muted":"#ebe4df","mutedForeground":"#6b6161","accent":"#e1d5d2","accentForeground":"#3c333b","destructive":"#b24e4f","border":"rgba(114, 96, 90, 0.374)","input":"rgba(110, 90, 87, 0.402)","ring":"#a18b9a","sidebar":"#f0eae7","sidebarForeground":"#393237","sidebarPrimary":"#7442a8","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e4d9d9","sidebarAccentForeground":"#3c333b","sidebarBorder":"rgba(114, 96, 90, 0.374)","sidebarRing":"#a18b9a","radius":"0.5rem"},
+        "terminal": {"background":"#f6f1ed","foreground":"#393237","cursor":"#7442a8","cursorAccent":"#ffffff","selection":"rgba(116, 66, 168, 0.18)","ansi":["#2d1d3d","#a83256","#356d49","#7c5d1e","#4c59a4","#7442a8","#276c7e","#705b81","#806b91","#b73860","#397750","#896519","#5663b5","#8750bb","#30798b","#38204e"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-cyber-violeta",
+    "name": "Neón violeta",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#190f29","foreground":"#f3eaff","card":"#231637","cardForeground":"#f3eaff","popover":"#231637","popoverForeground":"#f3eaff","primary":"#c77dff","primaryForeground":"#190f29","secondary":"#35234b","secondaryForeground":"#f3eaff","muted":"#35234b","mutedForeground":"#bda6d3","accent":"#35234b","accentForeground":"#f3eaff","destructive":"#ff718f","border":"#61407d","input":"#61407d","ring":"#c77dff","sidebar":"#231637","sidebarForeground":"#f3eaff","sidebarPrimary":"#c77dff","sidebarPrimaryForeground":"#190f29","sidebarAccent":"#35234b","sidebarAccentForeground":"#f3eaff","sidebarBorder":"#61407d","sidebarRing":"#c77dff","radius":"0.5rem"},
+        "terminal": {"background":"#190f29","foreground":"#f3eaff","cursor":"#c77dff","cursorAccent":"#190f29","selection":"color-mix(in srgb, #c77dff 28%, transparent)","ansi":["#35234b","#ff718f","#8df5ba","#f7e578","#8baaff","#ed82ff","#66edff","#f3eaff","#bda6d3","#ff718f","#8df5ba","#f7e578","#8baaff","#ed82ff","#66edff","#f3eaff"]}
+      },
+      "light": {
+        "colors": {"background":"#f4edff","foreground":"#321947","card":"#fdfaff","cardForeground":"#321947","popover":"#fdfaff","popoverForeground":"#321947","primary":"#7e28b6","primaryForeground":"#ffffff","secondary":"#e8d9f8","secondaryForeground":"#321947","muted":"#e8d9f8","mutedForeground":"#6f5385","accent":"#e8d9f8","accentForeground":"#321947","destructive":"#b52a52","border":"#c7a8df","input":"#c7a8df","ring":"#7e28b6","sidebar":"#fdfaff","sidebarForeground":"#321947","sidebarPrimary":"#7e28b6","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e8d9f8","sidebarAccentForeground":"#321947","sidebarBorder":"#c7a8df","sidebarRing":"#7e28b6","radius":"0.5rem"},
+        "terminal": {"background":"#f4edff","foreground":"#321947","cursor":"#7e28b6","cursorAccent":"#f4edff","selection":"color-mix(in srgb, #7e28b6 28%, transparent)","ansi":["#e8d9f8","#b52a52","#1b7045","#806000","#3b58b8","#9d279e","#076e82","#321947","#6f5385","#b52a52","#1b7045","#806000","#3b58b8","#9d279e","#076e82","#321947"]}
+      },
+      "soft": {
+        "colors": {"background":"#f0eae7","foreground":"#3b3139","card":"#f9f5f0","cardForeground":"#3b3139","popover":"#fbf7f3","popoverForeground":"#3b3139","primary":"#503558","primaryForeground":"#faf6f0","secondary":"#e7dddc","secondaryForeground":"#3b3139","muted":"#ebe2e1","mutedForeground":"#6d6063","accent":"#e4d9d5","accentForeground":"#3b3139","destructive":"#b44a4d","border":"rgba(113, 92, 91, 0.374)","input":"rgba(113, 92, 91, 0.402)","ring":"#a4849e","sidebar":"#f6f1ec","sidebarForeground":"#3b3139","sidebarPrimary":"#7e28b6","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e7dddc","sidebarAccentForeground":"#3b3139","sidebarBorder":"rgba(113, 92, 91, 0.374)","sidebarRing":"#a4849e","radius":"0.5rem"},
+        "terminal": {"background":"#f7f1f0","foreground":"#3b3139","cursor":"#7e28b6","cursorAccent":"#f4edff","selection":"color-mix(in srgb, #7e28b6 28%, transparent)","ansi":["#e8d9f8","#b52a52","#1b7045","#806000","#3b58b8","#9d279e","#076e82","#321947","#6f5385","#b52a52","#1b7045","#806000","#3b58b8","#9d279e","#076e82","#321947"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-cyber-acido",
+    "name": "Código ácido",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#0e1a14","foreground":"#e8ffe9","card":"#15271c","cardForeground":"#e8ffe9","popover":"#15271c","popoverForeground":"#e8ffe9","primary":"#a3ff12","primaryForeground":"#102006","secondary":"#243a29","secondaryForeground":"#e8ffe9","muted":"#243a29","mutedForeground":"#a1c3a4","accent":"#243a29","accentForeground":"#e8ffe9","destructive":"#ff7c98","border":"#426440","input":"#426440","ring":"#a3ff12","sidebar":"#15271c","sidebarForeground":"#e8ffe9","sidebarPrimary":"#a3ff12","sidebarPrimaryForeground":"#102006","sidebarAccent":"#243a29","sidebarAccentForeground":"#e8ffe9","sidebarBorder":"#426440","sidebarRing":"#a3ff12","radius":"0.5rem"},
+        "terminal": {"background":"#0e1a14","foreground":"#e8ffe9","cursor":"#a3ff12","cursorAccent":"#0e1a14","selection":"color-mix(in srgb, #a3ff12 28%, transparent)","ansi":["#243a29","#ff7c98","#a3ff12","#e6f76a","#8ab4ff","#f28dff","#4defd1","#e8ffe9","#a1c3a4","#ff7c98","#a3ff12","#e6f76a","#8ab4ff","#f28dff","#4defd1","#e8ffe9"]}
+      },
+      "light": {
+        "colors": {"background":"#eff8e6","foreground":"#20351a","card":"#fbfff5","cardForeground":"#20351a","popover":"#fbfff5","popoverForeground":"#20351a","primary":"#426c00","primaryForeground":"#ffffff","secondary":"#dfedcf","secondaryForeground":"#20351a","muted":"#dfedcf","mutedForeground":"#536d44","accent":"#dfedcf","accentForeground":"#20351a","destructive":"#b52e52","border":"#b0c88e","input":"#b0c88e","ring":"#426c00","sidebar":"#fbfff5","sidebarForeground":"#20351a","sidebarPrimary":"#426c00","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#dfedcf","sidebarAccentForeground":"#20351a","sidebarBorder":"#b0c88e","sidebarRing":"#426c00","radius":"0.5rem"},
+        "terminal": {"background":"#eff8e6","foreground":"#20351a","cursor":"#426c00","cursorAccent":"#eff8e6","selection":"color-mix(in srgb, #426c00 28%, transparent)","ansi":["#dfedcf","#b52e52","#426c00","#766000","#355fb0","#9b359e","#087360","#20351a","#536d44","#b52e52","#426c00","#766000","#355fb0","#9b359e","#087360","#20351a"]}
+      },
+      "soft": {
+        "colors": {"background":"#efede0","foreground":"#36392d","card":"#f9f6ed","cardForeground":"#36392d","popover":"#faf9f0","popoverForeground":"#36392d","primary":"#3f4825","primaryForeground":"#faf6f0","secondary":"#e5e3d0","secondaryForeground":"#36392d","muted":"#e8e7d5","mutedForeground":"#666654","accent":"#e1dfca","accentForeground":"#36392d","destructive":"#b44c4d","border":"rgba(107, 101, 69, 0.374)","input":"rgba(107, 101, 69, 0.402)","ring":"#93976b","sidebar":"#f5f3e9","sidebarForeground":"#36392d","sidebarPrimary":"#426c00","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e5e3d0","sidebarAccentForeground":"#36392d","sidebarBorder":"rgba(107, 101, 69, 0.374)","sidebarRing":"#93976b","radius":"0.5rem"},
+        "terminal": {"background":"#f5f4e9","foreground":"#36392d","cursor":"#426c00","cursorAccent":"#eff8e6","selection":"color-mix(in srgb, #426c00 28%, transparent)","ansi":["#dfedcf","#b52e52","#426c00","#766000","#355fb0","#9b359e","#087360","#20351a","#536d44","#b52e52","#426c00","#766000","#355fb0","#9b359e","#087360","#20351a"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-cyber-reactor",
+    "name": "Reactor",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#1e1311","foreground":"#fff0e5","card":"#2d1c18","cardForeground":"#fff0e5","popover":"#2d1c18","popoverForeground":"#fff0e5","primary":"#ff9345","primaryForeground":"#291308","secondary":"#432b23","secondaryForeground":"#fff0e5","muted":"#432b23","mutedForeground":"#d0ad98","accent":"#432b23","accentForeground":"#fff0e5","destructive":"#ff7e87","border":"#78503b","input":"#78503b","ring":"#ff9345","sidebar":"#2d1c18","sidebarForeground":"#fff0e5","sidebarPrimary":"#ff9345","sidebarPrimaryForeground":"#291308","sidebarAccent":"#432b23","sidebarAccentForeground":"#fff0e5","sidebarBorder":"#78503b","sidebarRing":"#ff9345","radius":"0.5rem"},
+        "terminal": {"background":"#1e1311","foreground":"#fff0e5","cursor":"#ff9345","cursorAccent":"#1e1311","selection":"color-mix(in srgb, #ff9345 28%, transparent)","ansi":["#432b23","#ff7e87","#b5ed81","#ffd16a","#80baff","#ff8cda","#69e5ed","#fff0e5","#d0ad98","#ff7e87","#b5ed81","#ffd16a","#80baff","#ff8cda","#69e5ed","#fff0e5"]}
+      },
+      "light": {
+        "colors": {"background":"#fff0e7","foreground":"#492619","card":"#fffaf6","cardForeground":"#492619","popover":"#fffaf6","popoverForeground":"#492619","primary":"#aa4200","primaryForeground":"#ffffff","secondary":"#f5dccb","secondaryForeground":"#492619","muted":"#f5dccb","mutedForeground":"#835b45","accent":"#f5dccb","accentForeground":"#492619","destructive":"#b52d42","border":"#d8ad90","input":"#d8ad90","ring":"#aa4200","sidebar":"#fffaf6","sidebarForeground":"#492619","sidebarPrimary":"#aa4200","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#f5dccb","sidebarAccentForeground":"#492619","sidebarBorder":"#d8ad90","sidebarRing":"#aa4200","radius":"0.5rem"},
+        "terminal": {"background":"#fff0e7","foreground":"#492619","cursor":"#aa4200","cursorAccent":"#fff0e7","selection":"color-mix(in srgb, #aa4200 28%, transparent)","ansi":["#f5dccb","#b52d42","#426f17","#856000","#285fb0","#a12d82","#08727b","#492619","#835b45","#b52d42","#426f17","#856000","#285fb0","#a12d82","#08727b","#492619"]}
+      },
+      "soft": {
+        "colors": {"background":"#f3ebe0","foreground":"#41342c","card":"#faf5ed","cardForeground":"#41342c","popover":"#fbf7f0","popoverForeground":"#41342c","primary":"#5c3c25","primaryForeground":"#faf6f0","secondary":"#ebdecf","secondaryForeground":"#41342c","muted":"#efe2d4","mutedForeground":"#706154","accent":"#e7dac9","accentForeground":"#41342c","destructive":"#b44b48","border":"rgba(118, 93, 69, 0.374)","input":"rgba(118, 93, 69, 0.402)","ring":"#b08b6b","sidebar":"#f6f1e9","sidebarForeground":"#41342c","sidebarPrimary":"#aa4200","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#ebdecf","sidebarAccentForeground":"#41342c","sidebarBorder":"rgba(118, 93, 69, 0.374)","sidebarRing":"#b08b6b","radius":"0.5rem"},
+        "terminal": {"background":"#faf2e9","foreground":"#41342c","cursor":"#aa4200","cursorAccent":"#fff0e7","selection":"color-mix(in srgb, #aa4200 28%, transparent)","ansi":["#f5dccb","#b52d42","#426f17","#856000","#285fb0","#a12d82","#08727b","#492619","#835b45","#b52d42","#426f17","#856000","#285fb0","#a12d82","#08727b","#492619"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-cyber-voltaje",
+    "name": "Alto voltaje",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#191a10","foreground":"#fafce3","card":"#252719","cardForeground":"#fafce3","popover":"#252719","popoverForeground":"#fafce3","primary":"#f5ff3d","primaryForeground":"#1c2006","secondary":"#373b24","secondaryForeground":"#fafce3","muted":"#373b24","mutedForeground":"#bfc39a","accent":"#373b24","accentForeground":"#fafce3","destructive":"#ff808c","border":"#63693b","input":"#63693b","ring":"#f5ff3d","sidebar":"#252719","sidebarForeground":"#fafce3","sidebarPrimary":"#f5ff3d","sidebarPrimaryForeground":"#1c2006","sidebarAccent":"#373b24","sidebarAccentForeground":"#fafce3","sidebarBorder":"#63693b","sidebarRing":"#f5ff3d","radius":"0.5rem"},
+        "terminal": {"background":"#191a10","foreground":"#fafce3","cursor":"#f5ff3d","cursorAccent":"#191a10","selection":"color-mix(in srgb, #f5ff3d 28%, transparent)","ansi":["#373b24","#ff808c","#b5f576","#f5ff3d","#8aafff","#f88df6","#6ce9df","#fafce3","#bfc39a","#ff808c","#b5f576","#f5ff3d","#8aafff","#f88df6","#6ce9df","#fafce3"]}
+      },
+      "light": {
+        "colors": {"background":"#f8f8e4","foreground":"#343719","card":"#fffff5","cardForeground":"#343719","popover":"#fffff5","popoverForeground":"#343719","primary":"#686600","primaryForeground":"#ffffff","secondary":"#e9eac5","secondaryForeground":"#343719","muted":"#e9eac5","mutedForeground":"#666b3d","accent":"#e9eac5","accentForeground":"#343719","destructive":"#b13249","border":"#c4c68e","input":"#c4c68e","ring":"#686600","sidebar":"#fffff5","sidebarForeground":"#343719","sidebarPrimary":"#686600","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e9eac5","sidebarAccentForeground":"#343719","sidebarBorder":"#c4c68e","sidebarRing":"#686600","radius":"0.5rem"},
+        "terminal": {"background":"#f8f8e4","foreground":"#343719","cursor":"#686600","cursorAccent":"#f8f8e4","selection":"color-mix(in srgb, #686600 28%, transparent)","ansi":["#e9eac5","#b13249","#46721d","#786200","#375bb5","#9c339c","#08746b","#343719","#666b3d","#b13249","#46721d","#786200","#375bb5","#9c339c","#08746b","#343719"]}
+      },
+      "soft": {
+        "colors": {"background":"#f2eddf","foreground":"#3b392c","card":"#faf6ed","cardForeground":"#3b392c","popover":"#fbf9f0","popoverForeground":"#3b392c","primary":"#4a4625","primaryForeground":"#faf6f0","secondary":"#e8e2ce","secondaryForeground":"#3b392c","muted":"#ebe6d3","mutedForeground":"#6a6553","accent":"#e4dec7","accentForeground":"#3b392c","destructive":"#b34d4a","border":"rgba(112, 100, 69, 0.374)","input":"rgba(112, 100, 69, 0.402)","ring":"#9e966b","sidebar":"#f6f3e9","sidebarForeground":"#3b392c","sidebarPrimary":"#686600","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e8e2ce","sidebarAccentForeground":"#3b392c","sidebarBorder":"rgba(112, 100, 69, 0.374)","sidebarRing":"#9e966b","radius":"0.5rem"},
+        "terminal": {"background":"#f8f4e8","foreground":"#3b392c","cursor":"#686600","cursorAccent":"#f8f8e4","selection":"color-mix(in srgb, #686600 28%, transparent)","ansi":["#e9eac5","#b13249","#46721d","#786200","#375bb5","#9c339c","#08746b","#343719","#666b3d","#b13249","#46721d","#786200","#375bb5","#9c339c","#08746b","#343719"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-cyber-holograma",
+    "name": "Holograma",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#0e1a24","foreground":"#e6faff","card":"#142735","cardForeground":"#e6faff","popover":"#142735","popoverForeground":"#e6faff","primary":"#40efff","primaryForeground":"#07242c","secondary":"#203b4b","secondaryForeground":"#e6faff","muted":"#203b4b","mutedForeground":"#9ebfce","accent":"#203b4b","accentForeground":"#e6faff","destructive":"#ff7fa8","border":"#35657a","input":"#35657a","ring":"#40efff","sidebar":"#142735","sidebarForeground":"#e6faff","sidebarPrimary":"#40efff","sidebarPrimaryForeground":"#07242c","sidebarAccent":"#203b4b","sidebarAccentForeground":"#e6faff","sidebarBorder":"#35657a","sidebarRing":"#40efff","radius":"0.5rem"},
+        "terminal": {"background":"#0e1a24","foreground":"#e6faff","cursor":"#40efff","cursorAccent":"#0e1a24","selection":"color-mix(in srgb, #40efff 28%, transparent)","ansi":["#203b4b","#ff7fa8","#7af2bf","#f5e580","#86adff","#da94ff","#40efff","#e6faff","#9ebfce","#ff7fa8","#7af2bf","#f5e580","#86adff","#da94ff","#40efff","#e6faff"]}
+      },
+      "light": {
+        "colors": {"background":"#eaf9fc","foreground":"#173d4c","card":"#f7feff","cardForeground":"#173d4c","popover":"#f7feff","popoverForeground":"#173d4c","primary":"#006d80","primaryForeground":"#ffffff","secondary":"#d3edf3","secondaryForeground":"#173d4c","muted":"#d3edf3","mutedForeground":"#446978","accent":"#d3edf3","accentForeground":"#173d4c","destructive":"#b42d5a","border":"#9fcbd7","input":"#9fcbd7","ring":"#006d80","sidebar":"#f7feff","sidebarForeground":"#173d4c","sidebarPrimary":"#006d80","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#d3edf3","sidebarAccentForeground":"#173d4c","sidebarBorder":"#9fcbd7","sidebarRing":"#006d80","radius":"0.5rem"},
+        "terminal": {"background":"#eaf9fc","foreground":"#173d4c","cursor":"#006d80","cursorAccent":"#eaf9fc","selection":"color-mix(in srgb, #006d80 28%, transparent)","ansi":["#d3edf3","#b42d5a","#167149","#806200","#355db5","#8837ac","#006d80","#173d4c","#446978","#b42d5a","#167149","#806200","#355db5","#8837ac","#006d80","#173d4c"]}
+      },
+      "soft": {
+        "colors": {"background":"#eeede6","foreground":"#333b3b","card":"#f8f6f0","cardForeground":"#333b3b","popover":"#f9f8f3","popoverForeground":"#333b3b","primary":"#2d4849","primaryForeground":"#faf6f0","secondary":"#e1e3db","secondaryForeground":"#333b3b","muted":"#e5e7e0","mutedForeground":"#646562","accent":"#dedfd4","accentForeground":"#333b3b","destructive":"#b44b4f","border":"rgba(102, 101, 89, 0.374)","input":"rgba(102, 101, 89, 0.402)","ring":"#81978e","sidebar":"#f4f2ec","sidebarForeground":"#333b3b","sidebarPrimary":"#006d80","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e1e3db","sidebarAccentForeground":"#333b3b","sidebarBorder":"rgba(102, 101, 89, 0.374)","sidebarRing":"#81978e","radius":"0.5rem"},
+        "terminal": {"background":"#f4f5ef","foreground":"#333b3b","cursor":"#006d80","cursorAccent":"#eaf9fc","selection":"color-mix(in srgb, #006d80 28%, transparent)","ansi":["#d3edf3","#b42d5a","#167149","#806200","#355db5","#8837ac","#006d80","#173d4c","#446978","#b42d5a","#167149","#806200","#355db5","#8837ac","#006d80","#173d4c"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-violeta-profundo",
+    "name": "Violeta profundo",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#16111e","foreground":"#d4cedc","card":"#18131f","cardForeground":"#d4cedc","popover":"#18131f","popoverForeground":"#d4cedc","primary":"#9981b4","primaryForeground":"#16111e","secondary":"#241d2e","secondaryForeground":"#d4cedc","muted":"#241d2e","mutedForeground":"#9a8fa8","accent":"#241d2e","accentForeground":"#d4cedc","destructive":"#b58b95","border":"#332a40","input":"#332a40","ring":"#9981b4","sidebar":"#18131f","sidebarForeground":"#d4cedc","sidebarPrimary":"#9981b4","sidebarPrimaryForeground":"#16111e","sidebarAccent":"#241d2e","sidebarAccentForeground":"#d4cedc","sidebarBorder":"#332a40","sidebarRing":"#9981b4","radius":"0.5rem"},
+        "terminal": {"background":"#16111e","foreground":"#d4cedc","cursor":"#9981b4","cursorAccent":"#16111e","selection":"color-mix(in srgb, #9981b4 25%, transparent)","ansi":["#241d2e","#b58b95","#8fa995","#b6a17e","#8b9dbb","#9981b4","#86a6ad","#d4cedc","#9a8fa8","#b58b95","#8fa995","#b6a17e","#8b9dbb","#9981b4","#86a6ad","#d4cedc"]}
+      },
+      "light": {
+        "colors": {"background":"#efecf3","foreground":"#302939","card":"#f8f6fa","cardForeground":"#302939","popover":"#f8f6fa","popoverForeground":"#302939","primary":"#6d5288","primaryForeground":"#ffffff","secondary":"#e1dbe8","secondaryForeground":"#302939","muted":"#e1dbe8","mutedForeground":"#63576f","accent":"#e1dbe8","accentForeground":"#302939","destructive":"#964e62","border":"#c9bfd4","input":"#c9bfd4","ring":"#6d5288","sidebar":"#f8f6fa","sidebarForeground":"#302939","sidebarPrimary":"#6d5288","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e1dbe8","sidebarAccentForeground":"#302939","sidebarBorder":"#c9bfd4","sidebarRing":"#6d5288","radius":"0.5rem"},
+        "terminal": {"background":"#efecf3","foreground":"#302939","cursor":"#6d5288","cursorAccent":"#efecf3","selection":"color-mix(in srgb, #6d5288 25%, transparent)","ansi":["#e1dbe8","#964e62","#466c50","#786021","#4e628c","#6d5288","#396c77","#302939","#63576f","#964e62","#466c50","#786021","#4e628c","#6d5288","#396c77","#302939"]}
+      },
+      "soft": {
+        "colors": {"background":"#efeae3","foreground":"#3a3535","card":"#f8f4ee","cardForeground":"#3a3535","popover":"#f9f6f1","popoverForeground":"#3a3535","primary":"#4b414c","primaryForeground":"#faf6f0","secondary":"#e5ded7","secondaryForeground":"#3a3535","muted":"#e9e2dc","mutedForeground":"#6b615f","accent":"#e2dad1","accentForeground":"#3a3535","destructive":"#ac5451","border":"rgba(114, 98, 88, 0.374)","input":"rgba(114, 98, 88, 0.402)","ring":"#9f9091","sidebar":"#f4f0ea","sidebarForeground":"#3a3535","sidebarPrimary":"#6d5288","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e5ded7","sidebarAccentForeground":"#3a3535","sidebarBorder":"rgba(114, 98, 88, 0.374)","sidebarRing":"#9f9091","radius":"0.5rem"},
+        "terminal": {"background":"#f5f1ed","foreground":"#3a3535","cursor":"#6d5288","cursorAccent":"#efecf3","selection":"color-mix(in srgb, #6d5288 25%, transparent)","ansi":["#e1dbe8","#964e62","#466c50","#786021","#4e628c","#6d5288","#396c77","#302939","#63576f","#964e62","#466c50","#786021","#4e628c","#6d5288","#396c77","#302939"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-ciruela-nocturna",
+    "name": "Ciruela nocturna",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#151015","foreground":"#d8cfd6","card":"#1f171e","cardForeground":"#d8cfd6","popover":"#1f171e","popoverForeground":"#d8cfd6","primary":"#ad8aa5","primaryForeground":"#151015","secondary":"#2d222c","secondaryForeground":"#d8cfd6","muted":"#2d222c","mutedForeground":"#a38f9e","accent":"#2d222c","accentForeground":"#d8cfd6","destructive":"#bd8e96","border":"#3d2e3b","input":"#3d2e3b","ring":"#ad8aa5","sidebar":"#1f171e","sidebarForeground":"#d8cfd6","sidebarPrimary":"#ad8aa5","sidebarPrimaryForeground":"#151015","sidebarAccent":"#2d222c","sidebarAccentForeground":"#d8cfd6","sidebarBorder":"#3d2e3b","sidebarRing":"#ad8aa5","radius":"0.5rem"},
+        "terminal": {"background":"#151015","foreground":"#d8cfd6","cursor":"#ad8aa5","cursorAccent":"#151015","selection":"color-mix(in srgb, #ad8aa5 25%, transparent)","ansi":["#2d222c","#bd8e96","#99aa92","#b7a181","#929fb9","#ad8aa5","#89a8ad","#d8cfd6","#a38f9e","#bd8e96","#99aa92","#b7a181","#929fb9","#ad8aa5","#89a8ad","#d8cfd6"]}
+      },
+      "light": {
+        "colors": {"background":"#f2ecef","foreground":"#382b35","card":"#faf6f8","cardForeground":"#382b35","popover":"#faf6f8","popoverForeground":"#382b35","primary":"#80546f","primaryForeground":"#ffffff","secondary":"#e6dce3","secondaryForeground":"#382b35","muted":"#e6dce3","mutedForeground":"#6a5664","accent":"#e6dce3","accentForeground":"#382b35","destructive":"#985361","border":"#cebfca","input":"#cebfca","ring":"#80546f","sidebar":"#faf6f8","sidebarForeground":"#382b35","sidebarPrimary":"#80546f","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e6dce3","sidebarAccentForeground":"#382b35","sidebarBorder":"#cebfca","sidebarRing":"#80546f","radius":"0.5rem"},
+        "terminal": {"background":"#f2ecef","foreground":"#382b35","cursor":"#80546f","cursorAccent":"#f2ecef","selection":"color-mix(in srgb, #80546f 25%, transparent)","ansi":["#e6dce3","#985361","#4e6c47","#7b602d","#51628a","#80546f","#3e6e75","#382b35","#6a5664","#985361","#4e6c47","#7b602d","#51628a","#80546f","#3e6e75","#382b35"]}
+      },
+      "soft": {
+        "colors": {"background":"#f0eae2","foreground":"#3c3634","card":"#f9f4ee","cardForeground":"#3c3634","popover":"#faf6f1","popoverForeground":"#3c3634","primary":"#504145","primaryForeground":"#faf6f0","secondary":"#e7ded6","secondaryForeground":"#3c3634","muted":"#eae2db","mutedForeground":"#6c615d","accent":"#e3dad0","accentForeground":"#3c3634","destructive":"#ac5651","border":"rgba(115, 98, 85, 0.374)","input":"rgba(115, 98, 85, 0.402)","ring":"#a5908a","sidebar":"#f5f0ea","sidebarForeground":"#3c3634","sidebarPrimary":"#80546f","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e7ded6","sidebarAccentForeground":"#3c3634","sidebarBorder":"rgba(115, 98, 85, 0.374)","sidebarRing":"#a5908a","radius":"0.5rem"},
+        "terminal": {"background":"#f6f1eb","foreground":"#3c3634","cursor":"#80546f","cursorAccent":"#f2ecef","selection":"color-mix(in srgb, #80546f 25%, transparent)","ansi":["#e6dce3","#985361","#4e6c47","#7b602d","#51628a","#80546f","#3e6e75","#382b35","#6a5664","#985361","#4e6c47","#7b602d","#51628a","#80546f","#3e6e75","#382b35"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-tinta-azul",
+    "name": "Tinta azul",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#0e121a","foreground":"#cdd4de","card":"#151b26","cardForeground":"#cdd4de","popover":"#151b26","popoverForeground":"#cdd4de","primary":"#829cbd","primaryForeground":"#0e121a","secondary":"#202a38","secondaryForeground":"#cdd4de","muted":"#202a38","mutedForeground":"#8e9eb3","accent":"#202a38","accentForeground":"#cdd4de","destructive":"#b88c95","border":"#2e3c4e","input":"#2e3c4e","ring":"#829cbd","sidebar":"#151b26","sidebarForeground":"#cdd4de","sidebarPrimary":"#829cbd","sidebarPrimaryForeground":"#0e121a","sidebarAccent":"#202a38","sidebarAccentForeground":"#cdd4de","sidebarBorder":"#2e3c4e","sidebarRing":"#829cbd","radius":"0.5rem"},
+        "terminal": {"background":"#0e121a","foreground":"#cdd4de","cursor":"#829cbd","cursorAccent":"#0e121a","selection":"color-mix(in srgb, #829cbd 25%, transparent)","ansi":["#202a38","#b88c95","#8eaa9c","#b4a580","#829cbd","#a294b8","#81a7b2","#cdd4de","#8e9eb3","#b88c95","#8eaa9c","#b4a580","#829cbd","#a294b8","#81a7b2","#cdd4de"]}
+      },
+      "light": {
+        "colors": {"background":"#ecf0f5","foreground":"#293648","card":"#f7f9fc","cardForeground":"#293648","popover":"#f7f9fc","popoverForeground":"#293648","primary":"#47658b","primaryForeground":"#ffffff","secondary":"#dce3ed","secondaryForeground":"#293648","muted":"#dce3ed","mutedForeground":"#526175","accent":"#dce3ed","accentForeground":"#293648","destructive":"#995363","border":"#bdcadb","input":"#bdcadb","ring":"#47658b","sidebar":"#f7f9fc","sidebarForeground":"#293648","sidebarPrimary":"#47658b","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#dce3ed","sidebarAccentForeground":"#293648","sidebarBorder":"#bdcadb","sidebarRing":"#47658b","radius":"0.5rem"},
+        "terminal": {"background":"#ecf0f5","foreground":"#293648","cursor":"#47658b","cursorAccent":"#ecf0f5","selection":"color-mix(in srgb, #47658b 25%, transparent)","ansi":["#dce3ed","#995363","#436d57","#776126","#47658b","#755a8e","#376d7d","#293648","#526175","#995363","#436d57","#776126","#47658b","#755a8e","#376d7d","#293648"]}
+      },
+      "soft": {
+        "colors": {"background":"#eeebe4","foreground":"#38393a","card":"#f8f5ef","cardForeground":"#38393a","popover":"#f9f7f2","popoverForeground":"#38393a","primary":"#41464c","primaryForeground":"#faf6f0","secondary":"#e4e0d9","secondaryForeground":"#38393a","muted":"#e8e4de","mutedForeground":"#666361","accent":"#e0dcd2","accentForeground":"#38393a","destructive":"#ac5652","border":"rgba(111, 101, 90, 0.374)","input":"rgba(111, 101, 90, 0.402)","ring":"#959591","sidebar":"#f4f1eb","sidebarForeground":"#38393a","sidebarPrimary":"#47658b","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e4e0d9","sidebarAccentForeground":"#38393a","sidebarBorder":"rgba(111, 101, 90, 0.374)","sidebarRing":"#959591","radius":"0.5rem"},
+        "terminal": {"background":"#f5f2ed","foreground":"#38393a","cursor":"#47658b","cursorAccent":"#ecf0f5","selection":"color-mix(in srgb, #47658b 25%, transparent)","ansi":["#dce3ed","#995363","#436d57","#776126","#47658b","#755a8e","#376d7d","#293648","#526175","#995363","#436d57","#776126","#47658b","#755a8e","#376d7d","#293648"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-petroleo",
+    "name": "Petróleo",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#0d1517","foreground":"#cbd7d8","card":"#141f22","cardForeground":"#cbd7d8","popover":"#141f22","popoverForeground":"#cbd7d8","primary":"#7fa8ad","primaryForeground":"#0d1517","secondary":"#1f2e32","secondaryForeground":"#cbd7d8","muted":"#1f2e32","mutedForeground":"#8da4a8","accent":"#1f2e32","accentForeground":"#cbd7d8","destructive":"#b68e91","border":"#2e4247","input":"#2e4247","ring":"#7fa8ad","sidebar":"#141f22","sidebarForeground":"#cbd7d8","sidebarPrimary":"#7fa8ad","sidebarPrimaryForeground":"#0d1517","sidebarAccent":"#1f2e32","sidebarAccentForeground":"#cbd7d8","sidebarBorder":"#2e4247","sidebarRing":"#7fa8ad","radius":"0.5rem"},
+        "terminal": {"background":"#0d1517","foreground":"#cbd7d8","cursor":"#7fa8ad","cursorAccent":"#0d1517","selection":"color-mix(in srgb, #7fa8ad 25%, transparent)","ansi":["#1f2e32","#b68e91","#8eab98","#b3a580","#8a9fba","#a793b0","#7fa8ad","#cbd7d8","#8da4a8","#b68e91","#8eab98","#b3a580","#8a9fba","#a793b0","#7fa8ad","#cbd7d8"]}
+      },
+      "light": {
+        "colors": {"background":"#ebf1f1","foreground":"#293b3e","card":"#f6fafa","cardForeground":"#293b3e","popover":"#f6fafa","popoverForeground":"#293b3e","primary":"#3d6d75","primaryForeground":"#ffffff","secondary":"#d9e6e7","secondaryForeground":"#293b3e","muted":"#d9e6e7","mutedForeground":"#4d6469","accent":"#d9e6e7","accentForeground":"#293b3e","destructive":"#96575e","border":"#b8ced1","input":"#b8ced1","ring":"#3d6d75","sidebar":"#f6fafa","sidebarForeground":"#293b3e","sidebarPrimary":"#3d6d75","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#d9e6e7","sidebarAccentForeground":"#293b3e","sidebarBorder":"#b8ced1","sidebarRing":"#3d6d75","radius":"0.5rem"},
+        "terminal": {"background":"#ebf1f1","foreground":"#293b3e","cursor":"#3d6d75","cursorAccent":"#ebf1f1","selection":"color-mix(in srgb, #3d6d75 25%, transparent)","ansi":["#d9e6e7","#96575e","#486e53","#786329","#4c6587","#795c85","#3d6d75","#293b3e","#4d6469","#96575e","#486e53","#786329","#4c6587","#795c85","#3d6d75","#293b3e"]}
+      },
+      "soft": {
+        "colors": {"background":"#eeebe3","foreground":"#383a37","card":"#f7f5ee","cardForeground":"#383a37","popover":"#f9f7f1","popoverForeground":"#383a37","primary":"#3e4846","primaryForeground":"#faf6f0","secondary":"#e3e1d7","secondaryForeground":"#383a37","muted":"#e7e5dc","mutedForeground":"#64645e","accent":"#dfddd1","accentForeground":"#383a37","destructive":"#ac5750","border":"rgba(109, 102, 87, 0.374)","input":"rgba(109, 102, 87, 0.402)","ring":"#92978b","sidebar":"#f4f1ea","sidebarForeground":"#383a37","sidebarPrimary":"#3d6d75","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e3e1d7","sidebarAccentForeground":"#383a37","sidebarBorder":"rgba(109, 102, 87, 0.374)","sidebarRing":"#92978b","radius":"0.5rem"},
+        "terminal": {"background":"#f4f2ec","foreground":"#383a37","cursor":"#3d6d75","cursorAccent":"#ebf1f1","selection":"color-mix(in srgb, #3d6d75 25%, transparent)","ansi":["#d9e6e7","#96575e","#486e53","#786329","#4c6587","#795c85","#3d6d75","#293b3e","#4d6469","#96575e","#486e53","#786329","#4c6587","#795c85","#3d6d75","#293b3e"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-pino-oscuro",
+    "name": "Pino oscuro",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#101612","foreground":"#cfd8cf","card":"#18201b","cardForeground":"#cfd8cf","popover":"#18201b","popoverForeground":"#cfd8cf","primary":"#8da78f","primaryForeground":"#101612","secondary":"#242f27","secondaryForeground":"#cfd8cf","muted":"#242f27","mutedForeground":"#92a493","accent":"#242f27","accentForeground":"#cfd8cf","destructive":"#b98e87","border":"#344237","input":"#344237","ring":"#8da78f","sidebar":"#18201b","sidebarForeground":"#cfd8cf","sidebarPrimary":"#8da78f","sidebarPrimaryForeground":"#101612","sidebarAccent":"#242f27","sidebarAccentForeground":"#cfd8cf","sidebarBorder":"#344237","sidebarRing":"#8da78f","radius":"0.5rem"},
+        "terminal": {"background":"#101612","foreground":"#cfd8cf","cursor":"#8da78f","cursorAccent":"#101612","selection":"color-mix(in srgb, #8da78f 25%, transparent)","ansi":["#242f27","#b98e87","#8da78f","#b3a17d","#8e9fb3","#a593ab","#83a8a2","#cfd8cf","#92a493","#b98e87","#8da78f","#b3a17d","#8e9fb3","#a593ab","#83a8a2","#cfd8cf"]}
+      },
+      "light": {
+        "colors": {"background":"#edf1eb","foreground":"#2e3d2f","card":"#f7faf5","cardForeground":"#2e3d2f","popover":"#f7faf5","popoverForeground":"#2e3d2f","primary":"#4b704e","primaryForeground":"#ffffff","secondary":"#dde5d9","secondaryForeground":"#2e3d2f","muted":"#dde5d9","mutedForeground":"#556853","accent":"#dde5d9","accentForeground":"#2e3d2f","destructive":"#975649","border":"#becdb9","input":"#becdb9","ring":"#4b704e","sidebar":"#f7faf5","sidebarForeground":"#2e3d2f","sidebarPrimary":"#4b704e","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#dde5d9","sidebarAccentForeground":"#2e3d2f","sidebarBorder":"#becdb9","sidebarRing":"#4b704e","radius":"0.5rem"},
+        "terminal": {"background":"#edf1eb","foreground":"#2e3d2f","cursor":"#4b704e","cursorAccent":"#edf1eb","selection":"color-mix(in srgb, #4b704e 25%, transparent)","ansi":["#dde5d9","#975649","#4b704e","#79612b","#52678a","#7c6085","#3f7068","#2e3d2f","#556853","#975649","#4b704e","#79612b","#52678a","#7c6085","#3f7068","#2e3d2f"]}
+      },
+      "soft": {
+        "colors": {"background":"#eeebe1","foreground":"#3a3b33","card":"#f8f5ed","cardForeground":"#3a3b33","popover":"#f9f7f0","popoverForeground":"#3a3b33","primary":"#42493b","primaryForeground":"#faf6f0","secondary":"#e4e1d3","secondaryForeground":"#3a3b33","muted":"#e8e5d8","mutedForeground":"#666457","accent":"#e1dccd","accentForeground":"#3a3b33","destructive":"#ac574a","border":"rgba(111, 102, 81, 0.374)","input":"rgba(111, 102, 81, 0.402)","ring":"#969880","sidebar":"#f4f1e9","sidebarForeground":"#3a3b33","sidebarPrimary":"#4b704e","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e4e1d3","sidebarAccentForeground":"#3a3b33","sidebarBorder":"rgba(111, 102, 81, 0.374)","sidebarRing":"#969880","radius":"0.5rem"},
+        "terminal": {"background":"#f5f2ea","foreground":"#3a3b33","cursor":"#4b704e","cursorAccent":"#edf1eb","selection":"color-mix(in srgb, #4b704e 25%, transparent)","ansi":["#dde5d9","#975649","#4b704e","#79612b","#52678a","#7c6085","#3f7068","#2e3d2f","#556853","#975649","#4b704e","#79612b","#52678a","#7c6085","#3f7068","#2e3d2f"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-oliva-ahumado",
+    "name": "Oliva ahumado",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#15160f","foreground":"#d5d7c9","card":"#1e2017","cardForeground":"#d5d7c9","popover":"#1e2017","popoverForeground":"#d5d7c9","primary":"#a1a77f","primaryForeground":"#15160f","secondary":"#2c2f22","secondaryForeground":"#d5d7c9","muted":"#2c2f22","mutedForeground":"#9fa38a","accent":"#2c2f22","accentForeground":"#d5d7c9","destructive":"#b88f82","border":"#3f4331","input":"#3f4331","ring":"#a1a77f","sidebar":"#1e2017","sidebarForeground":"#d5d7c9","sidebarPrimary":"#a1a77f","sidebarPrimaryForeground":"#15160f","sidebarAccent":"#2c2f22","sidebarAccentForeground":"#d5d7c9","sidebarBorder":"#3f4331","sidebarRing":"#a1a77f","radius":"0.5rem"},
+        "terminal": {"background":"#15160f","foreground":"#d5d7c9","cursor":"#a1a77f","cursorAccent":"#15160f","selection":"color-mix(in srgb, #a1a77f 25%, transparent)","ansi":["#2c2f22","#b88f82","#9da781","#b8a579","#8e9eae","#aa94a8","#88a59b","#d5d7c9","#9fa38a","#b88f82","#9da781","#b8a579","#8e9eae","#aa94a8","#88a59b","#d5d7c9"]}
+      },
+      "light": {
+        "colors": {"background":"#f0f1e8","foreground":"#373c29","card":"#fafbf4","cardForeground":"#373c29","popover":"#fafbf4","popoverForeground":"#373c29","primary":"#646e3f","primaryForeground":"#ffffff","secondary":"#e3e5d5","secondaryForeground":"#373c29","muted":"#e3e5d5","mutedForeground":"#61674c","accent":"#e3e5d5","accentForeground":"#373c29","destructive":"#96573f","border":"#c8cdb3","input":"#c8cdb3","ring":"#646e3f","sidebar":"#fafbf4","sidebarForeground":"#373c29","sidebarPrimary":"#646e3f","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e3e5d5","sidebarAccentForeground":"#373c29","sidebarBorder":"#c8cdb3","sidebarRing":"#646e3f","radius":"0.5rem"},
+        "terminal": {"background":"#f0f1e8","foreground":"#373c29","cursor":"#646e3f","cursorAccent":"#f0f1e8","selection":"color-mix(in srgb, #646e3f 25%, transparent)","ansi":["#e3e5d5","#96573f","#596f42","#7c6427","#526780","#7d6080","#456f60","#373c29","#61674c","#96573f","#596f42","#7c6427","#526780","#7d6080","#456f60","#373c29"]}
+      },
+      "soft": {
+        "colors": {"background":"#efebe0","foreground":"#3c3b31","card":"#f9f5ed","cardForeground":"#3c3b31","popover":"#faf7f0","popoverForeground":"#3c3b31","primary":"#494937","primaryForeground":"#faf6f0","secondary":"#e6e1d2","secondaryForeground":"#3c3b31","muted":"#e9e5d7","mutedForeground":"#696456","accent":"#e2dccc","accentForeground":"#3c3b31","destructive":"#ac5748","border":"rgba(114, 102, 79, 0.374)","input":"rgba(114, 102, 79, 0.402)","ring":"#9d987c","sidebar":"#f5f2e8","sidebarForeground":"#3c3b31","sidebarPrimary":"#646e3f","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e6e1d2","sidebarAccentForeground":"#3c3b31","sidebarBorder":"rgba(114, 102, 79, 0.374)","sidebarRing":"#9d987c","radius":"0.5rem"},
+        "terminal": {"background":"#f6f2e9","foreground":"#3c3b31","cursor":"#646e3f","cursorAccent":"#f0f1e8","selection":"color-mix(in srgb, #646e3f 25%, transparent)","ansi":["#e3e5d5","#96573f","#596f42","#7c6427","#526780","#7d6080","#456f60","#373c29","#61674c","#96573f","#596f42","#7c6427","#526780","#7d6080","#456f60","#373c29"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-cobre-mate",
+    "name": "Cobre mate",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#18120f","foreground":"#dbd0c8","card":"#221a16","cardForeground":"#dbd0c8","popover":"#221a16","popoverForeground":"#dbd0c8","primary":"#b3947e","primaryForeground":"#18120f","secondary":"#31251f","secondaryForeground":"#dbd0c8","muted":"#31251f","mutedForeground":"#aa9586","accent":"#31251f","accentForeground":"#dbd0c8","destructive":"#bd8e85","border":"#47372d","input":"#47372d","ring":"#b3947e","sidebar":"#221a16","sidebarForeground":"#dbd0c8","sidebarPrimary":"#b3947e","sidebarPrimaryForeground":"#18120f","sidebarAccent":"#31251f","sidebarAccentForeground":"#dbd0c8","sidebarBorder":"#47372d","sidebarRing":"#b3947e","radius":"0.5rem"},
+        "terminal": {"background":"#18120f","foreground":"#dbd0c8","cursor":"#b3947e","cursorAccent":"#18120f","selection":"color-mix(in srgb, #b3947e 25%, transparent)","ansi":["#31251f","#bd8e85","#98a68a","#b7a17d","#8e9fb4","#ab91a4","#86a7a2","#dbd0c8","#aa9586","#bd8e85","#98a68a","#b7a17d","#8e9fb4","#ab91a4","#86a7a2","#dbd0c8"]}
+      },
+      "light": {
+        "colors": {"background":"#f3eee8","foreground":"#403126","card":"#fbf8f3","cardForeground":"#403126","popover":"#fbf8f3","popoverForeground":"#403126","primary":"#875d40","primaryForeground":"#ffffff","secondary":"#e7ddd2","secondaryForeground":"#403126","muted":"#e7ddd2","mutedForeground":"#6e5945","accent":"#e7ddd2","accentForeground":"#403126","destructive":"#9c5546","border":"#d1c0ae","input":"#d1c0ae","ring":"#875d40","sidebar":"#fbf8f3","sidebarForeground":"#403126","sidebarPrimary":"#875d40","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e7ddd2","sidebarAccentForeground":"#403126","sidebarBorder":"#d1c0ae","sidebarRing":"#875d40","radius":"0.5rem"},
+        "terminal": {"background":"#f3eee8","foreground":"#403126","cursor":"#875d40","cursorAccent":"#f3eee8","selection":"color-mix(in srgb, #875d40 25%, transparent)","ansi":["#e7ddd2","#9c5546","#566e42","#7e612b","#526a8b","#805d7a","#407169","#403126","#6e5945","#9c5546","#566e42","#7e612b","#526a8b","#805d7a","#407169","#403126"]}
+      },
+      "soft": {
+        "colors": {"background":"#f0eae0","foreground":"#3f3730","card":"#f9f4ed","cardForeground":"#3f3730","popover":"#faf7ef","popoverForeground":"#3f3730","primary":"#524437","primaryForeground":"#faf6f0","secondary":"#e7ded1","secondaryForeground":"#3f3730","muted":"#ebe3d6","mutedForeground":"#6d6156","accent":"#e3dacb","accentForeground":"#3f3730","destructive":"#ad564a","border":"rgba(116, 98, 78, 0.374)","input":"rgba(116, 98, 78, 0.402)","ring":"#a7937c","sidebar":"#f5f1e8","sidebarForeground":"#3f3730","sidebarPrimary":"#875d40","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e7ded1","sidebarAccentForeground":"#3f3730","sidebarBorder":"rgba(116, 98, 78, 0.374)","sidebarRing":"#a7937c","radius":"0.5rem"},
+        "terminal": {"background":"#f7f2e9","foreground":"#3f3730","cursor":"#875d40","cursorAccent":"#f3eee8","selection":"color-mix(in srgb, #875d40 25%, transparent)","ansi":["#e7ddd2","#9c5546","#566e42","#7e612b","#526a8b","#805d7a","#407169","#403126","#6e5945","#9c5546","#566e42","#7e612b","#526a8b","#805d7a","#407169","#403126"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-borgona",
+    "name": "Borgoña",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#180f13","foreground":"#dcced3","card":"#23171c","cardForeground":"#dcced3","popover":"#23171c","popoverForeground":"#dcced3","primary":"#b58a98","primaryForeground":"#180f13","secondary":"#33222a","secondaryForeground":"#dcced3","muted":"#33222a","mutedForeground":"#ad929c","accent":"#33222a","accentForeground":"#dcced3","destructive":"#ba8b95","border":"#49313b","input":"#49313b","ring":"#b58a98","sidebar":"#23171c","sidebarForeground":"#dcced3","sidebarPrimary":"#b58a98","sidebarPrimaryForeground":"#180f13","sidebarAccent":"#33222a","sidebarAccentForeground":"#dcced3","sidebarBorder":"#49313b","sidebarRing":"#b58a98","radius":"0.5rem"},
+        "terminal": {"background":"#180f13","foreground":"#dcced3","cursor":"#b58a98","cursorAccent":"#180f13","selection":"color-mix(in srgb, #b58a98 25%, transparent)","ansi":["#33222a","#ba8b95","#96aa94","#b8a280","#929fba","#ac91b1","#88a7ad","#dcced3","#ad929c","#ba8b95","#96aa94","#b8a280","#929fba","#ac91b1","#88a7ad","#dcced3"]}
+      },
+      "light": {
+        "colors": {"background":"#f4ecee","foreground":"#432b34","card":"#fcf7f8","cardForeground":"#432b34","popover":"#fcf7f8","popoverForeground":"#432b34","primary":"#8d4f65","primaryForeground":"#ffffff","secondary":"#e9dce1","secondaryForeground":"#432b34","muted":"#e9dce1","mutedForeground":"#735562","accent":"#e9dce1","accentForeground":"#432b34","destructive":"#985161","border":"#d5bdc7","input":"#d5bdc7","ring":"#8d4f65","sidebar":"#fcf7f8","sidebarForeground":"#432b34","sidebarPrimary":"#8d4f65","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e9dce1","sidebarAccentForeground":"#432b34","sidebarBorder":"#d5bdc7","sidebarRing":"#8d4f65","radius":"0.5rem"},
+        "terminal": {"background":"#f4ecee","foreground":"#432b34","cursor":"#8d4f65","cursorAccent":"#f4ecee","selection":"color-mix(in srgb, #8d4f65 25%, transparent)","ansi":["#e9dce1","#985161","#4d704d","#7c622d","#53658d","#7e5b8c","#3e717a","#432b34","#735562","#985161","#4d704d","#7c622d","#53658d","#7e5b8c","#3e717a","#432b34"]}
+      },
+      "soft": {
+        "colors": {"background":"#f0eae2","foreground":"#3f3634","card":"#f9f4ee","cardForeground":"#3f3634","popover":"#fbf6f1","popoverForeground":"#3f3634","primary":"#544042","primaryForeground":"#faf6f0","secondary":"#e8ded5","secondaryForeground":"#3f3634","muted":"#ebe2db","mutedForeground":"#6f605d","accent":"#e4dacf","accentForeground":"#3f3634","destructive":"#ac5551","border":"rgba(117, 98, 85, 0.374)","input":"rgba(117, 98, 85, 0.402)","ring":"#a88f87","sidebar":"#f6f1ea","sidebarForeground":"#3f3634","sidebarPrimary":"#8d4f65","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e8ded5","sidebarAccentForeground":"#3f3634","sidebarBorder":"rgba(117, 98, 85, 0.374)","sidebarRing":"#a88f87","radius":"0.5rem"},
+        "terminal": {"background":"#f7f1eb","foreground":"#3f3634","cursor":"#8d4f65","cursorAccent":"#f4ecee","selection":"color-mix(in srgb, #8d4f65 25%, transparent)","ansi":["#e9dce1","#985161","#4d704d","#7c622d","#53658d","#7e5b8c","#3e717a","#432b34","#735562","#985161","#4d704d","#7c622d","#53658d","#7e5b8c","#3e717a","#432b34"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-pizarra",
+    "name": "Pizarra",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#121416","foreground":"#d0d4d9","card":"#1b1e22","cardForeground":"#d0d4d9","popover":"#1b1e22","popoverForeground":"#d0d4d9","primary":"#98a3b3","primaryForeground":"#121416","secondary":"#282d33","secondaryForeground":"#d0d4d9","muted":"#282d33","mutedForeground":"#999fa9","accent":"#282d33","accentForeground":"#d0d4d9","destructive":"#b88f95","border":"#3a414a","input":"#3a414a","ring":"#98a3b3","sidebar":"#1b1e22","sidebarForeground":"#d0d4d9","sidebarPrimary":"#98a3b3","sidebarPrimaryForeground":"#121416","sidebarAccent":"#282d33","sidebarAccentForeground":"#d0d4d9","sidebarBorder":"#3a414a","sidebarRing":"#98a3b3","radius":"0.5rem"},
+        "terminal": {"background":"#121416","foreground":"#d0d4d9","cursor":"#98a3b3","cursorAccent":"#121416","selection":"color-mix(in srgb, #98a3b3 25%, transparent)","ansi":["#282d33","#b88f95","#95aa9b","#b2a586","#8f9fb9","#a595b3","#8ba8af","#d0d4d9","#999fa9","#b88f95","#95aa9b","#b2a586","#8f9fb9","#a595b3","#8ba8af","#d0d4d9"]}
+      },
+      "light": {
+        "colors": {"background":"#eef0f2","foreground":"#30363e","card":"#f8f9fa","cardForeground":"#30363e","popover":"#f8f9fa","popoverForeground":"#30363e","primary":"#596b82","primaryForeground":"#ffffff","secondary":"#dfe3e8","secondaryForeground":"#30363e","muted":"#dfe3e8","mutedForeground":"#57616e","accent":"#dfe3e8","accentForeground":"#30363e","destructive":"#965863","border":"#c2cad5","input":"#c2cad5","ring":"#596b82","sidebar":"#f8f9fa","sidebarForeground":"#30363e","sidebarPrimary":"#596b82","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#dfe3e8","sidebarAccentForeground":"#30363e","sidebarBorder":"#c2cad5","sidebarRing":"#596b82","radius":"0.5rem"},
+        "terminal": {"background":"#eef0f2","foreground":"#30363e","cursor":"#596b82","cursorAccent":"#eef0f2","selection":"color-mix(in srgb, #596b82 25%, transparent)","ansi":["#dfe3e8","#965863","#4c6e59","#78632f","#50678d","#775f89","#426f7b","#30363e","#57616e","#965863","#4c6e59","#78632f","#50678d","#775f89","#426f7b","#30363e"]}
+      },
+      "soft": {
+        "colors": {"background":"#efebe3","foreground":"#3a3937","card":"#f8f5ee","cardForeground":"#3a3937","popover":"#f9f7f1","popoverForeground":"#3a3937","primary":"#46484a","primaryForeground":"#faf6f0","secondary":"#e5e0d7","secondaryForeground":"#3a3937","muted":"#e8e4dc","mutedForeground":"#67635f","accent":"#e1dcd1","accentForeground":"#3a3937","destructive":"#ac5752","border":"rgba(112, 101, 88, 0.374)","input":"rgba(112, 101, 88, 0.402)","ring":"#9a978f","sidebar":"#f4f1ea","sidebarForeground":"#3a3937","sidebarPrimary":"#596b82","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e5e0d7","sidebarAccentForeground":"#3a3937","sidebarBorder":"rgba(112, 101, 88, 0.374)","sidebarRing":"#9a978f","radius":"0.5rem"},
+        "terminal": {"background":"#f5f2ec","foreground":"#3a3937","cursor":"#596b82","cursorAccent":"#eef0f2","selection":"color-mix(in srgb, #596b82 25%, transparent)","ansi":["#dfe3e8","#965863","#4c6e59","#78632f","#50678d","#775f89","#426f7b","#30363e","#57616e","#965863","#4c6e59","#78632f","#50678d","#775f89","#426f7b","#30363e"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-ceniza-rosa",
+    "name": "Ceniza rosa",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#171315","foreground":"#d9cfd2","card":"#211c1f","cardForeground":"#d9cfd2","popover":"#211c1f","popoverForeground":"#d9cfd2","primary":"#b39aa5","primaryForeground":"#171315","secondary":"#30282c","secondaryForeground":"#d9cfd2","muted":"#30282c","mutedForeground":"#aa979f","accent":"#30282c","accentForeground":"#d9cfd2","destructive":"#bc9399","border":"#44383e","input":"#44383e","ring":"#b39aa5","sidebar":"#211c1f","sidebarForeground":"#d9cfd2","sidebarPrimary":"#b39aa5","sidebarPrimaryForeground":"#171315","sidebarAccent":"#30282c","sidebarAccentForeground":"#d9cfd2","sidebarBorder":"#44383e","sidebarRing":"#b39aa5","radius":"0.5rem"},
+        "terminal": {"background":"#171315","foreground":"#d9cfd2","cursor":"#b39aa5","cursorAccent":"#171315","selection":"color-mix(in srgb, #b39aa5 25%, transparent)","ansi":["#30282c","#bc9399","#9aa992","#b5a485","#969fb6","#ad98b0","#90a8aa","#d9cfd2","#aa979f","#bc9399","#9aa992","#b5a485","#969fb6","#ad98b0","#90a8aa","#d9cfd2"]}
+      },
+      "light": {
+        "colors": {"background":"#f2eded","foreground":"#3d3036","card":"#faf7f7","cardForeground":"#3d3036","popover":"#faf7f7","popoverForeground":"#3d3036","primary":"#826273","primaryForeground":"#ffffff","secondary":"#e6dddd","secondaryForeground":"#3d3036","muted":"#e6dddd","mutedForeground":"#6d5963","accent":"#e6dddd","accentForeground":"#3d3036","destructive":"#985962","border":"#cec0c6","input":"#cec0c6","ring":"#826273","sidebar":"#faf7f7","sidebarForeground":"#3d3036","sidebarPrimary":"#826273","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e6dddd","sidebarAccentForeground":"#3d3036","sidebarBorder":"#cec0c6","sidebarRing":"#826273","radius":"0.5rem"},
+        "terminal": {"background":"#f2eded","foreground":"#3d3036","cursor":"#826273","cursorAccent":"#f2eded","selection":"color-mix(in srgb, #826273 25%, transparent)","ansi":["#e6dddd","#985962","#536f4d","#7b642e","#59688c","#80618a","#467177","#3d3036","#6d5963","#985962","#536f4d","#7b642e","#59688c","#80618a","#467177","#3d3036"]}
+      },
+      "soft": {
+        "colors": {"background":"#f0eae1","foreground":"#3e3735","card":"#f9f4ee","cardForeground":"#3e3735","popover":"#faf6f1","popoverForeground":"#3e3735","primary":"#514546","primaryForeground":"#faf6f0","secondary":"#e7ded4","secondaryForeground":"#3e3735","muted":"#eae3d9","mutedForeground":"#6c615c","accent":"#e3dace","accentForeground":"#3e3735","destructive":"#ac5851","border":"rgba(115, 98, 84, 0.374)","input":"rgba(115, 98, 84, 0.402)","ring":"#a5948b","sidebar":"#f5f1e9","sidebarForeground":"#3e3735","sidebarPrimary":"#826273","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e7ded4","sidebarAccentForeground":"#3e3735","sidebarBorder":"rgba(115, 98, 84, 0.374)","sidebarRing":"#a5948b","radius":"0.5rem"},
+        "terminal": {"background":"#f6f1eb","foreground":"#3e3735","cursor":"#826273","cursorAccent":"#f2eded","selection":"color-mix(in srgb, #826273 25%, transparent)","ansi":["#e6dddd","#985962","#536f4d","#7b642e","#59688c","#80618a","#467177","#3d3036","#6d5963","#985962","#536f4d","#7b642e","#59688c","#80618a","#467177","#3d3036"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-cobalto",
+    "name": "Cobalto",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#101827","foreground":"#e5edfa","card":"#172338","cardForeground":"#e5edfa","popover":"#172338","popoverForeground":"#e5edfa","primary":"#82b1ff","primaryForeground":"#101827","secondary":"#23334d","secondaryForeground":"#e5edfa","muted":"#23334d","mutedForeground":"#9aaecb","accent":"#23334d","accentForeground":"#e5edfa","destructive":"#ff8e98","border":"#344866","input":"#344866","ring":"#82b1ff","sidebar":"#172338","sidebarForeground":"#e5edfa","sidebarPrimary":"#82b1ff","sidebarPrimaryForeground":"#101827","sidebarAccent":"#23334d","sidebarAccentForeground":"#e5edfa","sidebarBorder":"#344866","sidebarRing":"#82b1ff","radius":"0.5rem"},
+        "terminal": {"background":"#101827","foreground":"#e5edfa","cursor":"#82b1ff","cursorAccent":"#101827","selection":"color-mix(in srgb, #82b1ff 25%, transparent)","ansi":["#23334d","#ff8e98","#8bd5af","#efcb83","#82b1ff","#c5a5f5","#79d4e4","#e5edfa","#9aaecb","#ff8e98","#8bd5af","#efcb83","#82b1ff","#c5a5f5","#79d4e4","#e5edfa"]}
+      },
+      "light": {
+        "colors": {"background":"#edf3fc","foreground":"#1c3152","card":"#ffffff","cardForeground":"#1c3152","popover":"#ffffff","popoverForeground":"#1c3152","primary":"#245ac2","primaryForeground":"#ffffff","secondary":"#dce7f7","secondaryForeground":"#1c3152","muted":"#dce7f7","mutedForeground":"#536b8a","accent":"#dce7f7","accentForeground":"#1c3152","destructive":"#b73146","border":"#b7c9e3","input":"#b7c9e3","ring":"#245ac2","sidebar":"#ffffff","sidebarForeground":"#1c3152","sidebarPrimary":"#245ac2","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#dce7f7","sidebarAccentForeground":"#1c3152","sidebarBorder":"#b7c9e3","sidebarRing":"#245ac2","radius":"0.5rem"},
+        "terminal": {"background":"#edf3fc","foreground":"#1c3152","cursor":"#245ac2","cursorAccent":"#edf3fc","selection":"color-mix(in srgb, #245ac2 25%, transparent)","ansi":["#dce7f7","#b73146","#267044","#87610a","#245ac2","#7e46ab","#166b83","#1c3152","#536b8a","#b73146","#267044","#87610a","#245ac2","#7e46ab","#166b83","#1c3152"]}
+      },
+      "soft": {
+        "colors": {"background":"#eeece6","foreground":"#34373c","card":"#faf6f0","cardForeground":"#34373c","popover":"#fbf9f3","popoverForeground":"#34373c","primary":"#37435c","primaryForeground":"#faf6f0","secondary":"#e4e1dc","secondaryForeground":"#34373c","muted":"#e8e6e1","mutedForeground":"#646464","accent":"#e0ddd5","accentForeground":"#34373c","destructive":"#b54c4a","border":"rgba(109, 101, 92, 0.374)","input":"rgba(109, 101, 92, 0.402)","ring":"#8b92a1","sidebar":"#f6f3ec","sidebarForeground":"#34373c","sidebarPrimary":"#245ac2","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e4e1dc","sidebarAccentForeground":"#34373c","sidebarBorder":"rgba(109, 101, 92, 0.374)","sidebarRing":"#8b92a1","radius":"0.5rem"},
+        "terminal": {"background":"#f5f3ef","foreground":"#34373c","cursor":"#245ac2","cursorAccent":"#edf3fc","selection":"color-mix(in srgb, #245ac2 25%, transparent)","ansi":["#dce7f7","#b73146","#267044","#87610a","#245ac2","#7e46ab","#166b83","#1c3152","#536b8a","#b73146","#267044","#87610a","#245ac2","#7e46ab","#166b83","#1c3152"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-brasa",
+    "name": "Brasa",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#1c1512","foreground":"#f6e8dd","card":"#291f1a","cardForeground":"#f6e8dd","popover":"#291f1a","popoverForeground":"#f6e8dd","primary":"#f5a56c","primaryForeground":"#27180e","secondary":"#3b2b22","secondaryForeground":"#f6e8dd","muted":"#3b2b22","mutedForeground":"#bda291","accent":"#3b2b22","accentForeground":"#f6e8dd","destructive":"#f58c83","border":"#594132","input":"#594132","ring":"#f5a56c","sidebar":"#291f1a","sidebarForeground":"#f6e8dd","sidebarPrimary":"#f5a56c","sidebarPrimaryForeground":"#27180e","sidebarAccent":"#3b2b22","sidebarAccentForeground":"#f6e8dd","sidebarBorder":"#594132","sidebarRing":"#f5a56c","radius":"0.5rem"},
+        "terminal": {"background":"#1c1512","foreground":"#f6e8dd","cursor":"#f5a56c","cursorAccent":"#1c1512","selection":"color-mix(in srgb, #f5a56c 25%, transparent)","ansi":["#3b2b22","#f58c83","#b3cb8a","#edca7c","#96bbdf","#d8a0be","#8bc9bd","#f6e8dd","#bda291","#f58c83","#b3cb8a","#edca7c","#96bbdf","#d8a0be","#8bc9bd","#f6e8dd"]}
+      },
+      "light": {
+        "colors": {"background":"#faf2e9","foreground":"#443024","card":"#fffaf4","cardForeground":"#443024","popover":"#fffaf4","popoverForeground":"#443024","primary":"#a64b20","primaryForeground":"#ffffff","secondary":"#eddfd0","secondaryForeground":"#443024","muted":"#eddfd0","mutedForeground":"#7d6250","accent":"#eddfd0","accentForeground":"#443024","destructive":"#b13930","border":"#d6bda7","input":"#d6bda7","ring":"#a64b20","sidebar":"#fffaf4","sidebarForeground":"#443024","sidebarPrimary":"#a64b20","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#eddfd0","sidebarAccentForeground":"#443024","sidebarBorder":"#d6bda7","sidebarRing":"#a64b20","radius":"0.5rem"},
+        "terminal": {"background":"#faf2e9","foreground":"#443024","cursor":"#a64b20","cursorAccent":"#faf2e9","selection":"color-mix(in srgb, #a64b20 25%, transparent)","ansi":["#eddfd0","#b13930","#496c2a","#88630d","#356a9d","#924d78","#277269","#443024","#7d6250","#b13930","#496c2a","#88630d","#356a9d","#924d78","#277269","#443024"]}
+      },
+      "soft": {
+        "colors": {"background":"#f2ece0","foreground":"#403730","card":"#faf5ed","cardForeground":"#403730","popover":"#fbf7f0","popoverForeground":"#403730","primary":"#5b3f2e","primaryForeground":"#faf6f0","secondary":"#e9dfd1","secondaryForeground":"#403730","muted":"#ece3d6","mutedForeground":"#6e6156","accent":"#e5dbca","accentForeground":"#403730","destructive":"#b34f43","border":"rgba(118, 98, 76, 0.374)","input":"rgba(118, 98, 76, 0.402)","ring":"#af8e74","sidebar":"#f6f1e8","sidebarForeground":"#403730","sidebarPrimary":"#a64b20","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e9dfd1","sidebarAccentForeground":"#403730","sidebarBorder":"rgba(118, 98, 76, 0.374)","sidebarRing":"#af8e74","radius":"0.5rem"},
+        "terminal": {"background":"#f9f3ea","foreground":"#403730","cursor":"#a64b20","cursorAccent":"#faf2e9","selection":"color-mix(in srgb, #a64b20 25%, transparent)","ansi":["#eddfd0","#b13930","#496c2a","#88630d","#356a9d","#924d78","#277269","#443024","#7d6250","#b13930","#496c2a","#88630d","#356a9d","#924d78","#277269","#443024"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-orquidea",
+    "name": "Orquídea",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#211827","foreground":"#f1e7f7","card":"#2d2235","cardForeground":"#f1e7f7","popover":"#2d2235","popoverForeground":"#f1e7f7","primary":"#ddb0ef","primaryForeground":"#2d1738","secondary":"#3d3048","secondaryForeground":"#f1e7f7","muted":"#3d3048","mutedForeground":"#ba9fc7","accent":"#3d3048","accentForeground":"#f1e7f7","destructive":"#f29aaf","border":"#584263","input":"#584263","ring":"#ddb0ef","sidebar":"#2d2235","sidebarForeground":"#f1e7f7","sidebarPrimary":"#ddb0ef","sidebarPrimaryForeground":"#2d1738","sidebarAccent":"#3d3048","sidebarAccentForeground":"#f1e7f7","sidebarBorder":"#584263","sidebarRing":"#ddb0ef","radius":"0.5rem"},
+        "terminal": {"background":"#211827","foreground":"#f1e7f7","cursor":"#ddb0ef","cursorAccent":"#211827","selection":"color-mix(in srgb, #ddb0ef 25%, transparent)","ansi":["#3d3048","#f29aaf","#a5d6af","#e9cd8d","#a5baf5","#ddb0ef","#91d3d7","#f1e7f7","#ba9fc7","#f29aaf","#a5d6af","#e9cd8d","#a5baf5","#ddb0ef","#91d3d7","#f1e7f7"]}
+      },
+      "light": {
+        "colors": {"background":"#f8f0fa","foreground":"#493151","card":"#fffbff","cardForeground":"#493151","popover":"#fffbff","popoverForeground":"#493151","primary":"#895099","primaryForeground":"#ffffff","secondary":"#edddf1","secondaryForeground":"#493151","muted":"#edddf1","mutedForeground":"#7e6087","accent":"#edddf1","accentForeground":"#493151","destructive":"#b53b61","border":"#d6bddd","input":"#d6bddd","ring":"#895099","sidebar":"#fffbff","sidebarForeground":"#493151","sidebarPrimary":"#895099","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#edddf1","sidebarAccentForeground":"#493151","sidebarBorder":"#d6bddd","sidebarRing":"#895099","radius":"0.5rem"},
+        "terminal": {"background":"#f8f0fa","foreground":"#493151","cursor":"#895099","cursorAccent":"#f8f0fa","selection":"color-mix(in srgb, #895099 25%, transparent)","ansi":["#edddf1","#b53b61","#36754a","#896612","#4a62b5","#895099","#26767d","#493151","#7e6087","#b53b61","#36754a","#896612","#4a62b5","#895099","#26767d","#493151"]}
+      },
+      "soft": {
+        "colors": {"background":"#f2ebe5","foreground":"#41373c","card":"#faf5f0","cardForeground":"#41373c","popover":"#fbf7f3","popoverForeground":"#41373c","primary":"#534050","primaryForeground":"#faf6f0","secondary":"#e9deda","secondaryForeground":"#41373c","muted":"#ece3df","mutedForeground":"#6f6062","accent":"#e5dad3","accentForeground":"#41373c","destructive":"#b44f51","border":"rgba(118, 98, 91, 0.374)","input":"rgba(118, 98, 91, 0.402)","ring":"#a78f95","sidebar":"#f6f2ec","sidebarForeground":"#41373c","sidebarPrimary":"#895099","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e9deda","sidebarAccentForeground":"#41373c","sidebarBorder":"rgba(118, 98, 91, 0.374)","sidebarRing":"#a78f95","radius":"0.5rem"},
+        "terminal": {"background":"#f8f2ee","foreground":"#41373c","cursor":"#895099","cursorAccent":"#f8f0fa","selection":"color-mix(in srgb, #895099 25%, transparent)","ansi":["#edddf1","#b53b61","#36754a","#896612","#4a62b5","#895099","#26767d","#493151","#7e6087","#b53b61","#36754a","#896612","#4a62b5","#895099","#26767d","#493151"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-manglar",
+    "name": "Manglar",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#101e1b","foreground":"#e1efe5","card":"#192c26","cardForeground":"#e1efe5","popover":"#192c26","popoverForeground":"#e1efe5","primary":"#9cd6ad","primaryForeground":"#132b1c","secondary":"#263d33","secondaryForeground":"#e1efe5","muted":"#263d33","mutedForeground":"#9bb7a7","accent":"#263d33","accentForeground":"#e1efe5","destructive":"#ef9d90","border":"#3e5b4d","input":"#3e5b4d","ring":"#9cd6ad","sidebar":"#192c26","sidebarForeground":"#e1efe5","sidebarPrimary":"#9cd6ad","sidebarPrimaryForeground":"#132b1c","sidebarAccent":"#263d33","sidebarAccentForeground":"#e1efe5","sidebarBorder":"#3e5b4d","sidebarRing":"#9cd6ad","radius":"0.5rem"},
+        "terminal": {"background":"#101e1b","foreground":"#e1efe5","cursor":"#9cd6ad","cursorAccent":"#101e1b","selection":"color-mix(in srgb, #9cd6ad 25%, transparent)","ansi":["#263d33","#ef9d90","#9cd6ad","#decb88","#97bddb","#c7a8d9","#81d0c5","#e1efe5","#9bb7a7","#ef9d90","#9cd6ad","#decb88","#97bddb","#c7a8d9","#81d0c5","#e1efe5"]}
+      },
+      "light": {
+        "colors": {"background":"#eff5ed","foreground":"#284331","card":"#fbfdf8","cardForeground":"#284331","popover":"#fbfdf8","popoverForeground":"#284331","primary":"#31734a","primaryForeground":"#ffffff","secondary":"#dfeadc","secondaryForeground":"#284331","muted":"#dfeadc","mutedForeground":"#597460","accent":"#dfeadc","accentForeground":"#284331","destructive":"#af4936","border":"#bbceba","input":"#bbceba","ring":"#31734a","sidebar":"#fbfdf8","sidebarForeground":"#284331","sidebarPrimary":"#31734a","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#dfeadc","sidebarAccentForeground":"#284331","sidebarBorder":"#bbceba","sidebarRing":"#31734a","radius":"0.5rem"},
+        "terminal": {"background":"#eff5ed","foreground":"#284331","cursor":"#31734a","cursorAccent":"#eff5ed","selection":"color-mix(in srgb, #31734a 25%, transparent)","ansi":["#dfeadc","#af4936","#31734a","#81620d","#396b9f","#88549e","#24746a","#284331","#597460","#af4936","#31734a","#81620d","#396b9f","#88549e","#24746a","#284331"]}
+      },
+      "soft": {
+        "colors": {"background":"#efece1","foreground":"#383d33","card":"#f9f6ee","cardForeground":"#383d33","popover":"#faf8f1","popoverForeground":"#383d33","primary":"#3a4a3a","primaryForeground":"#faf6f0","secondary":"#e5e2d4","secondaryForeground":"#383d33","muted":"#e8e6d9","mutedForeground":"#656558","accent":"#e1dece","accentForeground":"#383d33","destructive":"#b35345","border":"rgba(110, 102, 81, 0.374)","input":"rgba(110, 102, 81, 0.402)","ring":"#8f997f","sidebar":"#f5f2ea","sidebarForeground":"#383d33","sidebarPrimary":"#31734a","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e5e2d4","sidebarAccentForeground":"#383d33","sidebarBorder":"rgba(110, 102, 81, 0.374)","sidebarRing":"#8f997f","radius":"0.5rem"},
+        "terminal": {"background":"#f5f4eb","foreground":"#383d33","cursor":"#31734a","cursorAccent":"#eff5ed","selection":"color-mix(in srgb, #31734a 25%, transparent)","ansi":["#dfeadc","#af4936","#31734a","#81620d","#396b9f","#88549e","#24746a","#284331","#597460","#af4936","#31734a","#81620d","#396b9f","#88549e","#24746a","#284331"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-duna",
+    "name": "Duna",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#211e17","foreground":"#f0e9d8","card":"#2c281e","cardForeground":"#f0e9d8","popover":"#2c281e","popoverForeground":"#f0e9d8","primary":"#debf79","primaryForeground":"#28200e","secondary":"#3c3528","secondaryForeground":"#f0e9d8","muted":"#3c3528","mutedForeground":"#b9ac8e","accent":"#3c3528","accentForeground":"#f0e9d8","destructive":"#e99a85","border":"#574c36","input":"#574c36","ring":"#debf79","sidebar":"#2c281e","sidebarForeground":"#f0e9d8","sidebarPrimary":"#debf79","sidebarPrimaryForeground":"#28200e","sidebarAccent":"#3c3528","sidebarAccentForeground":"#f0e9d8","sidebarBorder":"#574c36","sidebarRing":"#debf79","radius":"0.5rem"},
+        "terminal": {"background":"#211e17","foreground":"#f0e9d8","cursor":"#debf79","cursorAccent":"#211e17","selection":"color-mix(in srgb, #debf79 25%, transparent)","ansi":["#3c3528","#e99a85","#b5c78b","#debf79","#a0bdd4","#c6a6c9","#93c7ba","#f0e9d8","#b9ac8e","#e99a85","#b5c78b","#debf79","#a0bdd4","#c6a6c9","#93c7ba","#f0e9d8"]}
+      },
+      "light": {
+        "colors": {"background":"#f5f0e4","foreground":"#453d2c","card":"#fffcf4","cardForeground":"#453d2c","popover":"#fffcf4","popoverForeground":"#453d2c","primary":"#81601d","primaryForeground":"#ffffff","secondary":"#e8dfcb","secondaryForeground":"#453d2c","muted":"#e8dfcb","mutedForeground":"#75694d","accent":"#e8dfcb","accentForeground":"#453d2c","destructive":"#ad4934","border":"#d1c3a4","input":"#d1c3a4","ring":"#81601d","sidebar":"#fffcf4","sidebarForeground":"#453d2c","sidebarPrimary":"#81601d","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e8dfcb","sidebarAccentForeground":"#453d2c","sidebarBorder":"#d1c3a4","sidebarRing":"#81601d","radius":"0.5rem"},
+        "terminal": {"background":"#f5f0e4","foreground":"#453d2c","cursor":"#81601d","cursorAccent":"#f5f0e4","selection":"color-mix(in srgb, #81601d 25%, transparent)","ansi":["#e8dfcb","#ad4934","#51702d","#81601d","#3e6a94","#88538c","#307365","#453d2c","#75694d","#ad4934","#51702d","#81601d","#3e6a94","#88538c","#307365","#453d2c"]}
+      },
+      "soft": {
+        "colors": {"background":"#f1ebdf","foreground":"#403b32","card":"#faf6ed","cardForeground":"#403b32","popover":"#fbf8f0","popoverForeground":"#403b32","primary":"#51452e","primaryForeground":"#faf6f0","secondary":"#e7dfcf","secondaryForeground":"#403b32","muted":"#ebe3d4","mutedForeground":"#6c6254","accent":"#e4dbc9","accentForeground":"#403b32","destructive":"#b25345","border":"rgba(116, 99, 75, 0.374)","input":"rgba(116, 99, 75, 0.402)","ring":"#a59473","sidebar":"#f6f2e8","sidebarForeground":"#403b32","sidebarPrimary":"#81601d","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e7dfcf","sidebarAccentForeground":"#403b32","sidebarBorder":"rgba(116, 99, 75, 0.374)","sidebarRing":"#a59473","radius":"0.5rem"},
+        "terminal": {"background":"#f7f2e8","foreground":"#403b32","cursor":"#81601d","cursorAccent":"#f5f0e4","selection":"color-mix(in srgb, #81601d 25%, transparent)","ansi":["#e8dfcb","#ad4934","#51702d","#81601d","#3e6a94","#88538c","#307365","#453d2c","#75694d","#ad4934","#51702d","#81601d","#3e6a94","#88538c","#307365","#453d2c"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-cereza",
+    "name": "Cereza",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#20171c","foreground":"#f7e7ee","card":"#2e2129","cardForeground":"#f7e7ee","popover":"#2e2129","popoverForeground":"#f7e7ee","primary":"#ff9dbb","primaryForeground":"#3b1424","secondary":"#402e38","secondaryForeground":"#f7e7ee","muted":"#402e38","mutedForeground":"#c0a0b0","accent":"#402e38","accentForeground":"#f7e7ee","destructive":"#ff9dbb","border":"#604151","input":"#604151","ring":"#ff9dbb","sidebar":"#2e2129","sidebarForeground":"#f7e7ee","sidebarPrimary":"#ff9dbb","sidebarPrimaryForeground":"#3b1424","sidebarAccent":"#402e38","sidebarAccentForeground":"#f7e7ee","sidebarBorder":"#604151","sidebarRing":"#ff9dbb","radius":"0.5rem"},
+        "terminal": {"background":"#20171c","foreground":"#f7e7ee","cursor":"#ff9dbb","cursorAccent":"#20171c","selection":"color-mix(in srgb, #ff9dbb 25%, transparent)","ansi":["#402e38","#ff9dbb","#a8d5a8","#edc58c","#a2bdf2","#d5aff0","#94d2d5","#f7e7ee","#c0a0b0","#ff9dbb","#a8d5a8","#edc58c","#a2bdf2","#d5aff0","#94d2d5","#f7e7ee"]}
+      },
+      "light": {
+        "colors": {"background":"#fcf0f3","foreground":"#4e2d3b","card":"#fffbfc","cardForeground":"#4e2d3b","popover":"#fffbfc","popoverForeground":"#4e2d3b","primary":"#b3325c","primaryForeground":"#ffffff","secondary":"#f1dfe6","secondaryForeground":"#4e2d3b","muted":"#f1dfe6","mutedForeground":"#855e70","accent":"#f1dfe6","accentForeground":"#4e2d3b","destructive":"#b3325c","border":"#ddbbc9","input":"#ddbbc9","ring":"#b3325c","sidebar":"#fffbfc","sidebarForeground":"#4e2d3b","sidebarPrimary":"#b3325c","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#f1dfe6","sidebarAccentForeground":"#4e2d3b","sidebarBorder":"#ddbbc9","sidebarRing":"#b3325c","radius":"0.5rem"},
+        "terminal": {"background":"#fcf0f3","foreground":"#4e2d3b","cursor":"#b3325c","cursorAccent":"#fcf0f3","selection":"color-mix(in srgb, #b3325c 25%, transparent)","ansi":["#f1dfe6","#b3325c","#397643","#876013","#4468af","#8d4ea4","#287780","#4e2d3b","#855e70","#b3325c","#397643","#876013","#4468af","#8d4ea4","#287780","#4e2d3b"]}
+      },
+      "soft": {
+        "colors": {"background":"#f3ebe3","foreground":"#423636","card":"#faf5ef","cardForeground":"#423636","popover":"#fbf7f2","popoverForeground":"#423636","primary":"#5f383f","primaryForeground":"#faf6f0","secondary":"#eadfd7","secondaryForeground":"#423636","muted":"#ede3dc","mutedForeground":"#70615e","accent":"#e6dbd0","accentForeground":"#423636","destructive":"#b44d50","border":"rgba(119, 97, 85, 0.374)","input":"rgba(119, 97, 85, 0.402)","ring":"#b38784","sidebar":"#f6f2eb","sidebarForeground":"#423636","sidebarPrimary":"#b3325c","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#eadfd7","sidebarAccentForeground":"#423636","sidebarBorder":"rgba(119, 97, 85, 0.374)","sidebarRing":"#b38784","radius":"0.5rem"},
+        "terminal": {"background":"#f9f2ed","foreground":"#423636","cursor":"#b3325c","cursorAccent":"#fcf0f3","selection":"color-mix(in srgb, #b3325c 25%, transparent)","ansi":["#f1dfe6","#b3325c","#397643","#876013","#4468af","#8d4ea4","#287780","#4e2d3b","#855e70","#b3325c","#397643","#876013","#4468af","#8d4ea4","#287780","#4e2d3b"]}
+      }
+    }
+  },
+  {
+    "id": "maquina-default",
+    "name": "Maquina",
+    "variants": {
+      "light": {
+        "colors": {"background":"#ffffff","foreground":"#111111","card":"#f3f3f3","cardForeground":"#111111","popover":"#ffffff","popoverForeground":"#111111","primary":"#111111","primaryForeground":"#ffffff","secondary":"#ededed","secondaryForeground":"#111111","muted":"#ededed","mutedForeground":"#656565","accent":"#e5e5e5","accentForeground":"#111111","destructive":"#c0392f","border":"rgba(0, 0, 0, 0.12)","input":"rgba(0, 0, 0, 0.13)","ring":"#8a8a8a","sidebar":"#f3f3f3","sidebarForeground":"#111111","sidebarPrimary":"#111111","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e5e5e5","sidebarAccentForeground":"#111111","sidebarBorder":"rgba(0, 0, 0, 0.12)","sidebarRing":"#8a8a8a"},
+        "terminal": {"background":"#ffffff","foreground":"#111111","cursor":"#111111","cursorAccent":"#ffffff","selection":"rgba(0, 0, 0, 0.15)","ansi":["#111111","#c0392f","#2f7d4f","#a37413","#2f6bb5","#8a4fb5","#227d85","#cfcfcf","#656565","#d94f42","#3d9c64","#bf8a1f","#3f82d4","#a065cf","#2b98a2","#111111"]}
+      },
+      "dark": {
+        "colors": {"background":"#141414","foreground":"#f7f7f7","card":"#1d1d1d","cardForeground":"#f7f7f7","popover":"#1d1d1d","popoverForeground":"#f7f7f7","primary":"#f7f7f7","primaryForeground":"#141414","secondary":"#2a2a2a","secondaryForeground":"#f7f7f7","muted":"#1d1d1d","mutedForeground":"#a3a3a3","accent":"#2a2a2a","accentForeground":"#f7f7f7","destructive":"#e35d5d","border":"rgba(255, 255, 255, 0.11)","input":"rgba(255, 255, 255, 0.13)","ring":"#8a8a8a","sidebar":"#1d1d1d","sidebarForeground":"#f7f7f7","sidebarPrimary":"#f7f7f7","sidebarPrimaryForeground":"#141414","sidebarAccent":"#2a2a2a","sidebarAccentForeground":"#f7f7f7","sidebarBorder":"rgba(255, 255, 255, 0.11)","sidebarRing":"#8a8a8a"},
+        "terminal": {"background":"#141414","foreground":"#f7f7f7","cursor":"#f7f7f7","cursorAccent":"#141414","selection":"rgba(255, 255, 255, 0.18)","ansi":["#3f3f3f","#e35d5d","#6ec48f","#e0b34d","#6ea8e8","#b98ce0","#5fc6cc","#d8d8d8","#6e6e6e","#f27f7f","#85d9a4","#eec469","#8dbcf2","#cba5ee","#7bdbe0","#f7f7f7"]}
+      },
+      "soft": {
+        "colors": {"background":"#f3efe7","foreground":"#312f2a","card":"#f7f3ed","cardForeground":"#312f2a","popover":"#fbf9f3","popoverForeground":"#312f2a","primary":"#312f2a","primaryForeground":"#faf6f0","secondary":"#e9e3d9","secondaryForeground":"#312f2a","muted":"#ece7de","mutedForeground":"#6b655d","accent":"#e3dcd0","accentForeground":"#312f2a","destructive":"#b74f43","border":"rgba(58, 45, 29, 0.127)","input":"rgba(58, 45, 29, 0.159)","ring":"#a8a091","sidebar":"#f3efe8","sidebarForeground":"#312f2a","sidebarPrimary":"#111111","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e6e1d7","sidebarAccentForeground":"#312f2a","sidebarBorder":"rgba(58, 45, 29, 0.127)","sidebarRing":"#a8a091"},
+        "terminal": {"background":"#faf6f0","foreground":"#312f2a","cursor":"#111111","cursorAccent":"#ffffff","selection":"rgba(0, 0, 0, 0.15)","ansi":["#111111","#c0392f","#2f7d4f","#a37413","#2f6bb5","#8a4fb5","#227d85","#cfcfcf","#656565","#d94f42","#3d9c64","#bf8a1f","#3f82d4","#a065cf","#2b98a2","#111111"]}
+      }
+    }
+  },
+  {
+    "id": "t3r-oled",
+    "name": "Negro puro",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#000000","foreground":"#ffffff","card":"#080808","cardForeground":"#ffffff","popover":"#050505","popoverForeground":"#ffffff","primary":"#ffffff","primaryForeground":"#000000","secondary":"#141414","secondaryForeground":"#ffffff","muted":"#111111","mutedForeground":"#9e9e9e","accent":"#1f1f1f","accentForeground":"#ffffff","destructive":"#ff5555","border":"rgba(255, 255, 255, 0.16)","input":"rgba(255, 255, 255, 0.18)","ring":"#ffffff","sidebar":"#050505","sidebarForeground":"#ffffff","sidebarPrimary":"#ffffff","sidebarPrimaryForeground":"#000000","sidebarAccent":"#181818","sidebarAccentForeground":"#ffffff","sidebarBorder":"rgba(255, 255, 255, 0.16)","sidebarRing":"#ffffff"},
+        "terminal": {"background":"#000000","foreground":"#ffffff","cursor":"#ffffff","cursorAccent":"#000000","selection":"rgba(255, 255, 255, 0.28)","ansi":["#000000","#e5534b","#57ab5a","#c69026","#539bf5","#b083f0","#39c5cf","#e5e5e5","#768390","#f47067","#6bc46d","#daaa3f","#6cb6ff","#dcbdfb","#56d4dd","#ffffff"]}
+      },
+      "light": {
+        "colors": {"background":"#ffffff","foreground":"#000000","card":"#f8f8f8","cardForeground":"#000000","popover":"#ffffff","popoverForeground":"#000000","primary":"#000000","primaryForeground":"#ffffff","secondary":"#efefef","secondaryForeground":"#000000","muted":"#f0f0f0","mutedForeground":"#555555","accent":"#e8e8e8","accentForeground":"#000000","destructive":"#d00000","border":"rgba(0, 0, 0, 0.16)","input":"rgba(0, 0, 0, 0.16)","ring":"#000000"},
+        "terminal": {"background":"#ffffff","foreground":"#000000","cursor":"#000000","cursorAccent":"#ffffff","selection":"rgba(0, 0, 0, 0.2)","ansi":["#000000","#c0392f","#2f7d4f","#a37413","#2f6bb5","#8a4fb5","#227d85","#cfcfcf","#656565","#d94f42","#3d9c64","#bf8a1f","#3f82d4","#a065cf","#2b98a2","#000000"]}
+      },
+      "soft": {
+        "colors": {"background":"#f3efe7","foreground":"#2d2a25","card":"#f8f4ee","cardForeground":"#2d2a25","popover":"#fbf9f3","popoverForeground":"#2d2a25","primary":"#2d2a25","primaryForeground":"#faf6f0","secondary":"#e9e3d9","secondaryForeground":"#2d2a25","muted":"#ede8df","mutedForeground":"#6c655c","accent":"#e4ddd1","accentForeground":"#2d2a25","destructive":"#bc3f36","border":"rgba(58, 45, 29, 0.138)","input":"rgba(58, 45, 29, 0.167)","ring":"#81796b"},
+        "terminal": {"background":"#faf6f0","foreground":"#2d2a25","cursor":"#000000","cursorAccent":"#ffffff","selection":"rgba(0, 0, 0, 0.2)","ansi":["#000000","#c0392f","#2f7d4f","#a37413","#2f6bb5","#8a4fb5","#227d85","#cfcfcf","#656565","#d94f42","#3d9c64","#bf8a1f","#3f82d4","#a065cf","#2b98a2","#000000"]}
+      }
+    }
+  },
+  {
+    "id": "xcode",
+    "name": "Xcode",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#1c1c1e","foreground":"#f5f5f7","card":"#2c2c2e","cardForeground":"#f5f5f7","popover":"#2c2c2e","popoverForeground":"#f5f5f7","primary":"#0a84ff","primaryForeground":"#ffffff","secondary":"#3a3a3c","secondaryForeground":"#f5f5f7","muted":"#2c2c2e","mutedForeground":"#98989d","accent":"#3a3a3c","accentForeground":"#f5f5f7","destructive":"#ff453a","border":"rgba(255,255,255,0.09)","input":"rgba(255,255,255,0.13)","ring":"#0a84ff","sidebar":"#2c2c2e","sidebarForeground":"#f5f5f7","sidebarPrimary":"#0a84ff","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#3a3a3c","sidebarAccentForeground":"#f5f5f7","sidebarBorder":"rgba(255,255,255,0.09)","sidebarRing":"#0a84ff","radius":"0.625rem"},
+        "terminal": {"cursor":"#f5f5f7","cursorAccent":"#1c1c1e","selection":"rgba(10,132,255,0.28)","ansi":["#48484a","#ff453a","#32d74b","#ffd60a","#0a84ff","#bf5af2","#64d2ff","#ebebf0","#636366","#ff6961","#30db5b","#ffe066","#409cff","#da8fff","#8ce0ff","#ffffff"]}
+      },
+      "light": {
+        "colors": {"background":"#ffffff","foreground":"#1d1d1f","card":"#f5f5f7","cardForeground":"#1d1d1f","popover":"#ffffff","popoverForeground":"#1d1d1f","primary":"#007aff","primaryForeground":"#ffffff","secondary":"#f0f0f2","secondaryForeground":"#1d1d1f","muted":"#f0f0f2","mutedForeground":"#6e6e73","accent":"#ebebed","accentForeground":"#1d1d1f","destructive":"#ff3b30","border":"rgba(0,0,0,0.09)","input":"rgba(0,0,0,0.13)","ring":"#007aff","sidebar":"#f5f5f7","sidebarForeground":"#1d1d1f","sidebarPrimary":"#007aff","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#ebebed","sidebarAccentForeground":"#1d1d1f","sidebarBorder":"rgba(0,0,0,0.09)","sidebarRing":"#007aff","radius":"0.625rem"},
+        "terminal": {"cursor":"#1d1d1f","cursorAccent":"#ffffff","selection":"rgba(0,122,255,0.18)","ansi":["#1d1d1f","#d70015","#248a3d","#b25000","#0040dd","#8944ab","#0071a4","#d1d1d6","#6e6e73","#ff3b30","#1a7f37","#a35200","#007aff","#af52de","#0091b4","#1d1d1f"]}
+      },
+      "soft": {
+        "colors": {"background":"#f3efe7","foreground":"#35322e","card":"#f7f4ee","cardForeground":"#35322e","popover":"#fbf9f3","popoverForeground":"#35322e","primary":"#2d4c6d","primaryForeground":"#faf6f0","secondary":"#eae4da","secondaryForeground":"#35322e","muted":"#ede8df","mutedForeground":"#6c655f","accent":"#e5ded2","accentForeground":"#35322e","destructive":"#c94f43","border":"rgba(58, 45, 29, 0.119)","input":"rgba(58, 45, 29, 0.159)","ring":"#819bb2","sidebar":"#f4f0e9","sidebarForeground":"#35322e","sidebarPrimary":"#007aff","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e8e2d9","sidebarAccentForeground":"#35322e","sidebarBorder":"rgba(58, 45, 29, 0.119)","sidebarRing":"#819bb2","radius":"0.625rem"},
+        "terminal": {"cursor":"#1d1d1f","cursorAccent":"#ffffff","selection":"rgba(0,122,255,0.18)","ansi":["#1d1d1f","#d70015","#248a3d","#b25000","#0040dd","#8944ab","#0071a4","#d1d1d6","#6e6e73","#ff3b30","#1a7f37","#a35200","#007aff","#af52de","#0091b4","#1d1d1f"],"background":"#faf6f0","foreground":"#35322e"}
+      }
+    }
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#1f1e1d","foreground":"#f5f4ee","card":"#262624","cardForeground":"#f5f4ee","popover":"#262624","popoverForeground":"#f5f4ee","primary":"#d97757","primaryForeground":"#1f1e1d","secondary":"#2a2926","secondaryForeground":"#f5f4ee","muted":"#2a2926","mutedForeground":"#b0a89a","accent":"#2f2d2a","accentForeground":"#f5f4ee","destructive":"#e5634d","border":"rgba(245,244,238,0.10)","input":"rgba(245,244,238,0.14)","ring":"#d97757","sidebar":"#1a1918","sidebarForeground":"#f5f4ee","sidebarPrimary":"#d97757","sidebarPrimaryForeground":"#1f1e1d","sidebarAccent":"#2f2d2a","sidebarAccentForeground":"#f5f4ee","sidebarBorder":"rgba(245,244,238,0.10)","sidebarRing":"#d97757","radius":"0.5rem"},
+        "terminal": {"cursor":"#d97757","cursorAccent":"#1f1e1d","selection":"rgba(217,119,87,0.22)","ansi":["#34322e","#e5634d","#b3c98c","#e8b87a","#8fb0d9","#cf9bb0","#82c0bb","#d8d3c7","#5a554c","#f07a63","#c4d89e","#f5cf94","#a9c3e0","#e0b0c6","#9bd4cf","#f5f4ee"]}
+      },
+      "light": {
+        "colors": {"background":"#faf9f5","foreground":"#3d3a2f","card":"#ffffff","cardForeground":"#3d3a2f","popover":"#ffffff","popoverForeground":"#3d3a2f","primary":"#c15f3c","primaryForeground":"#ffffff","secondary":"#f0eee6","secondaryForeground":"#3d3a2f","muted":"#efece4","mutedForeground":"#73705f","accent":"#f0ede4","accentForeground":"#3d3a2f","destructive":"#c0392b","border":"rgba(61,58,47,0.12)","input":"rgba(61,58,47,0.16)","ring":"#c15f3c","sidebar":"#f5f4ee","sidebarForeground":"#3d3a2f","sidebarPrimary":"#c15f3c","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#eceae0","sidebarAccentForeground":"#3d3a2f","sidebarBorder":"rgba(61,58,47,0.12)","sidebarRing":"#c15f3c","radius":"0.5rem"},
+        "terminal": {"cursor":"#c15f3c","cursorAccent":"#faf9f5","selection":"rgba(193,95,60,0.16)","ansi":["#3d3a2f","#c0392b","#5a7d3c","#b07a2a","#3a6ea5","#a05278","#2a8085","#cbc8bd","#73705f","#d04a3a","#6a9048","#c08a3a","#4a7eb5","#b0608a","#3a9398","#3d3a2f"]}
+      },
+      "soft": {
+        "colors": {"background":"#f2ede4","foreground":"#3e3a33","card":"#faf6f0","cardForeground":"#3e3a33","popover":"#fbf9f3","popoverForeground":"#3e3a33","primary":"#634436","primaryForeground":"#faf6f0","secondary":"#eae3d7","secondaryForeground":"#3e3a33","muted":"#ede7db","mutedForeground":"#6d655a","accent":"#e6dfd0","accentForeground":"#3e3a33","destructive":"#b74f42","border":"rgba(75, 61, 42, 0.127)","input":"rgba(75, 61, 42, 0.167)","ring":"#b7947b","sidebar":"#f4f0e7","sidebarForeground":"#3e3a33","sidebarPrimary":"#c15f3c","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e8e2d5","sidebarAccentForeground":"#3e3a33","sidebarBorder":"rgba(75, 61, 42, 0.127)","sidebarRing":"#b7947b","radius":"0.5rem"},
+        "terminal": {"cursor":"#c15f3c","cursorAccent":"#faf9f5","selection":"rgba(193,95,60,0.16)","ansi":["#3d3a2f","#c0392b","#5a7d3c","#b07a2a","#3a6ea5","#a05278","#2a8085","#cbc8bd","#73705f","#d04a3a","#6a9048","#c08a3a","#4a7eb5","#b0608a","#3a9398","#3d3a2f"],"background":"#f9f5ed","foreground":"#3e3a33"}
+      }
+    }
+  },
+  {
+    "id": "kanagawa",
+    "name": "Kanagawa",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#1f1f28","foreground":"#dcd7ba","card":"#16161d","cardForeground":"#dcd7ba","popover":"#16161d","popoverForeground":"#dcd7ba","primary":"#7e9cd8","primaryForeground":"#1f1f28","secondary":"#2a2a37","secondaryForeground":"#dcd7ba","muted":"#2a2a37","mutedForeground":"#a09f96","accent":"#363646","accentForeground":"#dcd7ba","destructive":"#c34043","border":"rgba(220,215,186,0.08)","input":"rgba(220,215,186,0.12)","ring":"#7e9cd8","sidebar":"#16161d","sidebarForeground":"#dcd7ba","sidebarPrimary":"#7e9cd8","sidebarPrimaryForeground":"#1f1f28","sidebarAccent":"#2a2a37","sidebarAccentForeground":"#dcd7ba","sidebarBorder":"rgba(220,215,186,0.08)","sidebarRing":"#7e9cd8"},
+        "terminal": {"cursor":"#c8c093","cursorAccent":"#1f1f28","selection":"rgba(45,79,103,0.45)","ansi":["#090618","#c34043","#76946a","#c0a36e","#7e9cd8","#957fb8","#6a9589","#c8c093","#727169","#e82424","#98bb6c","#e6c384","#7fb4ca","#938aa9","#7aa89f","#dcd7ba"]}
+      },
+      "light": {
+        "colors": {"background":"#f2ecbc","foreground":"#545464","card":"#e5ddb0","cardForeground":"#545464","popover":"#e5ddb0","popoverForeground":"#545464","primary":"#4d699b","primaryForeground":"#f2ecbc","secondary":"#e5ddb0","secondaryForeground":"#545464","muted":"#e5ddb0","mutedForeground":"#8a8980","accent":"#dcd5ac","accentForeground":"#545464","destructive":"#c84053","border":"rgba(84,84,100,0.14)","input":"rgba(84,84,100,0.2)","ring":"#4d699b","sidebar":"#e5ddb0","sidebarForeground":"#545464","sidebarPrimary":"#4d699b","sidebarPrimaryForeground":"#f2ecbc","sidebarAccent":"#dcd5ac","sidebarAccentForeground":"#545464","sidebarBorder":"rgba(84,84,100,0.14)","sidebarRing":"#4d699b"},
+        "terminal": {"cursor":"#43436c","cursorAccent":"#f2ecbc","selection":"rgba(220,213,172,0.7)","ansi":["#1f1f28","#c84053","#6f894e","#77713f","#4d699b","#b35b79","#597b75","#545464","#8a8980","#d7474b","#6e915f","#836f4a","#6693bf","#624c83","#5e857a","#43436c"]}
+      },
+      "soft": {
+        "colors": {"background":"#f0ead4","foreground":"#444141","card":"#f3edda","cardForeground":"#444141","popover":"#f4efdd","popoverForeground":"#444141","primary":"#424751","primaryForeground":"#f6f1dd","secondary":"#e6dec8","secondaryForeground":"#444141","muted":"#eae3cd","mutedForeground":"#67625a","accent":"#e0d8c0","accentForeground":"#444141","destructive":"#ba514d","border":"rgba(81, 68, 57, 0.133)","input":"rgba(81, 68, 57, 0.178)","ring":"#969696","sidebar":"#efe9d5","sidebarForeground":"#444141","sidebarPrimary":"#4d699b","sidebarPrimaryForeground":"#f2ecbc","sidebarAccent":"#e4dcc7","sidebarAccentForeground":"#444141","sidebarBorder":"rgba(81, 68, 57, 0.133)","sidebarRing":"#969696"},
+        "terminal": {"cursor":"#43436c","cursorAccent":"#f2ecbc","selection":"rgba(220,213,172,0.7)","ansi":["#1f1f28","#c84053","#6f894e","#77713f","#4d699b","#b35b79","#597b75","#545464","#8a8980","#d7474b","#6e915f","#836f4a","#6693bf","#624c83","#5e857a","#43436c"],"background":"#f6f1dd","foreground":"#444141"}
+      }
+    }
+  },
+  {
+    "id": "kanagawa-dragon",
+    "name": "Kanagawa Dragon",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#181616","foreground":"#c5c9c5","card":"#0d0c0c","cardForeground":"#c5c9c5","popover":"#0d0c0c","popoverForeground":"#c5c9c5","primary":"#8ba4b0","primaryForeground":"#181616","secondary":"#282727","secondaryForeground":"#c5c9c5","muted":"#282727","mutedForeground":"#a6a69c","accent":"#393836","accentForeground":"#c5c9c5","destructive":"#c4746e","border":"rgba(197,201,197,0.08)","input":"rgba(197,201,197,0.12)","ring":"#8ba4b0","sidebar":"#0d0c0c","sidebarForeground":"#c5c9c5","sidebarPrimary":"#8ba4b0","sidebarPrimaryForeground":"#181616","sidebarAccent":"#282727","sidebarAccentForeground":"#c5c9c5","sidebarBorder":"rgba(197,201,197,0.08)","sidebarRing":"#8ba4b0"},
+        "terminal": {"cursor":"#c5c9c5","cursorAccent":"#181616","selection":"rgba(45,79,103,0.45)","ansi":["#0d0c0c","#c4746e","#8a9a7b","#c4b28a","#8ba4b0","#a292a3","#8ea4a2","#c8c093","#a6a69c","#e46876","#87a987","#e6c384","#7fb4ca","#938aa9","#7aa89f","#c5c9c5"]}
+      },
+      "soft": {
+        "colors": {"background":"#b3aea5","foreground":"#64625d","card":"#b6b2ac","cardForeground":"#64625d","popover":"#b8b4af","popoverForeground":"#64625d","primary":"#545857","primaryForeground":"#b9b5af","secondary":"#b2aba1","secondaryForeground":"#64625d","muted":"#b5b0a6","mutedForeground":"#44403c","accent":"#b3ac9f","accentForeground":"#64625d","destructive":"#b85f55","border":"rgba(113, 101, 84, 0.116)","input":"rgba(113, 101, 84, 0.156)","ring":"#a8a79c","sidebar":"#b3afa8","sidebarForeground":"#64625d","sidebarPrimary":"#8ba4b0","sidebarPrimaryForeground":"#181616","sidebarAccent":"#b2aba1","sidebarAccentForeground":"#64625d","sidebarBorder":"rgba(113, 101, 84, 0.116)","sidebarRing":"#a8a79c"},
+        "terminal": {"cursor":"#c5c9c5","cursorAccent":"#181616","selection":"rgba(45,79,103,0.45)","ansi":["#0d0c0c","#c4746e","#8a9a7b","#c4b28a","#8ba4b0","#a292a3","#8ea4a2","#c8c093","#a6a69c","#e46876","#87a987","#e6c384","#7fb4ca","#938aa9","#7aa89f","#c5c9c5"],"background":"#b9b5af","foreground":"#64625d"}
+      }
+    }
+  },
+  {
+    "id": "tokyo-night",
+    "name": "Tokyo Night",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#1a1b26","foreground":"#c0caf5","card":"#1f2030","cardForeground":"#c0caf5","popover":"#1f2030","popoverForeground":"#c0caf5","primary":"#c0caf5","primaryForeground":"#1a1b26","secondary":"#292e42","secondaryForeground":"#c0caf5","muted":"#292e42","mutedForeground":"#9aa5ce","accent":"#292e42","accentForeground":"#c0caf5","destructive":"#f7768e","border":"rgba(255,255,255,0.08)","input":"rgba(255,255,255,0.12)","ring":"#7aa2f7","sidebar":"#1f2030","sidebarForeground":"#c0caf5","sidebarPrimary":"#7aa2f7","sidebarPrimaryForeground":"#1a1b26","sidebarAccent":"#292e42","sidebarAccentForeground":"#c0caf5","sidebarBorder":"rgba(255,255,255,0.08)","sidebarRing":"#7aa2f7"},
+        "terminal": {"cursor":"#c0caf5","cursorAccent":"#1a1b26","selection":"rgba(122,162,247,0.25)","ansi":["#15161e","#f7768e","#9ece6a","#e0af68","#7aa2f7","#bb9af7","#7dcfff","#a9b1d6","#414868","#ff7a93","#b9f27c","#ff9e64","#7da6ff","#bb9af7","#0db9d7","#c0caf5"]}
+      },
+      "soft": {
+        "colors": {"background":"#b3afaa","foreground":"#62626a","card":"#bbb8b6","cardForeground":"#62626a","popover":"#bdbab9","popoverForeground":"#62626a","primary":"#62626a","primaryForeground":"#bab7b3","secondary":"#b2ada9","secondaryForeground":"#62626a","muted":"#b5b2ae","mutedForeground":"#434242","accent":"#aea9a2","accentForeground":"#62626a","destructive":"#c7605e","border":"rgba(129, 116, 100, 0.116)","input":"rgba(129, 116, 100, 0.156)","ring":"#a3a6b0","sidebar":"#b8b4b2","sidebarForeground":"#62626a","sidebarPrimary":"#7aa2f7","sidebarPrimaryForeground":"#1a1b26","sidebarAccent":"#b2ada9","sidebarAccentForeground":"#62626a","sidebarBorder":"rgba(129, 116, 100, 0.116)","sidebarRing":"#a3a6b0"},
+        "terminal": {"cursor":"#c0caf5","cursorAccent":"#1a1b26","selection":"rgba(122,162,247,0.25)","ansi":["#15161e","#f7768e","#9ece6a","#e0af68","#7aa2f7","#bb9af7","#7dcfff","#a9b1d6","#414868","#ff7a93","#b9f27c","#ff9e64","#7da6ff","#bb9af7","#0db9d7","#c0caf5"],"background":"#bab7b3","foreground":"#62626a"}
+      }
+    }
+  },
+  {
+    "id": "catppuccin",
+    "name": "Catppuccin",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#1e1e2e","foreground":"#cdd6f4","card":"#181825","cardForeground":"#cdd6f4","popover":"#181825","popoverForeground":"#cdd6f4","primary":"#cba6f7","primaryForeground":"#1e1e2e","secondary":"#313244","secondaryForeground":"#cdd6f4","muted":"#313244","mutedForeground":"#a6adc8","accent":"#313244","accentForeground":"#cdd6f4","destructive":"#f38ba8","border":"rgba(205,214,244,0.10)","input":"rgba(205,214,244,0.14)","ring":"#cba6f7","sidebar":"#181825","sidebarForeground":"#cdd6f4","sidebarPrimary":"#cba6f7","sidebarPrimaryForeground":"#1e1e2e","sidebarAccent":"#313244","sidebarAccentForeground":"#cdd6f4","sidebarBorder":"rgba(205,214,244,0.10)","sidebarRing":"#cba6f7"},
+        "terminal": {"cursor":"#f5e0dc","cursorAccent":"#1e1e2e","selection":"rgba(203,166,247,0.25)","ansi":["#45475a","#f38ba8","#a6e3a1","#f9e2af","#89b4fa","#f5c2e7","#94e2d5","#bac2de","#585b70","#f38ba8","#a6e3a1","#f9e2af","#89b4fa","#f5c2e7","#94e2d5","#a6adc8"]}
+      },
+      "light": {
+        "colors": {"background":"#eff1f5","foreground":"#4c4f69","card":"#ffffff","cardForeground":"#4c4f69","popover":"#ffffff","popoverForeground":"#4c4f69","primary":"#8839ef","primaryForeground":"#eff1f5","secondary":"#e6e9ef","secondaryForeground":"#4c4f69","muted":"#e6e9ef","mutedForeground":"#6c6f85","accent":"#e6e9ef","accentForeground":"#4c4f69","destructive":"#d20f39","border":"rgba(76,79,105,0.12)","input":"rgba(76,79,105,0.16)","ring":"#8839ef","sidebar":"#e6e9ef","sidebarForeground":"#4c4f69","sidebarPrimary":"#8839ef","sidebarPrimaryForeground":"#eff1f5","sidebarAccent":"#dce0e8","sidebarAccentForeground":"#4c4f69","sidebarBorder":"rgba(76,79,105,0.12)","sidebarRing":"#8839ef"},
+        "terminal": {"cursor":"#4c4f69","cursorAccent":"#eff1f5","selection":"rgba(136,57,239,0.20)","ansi":["#5c5f77","#d20f39","#40a02b","#df8e1d","#1e66f5","#ea76cb","#179299","#acb0be","#6c6f85","#d20f39","#40a02b","#df8e1d","#1e66f5","#ea76cb","#179299","#bcc0cc"]}
+      },
+      "soft": {
+        "colors": {"background":"#efebe4","foreground":"#424043","card":"#faf6f0","cardForeground":"#424043","popover":"#fbf9f3","popoverForeground":"#424043","primary":"#533a68","primaryForeground":"#f5f2ed","secondary":"#e7e2d9","secondaryForeground":"#424043","muted":"#eae6de","mutedForeground":"#6a6462","accent":"#e3ddd3","accentForeground":"#424043","destructive":"#bc4346","border":"rgba(79, 67, 58, 0.127)","input":"rgba(79, 67, 58, 0.167)","ring":"#a789ad","sidebar":"#efede7","sidebarForeground":"#424043","sidebarPrimary":"#8839ef","sidebarPrimaryForeground":"#eff1f5","sidebarAccent":"#e4dfd7","sidebarAccentForeground":"#424043","sidebarBorder":"rgba(79, 67, 58, 0.127)","sidebarRing":"#a789ad"},
+        "terminal": {"cursor":"#4c4f69","cursorAccent":"#eff1f5","selection":"rgba(136,57,239,0.20)","ansi":["#5c5f77","#d20f39","#40a02b","#df8e1d","#1e66f5","#ea76cb","#179299","#acb0be","#6c6f85","#d20f39","#40a02b","#df8e1d","#1e66f5","#ea76cb","#179299","#bcc0cc"],"background":"#f5f2ed","foreground":"#424043"}
+      }
+    }
+  },
+  {
+    "id": "rose-pine",
+    "name": "Rosé Pine",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#191724","foreground":"#e0def4","card":"#1f1d2e","cardForeground":"#e0def4","popover":"#1f1d2e","popoverForeground":"#e0def4","primary":"#c4a7e7","primaryForeground":"#191724","secondary":"#26233a","secondaryForeground":"#e0def4","muted":"#26233a","mutedForeground":"#908caa","accent":"#26233a","accentForeground":"#e0def4","destructive":"#eb6f92","border":"rgba(224,222,244,0.10)","input":"rgba(224,222,244,0.14)","ring":"#c4a7e7","sidebar":"#1f1d2e","sidebarForeground":"#e0def4","sidebarPrimary":"#c4a7e7","sidebarPrimaryForeground":"#191724","sidebarAccent":"#26233a","sidebarAccentForeground":"#e0def4","sidebarBorder":"rgba(224,222,244,0.10)","sidebarRing":"#c4a7e7"},
+        "terminal": {"cursor":"#e0def4","cursorAccent":"#191724","selection":"rgba(196,167,231,0.25)","ansi":["#26233a","#eb6f92","#31748f","#f6c177","#9ccfd8","#c4a7e7","#ebbcba","#e0def4","#6e6a86","#eb6f92","#31748f","#f6c177","#9ccfd8","#c4a7e7","#ebbcba","#e0def4"]}
+      },
+      "light": {
+        "colors": {"background":"#faf4ed","foreground":"#575279","card":"#fffaf3","cardForeground":"#575279","popover":"#fffaf3","popoverForeground":"#575279","primary":"#907aa9","primaryForeground":"#faf4ed","secondary":"#f2e9e1","secondaryForeground":"#575279","muted":"#f2e9e1","mutedForeground":"#797593","accent":"#f2e9e1","accentForeground":"#575279","destructive":"#b4637a","border":"rgba(87,82,121,0.12)","input":"rgba(87,82,121,0.16)","ring":"#907aa9","sidebar":"#fffaf3","sidebarForeground":"#575279","sidebarPrimary":"#907aa9","sidebarPrimaryForeground":"#faf4ed","sidebarAccent":"#f2e9e1","sidebarAccentForeground":"#575279","sidebarBorder":"rgba(87,82,121,0.12)","sidebarRing":"#907aa9"},
+        "terminal": {"cursor":"#575279","cursorAccent":"#faf4ed","selection":"rgba(144,122,169,0.22)","ansi":["#f2e9e1","#b4637a","#286983","#ea9d34","#56949f","#907aa9","#d7827e","#575279","#9893a5","#b4637a","#286983","#ea9d34","#56949f","#907aa9","#d7827e","#575279"]}
+      },
+      "soft": {
+        "colors": {"background":"#f2ece1","foreground":"#454147","card":"#faf5ed","cardForeground":"#454147","popover":"#fbf7ef","popoverForeground":"#454147","primary":"#554c55","primaryForeground":"#f9f3eb","secondary":"#eae2d5","secondaryForeground":"#454147","muted":"#eee6db","mutedForeground":"#6b6463","accent":"#e6ddcf","accentForeground":"#454147","destructive":"#b45a58","border":"rgba(82, 68, 63, 0.127)","input":"rgba(82, 68, 63, 0.167)","ring":"#a99b9a","sidebar":"#f6f1e8","sidebarForeground":"#454147","sidebarPrimary":"#907aa9","sidebarPrimaryForeground":"#faf4ed","sidebarAccent":"#eae2d5","sidebarAccentForeground":"#454147","sidebarBorder":"rgba(82, 68, 63, 0.127)","sidebarRing":"#a99b9a"},
+        "terminal": {"cursor":"#575279","cursorAccent":"#faf4ed","selection":"rgba(144,122,169,0.22)","ansi":["#f2e9e1","#b4637a","#286983","#ea9d34","#56949f","#907aa9","#d7827e","#575279","#9893a5","#b4637a","#286983","#ea9d34","#56949f","#907aa9","#d7827e","#575279"],"background":"#f9f3eb","foreground":"#454147"}
+      }
+    }
+  },
+  {
+    "id": "everforest",
+    "name": "Everforest",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#2d353b","foreground":"#d3c6aa","card":"#272e33","cardForeground":"#d3c6aa","popover":"#272e33","popoverForeground":"#d3c6aa","primary":"#a7c080","primaryForeground":"#2d353b","secondary":"#343f44","secondaryForeground":"#d3c6aa","muted":"#343f44","mutedForeground":"#9da9a0","accent":"#3d484d","accentForeground":"#d3c6aa","destructive":"#e67e80","border":"rgba(211,198,170,0.08)","input":"rgba(211,198,170,0.12)","ring":"#a7c080","sidebar":"#272e33","sidebarForeground":"#d3c6aa","sidebarPrimary":"#a7c080","sidebarPrimaryForeground":"#2d353b","sidebarAccent":"#343f44","sidebarAccentForeground":"#d3c6aa","sidebarBorder":"rgba(211,198,170,0.08)","sidebarRing":"#a7c080"},
+        "terminal": {"cursor":"#d3c6aa","cursorAccent":"#2d353b","selection":"rgba(76,55,67,0.6)","ansi":["#4b565c","#e67e80","#a7c080","#dbbc7f","#7fbbb3","#d699b6","#83c092","#d3c6aa","#5c6a72","#e67e80","#a7c080","#dbbc7f","#7fbbb3","#d699b6","#83c092","#fffbef"]}
+      },
+      "light": {
+        "colors": {"background":"#fdf6e3","foreground":"#5c6a72","card":"#f4f0d9","cardForeground":"#5c6a72","popover":"#f4f0d9","popoverForeground":"#5c6a72","primary":"#8da101","primaryForeground":"#fdf6e3","secondary":"#efebd4","secondaryForeground":"#5c6a72","muted":"#efebd4","mutedForeground":"#829181","accent":"#e6e2cc","accentForeground":"#5c6a72","destructive":"#f85552","border":"rgba(92,106,114,0.12)","input":"rgba(92,106,114,0.18)","ring":"#8da101","sidebar":"#f4f0d9","sidebarForeground":"#5c6a72","sidebarPrimary":"#8da101","sidebarPrimaryForeground":"#fdf6e3","sidebarAccent":"#e6e2cc","sidebarAccentForeground":"#5c6a72","sidebarBorder":"rgba(92,106,114,0.12)","sidebarRing":"#8da101"},
+        "terminal": {"cursor":"#5c6a72","cursorAccent":"#fdf6e3","selection":"rgba(230,226,204,0.8)","ansi":["#5c6a72","#f85552","#8da101","#dfa000","#3a94c5","#df69ba","#35a77c","#dfddc8","#829181","#f85552","#8da101","#dfa000","#3a94c5","#df69ba","#35a77c","#fdf6e3"]}
+      },
+      "soft": {
+        "colors": {"background":"#f3eddf","foreground":"#464745","card":"#f7f2e5","cardForeground":"#464745","popover":"#f8f4e8","popoverForeground":"#464745","primary":"#545726","primaryForeground":"#f9f4e8","secondary":"#e9e2d2","secondaryForeground":"#464745","muted":"#ede7d7","mutedForeground":"#68655b","accent":"#e3dcc9","accentForeground":"#464745","destructive":"#c7564d","border":"rgba(83, 74, 61, 0.127)","input":"rgba(83, 74, 61, 0.173)","ring":"#a8a66b","sidebar":"#f3efe1","sidebarForeground":"#464745","sidebarPrimary":"#8da101","sidebarPrimaryForeground":"#fdf6e3","sidebarAccent":"#e7e0d0","sidebarAccentForeground":"#464745","sidebarBorder":"rgba(83, 74, 61, 0.127)","sidebarRing":"#a8a66b"},
+        "terminal": {"cursor":"#5c6a72","cursorAccent":"#fdf6e3","selection":"rgba(230,226,204,0.8)","ansi":["#5c6a72","#f85552","#8da101","#dfa000","#3a94c5","#df69ba","#35a77c","#dfddc8","#829181","#f85552","#8da101","#dfa000","#3a94c5","#df69ba","#35a77c","#fdf6e3"],"background":"#f9f4e8","foreground":"#464745"}
+      }
+    }
+  },
+  {
+    "id": "nord",
+    "name": "Nord",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#2e3440","foreground":"#d8dee9","card":"#3b4252","cardForeground":"#eceff4","popover":"#3b4252","popoverForeground":"#eceff4","primary":"#88c0d0","primaryForeground":"#2e3440","secondary":"#434c5e","secondaryForeground":"#eceff4","muted":"#434c5e","mutedForeground":"#9aa6bd","accent":"#434c5e","accentForeground":"#eceff4","destructive":"#bf616a","border":"rgba(255,255,255,0.08)","input":"rgba(255,255,255,0.12)","ring":"#88c0d0","sidebar":"#3b4252","sidebarForeground":"#d8dee9","sidebarPrimary":"#88c0d0","sidebarPrimaryForeground":"#2e3440","sidebarAccent":"#434c5e","sidebarAccentForeground":"#eceff4","sidebarBorder":"rgba(255,255,255,0.08)","sidebarRing":"#88c0d0"},
+        "terminal": {"cursor":"#d8dee9","cursorAccent":"#2e3440","selection":"rgba(136,192,208,0.25)","ansi":["#3b4252","#bf616a","#a3be8c","#ebcb8b","#81a1c1","#b48ead","#88c0d0","#e5e9f0","#4c566a","#bf616a","#a3be8c","#ebcb8b","#81a1c1","#b48ead","#8fbcbb","#eceff4"]}
+      },
+      "light": {
+        "colors": {"background":"#eceff4","foreground":"#2e3440","card":"#ffffff","cardForeground":"#2e3440","popover":"#ffffff","popoverForeground":"#2e3440","primary":"#5e81ac","primaryForeground":"#eceff4","secondary":"#e5e9f0","secondaryForeground":"#2e3440","muted":"#e5e9f0","mutedForeground":"#4c566a","accent":"#e5e9f0","accentForeground":"#2e3440","destructive":"#bf616a","border":"rgba(46,52,64,0.12)","input":"rgba(46,52,64,0.16)","ring":"#5e81ac","sidebar":"#e5e9f0","sidebarForeground":"#2e3440","sidebarPrimary":"#5e81ac","sidebarPrimaryForeground":"#eceff4","sidebarAccent":"#d8dee9","sidebarAccentForeground":"#2e3440","sidebarBorder":"rgba(46,52,64,0.12)","sidebarRing":"#5e81ac"},
+        "terminal": {"cursor":"#2e3440","cursorAccent":"#eceff4","selection":"rgba(94,129,172,0.25)","ansi":["#3b4252","#bf616a","#a3be8c","#ebcb8b","#81a1c1","#b48ead","#88c0d0","#e5e9f0","#4c566a","#bf616a","#a3be8c","#ebcb8b","#81a1c1","#b48ead","#8fbcbb","#eceff4"]}
+      },
+      "soft": {
+        "colors": {"background":"#eeebe3","foreground":"#3a3837","card":"#faf6f0","cardForeground":"#3a3837","popover":"#fbf9f3","popoverForeground":"#3a3837","primary":"#474e56","primaryForeground":"#f5f2ed","secondary":"#e6e2da","secondaryForeground":"#3a3837","muted":"#eae6df","mutedForeground":"#686461","accent":"#e3ddd3","accentForeground":"#3a3837","destructive":"#b75a54","border":"rgba(70, 59, 47, 0.127)","input":"rgba(70, 59, 47, 0.167)","ring":"#9b9d9b","sidebar":"#efede7","sidebarForeground":"#3a3837","sidebarPrimary":"#5e81ac","sidebarPrimaryForeground":"#eceff4","sidebarAccent":"#e3dfd8","sidebarAccentForeground":"#3a3837","sidebarBorder":"rgba(70, 59, 47, 0.127)","sidebarRing":"#9b9d9b"},
+        "terminal": {"cursor":"#2e3440","cursorAccent":"#eceff4","selection":"rgba(94,129,172,0.25)","ansi":["#3b4252","#bf616a","#a3be8c","#ebcb8b","#81a1c1","#b48ead","#88c0d0","#e5e9f0","#4c566a","#bf616a","#a3be8c","#ebcb8b","#81a1c1","#b48ead","#8fbcbb","#eceff4"],"background":"#f5f2ed","foreground":"#3a3837"}
+      }
+    }
+  },
+  {
+    "id": "gruvbox",
+    "name": "Gruvbox",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#282828","foreground":"#ebdbb2","card":"#32302f","cardForeground":"#ebdbb2","popover":"#32302f","popoverForeground":"#ebdbb2","primary":"#fabd2f","primaryForeground":"#282828","secondary":"#3c3836","secondaryForeground":"#ebdbb2","muted":"#3c3836","mutedForeground":"#a89984","accent":"#3c3836","accentForeground":"#ebdbb2","destructive":"#fb4934","border":"rgba(235,219,178,0.10)","input":"rgba(235,219,178,0.14)","ring":"#fabd2f","sidebar":"#1d2021","sidebarForeground":"#ebdbb2","sidebarPrimary":"#fabd2f","sidebarPrimaryForeground":"#282828","sidebarAccent":"#3c3836","sidebarAccentForeground":"#ebdbb2","sidebarBorder":"rgba(235,219,178,0.10)","sidebarRing":"#fabd2f"},
+        "terminal": {"cursor":"#ebdbb2","cursorAccent":"#282828","selection":"rgba(250,189,47,0.25)","ansi":["#282828","#cc241d","#98971a","#d79921","#458588","#b16286","#689d6a","#a89984","#928374","#fb4934","#b8bb26","#fabd2f","#83a598","#d3869b","#8ec07c","#ebdbb2"]}
+      },
+      "light": {
+        "colors": {"background":"#fbf1c7","foreground":"#3c3836","card":"#f9f5d7","cardForeground":"#3c3836","popover":"#f9f5d7","popoverForeground":"#3c3836","primary":"#b57614","primaryForeground":"#fbf1c7","secondary":"#ebdbb2","secondaryForeground":"#3c3836","muted":"#ebdbb2","mutedForeground":"#7c6f64","accent":"#ebdbb2","accentForeground":"#3c3836","destructive":"#9d0006","border":"rgba(60,56,54,0.12)","input":"rgba(60,56,54,0.16)","ring":"#b57614","sidebar":"#f2e5bc","sidebarForeground":"#3c3836","sidebarPrimary":"#b57614","sidebarPrimaryForeground":"#fbf1c7","sidebarAccent":"#ebdbb2","sidebarAccentForeground":"#3c3836","sidebarBorder":"rgba(60,56,54,0.12)","sidebarRing":"#b57614"},
+        "terminal": {"cursor":"#3c3836","cursorAccent":"#fbf1c7","selection":"rgba(181,118,20,0.22)","ansi":["#fbf1c7","#9d0006","#79740e","#b57614","#076678","#8f3f71","#427b58","#7c6f64","#928374","#cc241d","#98971a","#d79921","#458588","#b16286","#689d6a","#3c3836"]}
+      },
+      "soft": {
+        "colors": {"background":"#f2ebd7","foreground":"#3d3935","card":"#f8f4e5","cardForeground":"#3d3935","popover":"#faf6e8","popoverForeground":"#3d3935","primary":"#5f4b2b","primaryForeground":"#f9f2e0","secondary":"#e8dec8","secondaryForeground":"#3d3935","muted":"#ece2cd","mutedForeground":"#6a6157","accent":"#e5dac2","accentForeground":"#3d3935","destructive":"#ae3f38","border":"rgba(74, 60, 44, 0.127)","input":"rgba(74, 60, 44, 0.167)","ring":"#b49a70","sidebar":"#f3ebd9","sidebarForeground":"#3d3935","sidebarPrimary":"#b57614","sidebarPrimaryForeground":"#fbf1c7","sidebarAccent":"#e8dec8","sidebarAccentForeground":"#3d3935","sidebarBorder":"rgba(74, 60, 44, 0.127)","sidebarRing":"#b49a70"},
+        "terminal": {"cursor":"#3c3836","cursorAccent":"#fbf1c7","selection":"rgba(181,118,20,0.22)","ansi":["#fbf1c7","#9d0006","#79740e","#b57614","#076678","#8f3f71","#427b58","#7c6f64","#928374","#cc241d","#98971a","#d79921","#458588","#b16286","#689d6a","#3c3836"],"background":"#f9f2e0","foreground":"#3d3935"}
+      }
+    }
+  },
+  {
+    "id": "dracula",
+    "name": "Dracula",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#282a36","foreground":"#f8f8f2","card":"#21222c","cardForeground":"#f8f8f2","popover":"#21222c","popoverForeground":"#f8f8f2","primary":"#bd93f9","primaryForeground":"#282a36","secondary":"#343746","secondaryForeground":"#f8f8f2","muted":"#343746","mutedForeground":"#a9acc0","accent":"#44475a","accentForeground":"#f8f8f2","destructive":"#ff5555","border":"rgba(248,248,242,0.08)","input":"rgba(248,248,242,0.12)","ring":"#bd93f9","sidebar":"#21222c","sidebarForeground":"#f8f8f2","sidebarPrimary":"#bd93f9","sidebarPrimaryForeground":"#282a36","sidebarAccent":"#44475a","sidebarAccentForeground":"#f8f8f2","sidebarBorder":"rgba(248,248,242,0.08)","sidebarRing":"#bd93f9"},
+        "terminal": {"cursor":"#f8f8f0","cursorAccent":"#282a36","selection":"rgba(68,71,90,0.7)","ansi":["#21222c","#ff5555","#50fa7b","#f1fa8c","#bd93f9","#ff79c6","#8be9fd","#f8f8f2","#6272a4","#ff6e6e","#69ff94","#ffffa5","#d6acff","#ff92df","#a4ffff","#ffffff"]}
+      },
+      "soft": {
+        "colors": {"background":"#b7b4ae","foreground":"#726f69","card":"#bcb8b5","cardForeground":"#726f69","popover":"#bdbbb8","popoverForeground":"#726f69","primary":"#62536b","primaryForeground":"#bebbb8","secondary":"#b5b0aa","secondaryForeground":"#726f69","muted":"#b8b4af","mutedForeground":"#474342","accent":"#b6b0a9","accentForeground":"#726f69","destructive":"#c9564e","border":"rgba(127, 114, 97, 0.116)","input":"rgba(127, 114, 97, 0.156)","ring":"#b6a2b0","sidebar":"#b8b5b0","sidebarForeground":"#726f69","sidebarPrimary":"#bd93f9","sidebarPrimaryForeground":"#282a36","sidebarAccent":"#b9b4b0","sidebarAccentForeground":"#726f69","sidebarBorder":"rgba(127, 114, 97, 0.116)","sidebarRing":"#b6a2b0"},
+        "terminal": {"cursor":"#f8f8f0","cursorAccent":"#282a36","selection":"rgba(68,71,90,0.7)","ansi":["#21222c","#ff5555","#50fa7b","#f1fa8c","#bd93f9","#ff79c6","#8be9fd","#f8f8f2","#6272a4","#ff6e6e","#69ff94","#ffffa5","#d6acff","#ff92df","#a4ffff","#ffffff"],"background":"#bebbb8","foreground":"#726f69"}
+      }
+    }
+  },
+  {
+    "id": "solarized",
+    "name": "Solarized",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#002b36","foreground":"#839496","card":"#073642","cardForeground":"#93a1a1","popover":"#073642","popoverForeground":"#93a1a1","primary":"#268bd2","primaryForeground":"#002b36","secondary":"#073642","secondaryForeground":"#93a1a1","muted":"#073642","mutedForeground":"#657b83","accent":"#0a4754","accentForeground":"#93a1a1","destructive":"#dc322f","border":"rgba(131,148,150,0.12)","input":"rgba(131,148,150,0.16)","ring":"#268bd2","sidebar":"#073642","sidebarForeground":"#839496","sidebarPrimary":"#268bd2","sidebarPrimaryForeground":"#002b36","sidebarAccent":"#0a4754","sidebarAccentForeground":"#93a1a1","sidebarBorder":"rgba(131,148,150,0.12)","sidebarRing":"#268bd2"},
+        "terminal": {"cursor":"#839496","cursorAccent":"#002b36","selection":"rgba(7,54,66,0.9)","ansi":["#073642","#dc322f","#859900","#b58900","#268bd2","#d33682","#2aa198","#eee8d5","#002b36","#cb4b16","#586e75","#657b83","#839496","#6c71c4","#93a1a1","#fdf6e3"]}
+      },
+      "light": {
+        "colors": {"background":"#fdf6e3","foreground":"#657b83","card":"#eee8d5","cardForeground":"#586e75","popover":"#eee8d5","popoverForeground":"#586e75","primary":"#268bd2","primaryForeground":"#fdf6e3","secondary":"#eee8d5","secondaryForeground":"#586e75","muted":"#eee8d5","mutedForeground":"#93a1a1","accent":"#e3ddca","accentForeground":"#586e75","destructive":"#dc322f","border":"rgba(101,123,131,0.14)","input":"rgba(101,123,131,0.2)","ring":"#268bd2","sidebar":"#eee8d5","sidebarForeground":"#657b83","sidebarPrimary":"#268bd2","sidebarPrimaryForeground":"#fdf6e3","sidebarAccent":"#e3ddca","sidebarAccentForeground":"#586e75","sidebarBorder":"rgba(101,123,131,0.14)","sidebarRing":"#268bd2"},
+        "terminal": {"cursor":"#657b83","cursorAccent":"#fdf6e3","selection":"rgba(238,232,213,0.9)","ansi":["#eee8d5","#dc322f","#859900","#b58900","#268bd2","#d33682","#2aa198","#073642","#fdf6e3","#cb4b16","#93a1a1","#839496","#657b83","#6c71c4","#586e75","#002b36"]}
+      },
+      "soft": {
+        "colors": {"background":"#f3eddf","foreground":"#494c4a","card":"#f5f0e4","cardForeground":"#454946","popover":"#f7f2e7","popoverForeground":"#454946","primary":"#375160","primaryForeground":"#f9f4e8","secondary":"#e9e2d2","secondaryForeground":"#454946","muted":"#ede6d7","mutedForeground":"#67655e","accent":"#e2dac9","accentForeground":"#454946","destructive":"#bf4d43","border":"rgba(86, 79, 65, 0.133)","input":"rgba(86, 79, 65, 0.178)","ring":"#8ca0a5","sidebar":"#f2ece0","sidebarForeground":"#494c4a","sidebarPrimary":"#268bd2","sidebarPrimaryForeground":"#fdf6e3","sidebarAccent":"#e6decf","sidebarAccentForeground":"#454946","sidebarBorder":"rgba(86, 79, 65, 0.133)","sidebarRing":"#8ca0a5"},
+        "terminal": {"cursor":"#657b83","cursorAccent":"#fdf6e3","selection":"rgba(238,232,213,0.9)","ansi":["#eee8d5","#dc322f","#859900","#b58900","#268bd2","#d33682","#2aa198","#073642","#fdf6e3","#cb4b16","#93a1a1","#839496","#657b83","#6c71c4","#586e75","#002b36"],"background":"#f9f4e8","foreground":"#494c4a"}
+      }
+    }
+  },
+  {
+    "id": "tide",
+    "name": "Tide",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#14191c","foreground":"#cdd9da","card":"#1a2024","cardForeground":"#cdd9da","popover":"#1a2024","popoverForeground":"#cdd9da","primary":"#6cb6b0","primaryForeground":"#14191c","secondary":"#232c30","secondaryForeground":"#cdd9da","muted":"#232c30","mutedForeground":"#93a3a4","accent":"#283330","accentForeground":"#cdd9da","destructive":"#e07a6a","border":"rgba(205,217,218,0.09)","input":"rgba(205,217,218,0.13)","ring":"#6cb6b0","sidebar":"#101517","sidebarForeground":"#cdd9da","sidebarPrimary":"#6cb6b0","sidebarPrimaryForeground":"#14191c","sidebarAccent":"#283330","sidebarAccentForeground":"#cdd9da","sidebarBorder":"rgba(205,217,218,0.09)","sidebarRing":"#6cb6b0","radius":"0.5rem"},
+        "terminal": {"cursor":"#6cb6b0","cursorAccent":"#14191c","selection":"rgba(108,182,176,0.20)","ansi":["#283330","#e07a6a","#8fc99a","#d9bd80","#6fa8c9","#c39bc4","#6cb6b0","#cdd9da","#44504d","#ec8a7a","#a0d6aa","#e3c896","#82bbd9","#d0aed0","#82c8c2","#e0eaeb"]}
+      },
+      "light": {
+        "colors": {"background":"#f2f6f5","foreground":"#2b3a39","card":"#ffffff","cardForeground":"#2b3a39","popover":"#ffffff","popoverForeground":"#2b3a39","primary":"#2f7d76","primaryForeground":"#ffffff","secondary":"#e3ecea","secondaryForeground":"#2b3a39","muted":"#e6eceb","mutedForeground":"#5f6e6d","accent":"#e3ecea","accentForeground":"#2b3a39","destructive":"#c0392b","border":"rgba(43,58,57,0.12)","input":"rgba(43,58,57,0.16)","ring":"#2f7d76","sidebar":"#e9efed","sidebarForeground":"#2b3a39","sidebarPrimary":"#2f7d76","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#dde7e4","sidebarAccentForeground":"#2b3a39","sidebarBorder":"rgba(43,58,57,0.12)","sidebarRing":"#2f7d76","radius":"0.5rem"},
+        "terminal": {"cursor":"#2f7d76","cursorAccent":"#f2f6f5","selection":"rgba(47,125,118,0.16)","ansi":["#2b3a39","#c0392b","#3a8a4f","#a9802a","#3a6ea5","#9a5a8a","#2f7d76","#c2c8c7","#5a6968","#d04a3a","#469a5f","#b8902a","#4a7eb5","#aa6a9a","#3a958c","#2b3a39"]}
+      },
+      "soft": {
+        "colors": {"background":"#f0ede4","foreground":"#393a35","card":"#faf6f0","cardForeground":"#393a35","popover":"#fbf9f3","popoverForeground":"#393a35","primary":"#3a4d46","primaryForeground":"#faf6f0","secondary":"#e6e3d8","secondaryForeground":"#393a35","muted":"#eae7dd","mutedForeground":"#68655e","accent":"#e2ded2","accentForeground":"#393a35","destructive":"#b74f42","border":"rgba(70, 61, 45, 0.127)","input":"rgba(70, 61, 45, 0.167)","ring":"#8e9c8c","sidebar":"#f0eee7","sidebarForeground":"#393a35","sidebarPrimary":"#2f7d76","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e4e1d6","sidebarAccentForeground":"#393a35","sidebarBorder":"rgba(70, 61, 45, 0.127)","sidebarRing":"#8e9c8c","radius":"0.5rem"},
+        "terminal": {"cursor":"#2f7d76","cursorAccent":"#f2f6f5","selection":"rgba(47,125,118,0.16)","ansi":["#2b3a39","#c0392b","#3a8a4f","#a9802a","#3a6ea5","#9a5a8a","#2f7d76","#c2c8c7","#5a6968","#d04a3a","#469a5f","#b8902a","#4a7eb5","#aa6a9a","#3a958c","#2b3a39"],"background":"#f6f4ed","foreground":"#393a35"}
+      }
+    }
+  },
+  {
+    "id": "sage",
+    "name": "Sage",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#1c211e","foreground":"#d8e0d2","card":"#222824","cardForeground":"#d8e0d2","popover":"#222824","popoverForeground":"#d8e0d2","primary":"#a7c080","primaryForeground":"#1c211e","secondary":"#2a322c","secondaryForeground":"#d8e0d2","muted":"#2a322c","mutedForeground":"#9aa597","accent":"#2d362f","accentForeground":"#d8e0d2","destructive":"#e67e80","border":"rgba(216,224,210,0.09)","input":"rgba(216,224,210,0.13)","ring":"#a7c080","sidebar":"#181c1a","sidebarForeground":"#d8e0d2","sidebarPrimary":"#a7c080","sidebarPrimaryForeground":"#1c211e","sidebarAccent":"#2d362f","sidebarAccentForeground":"#d8e0d2","sidebarBorder":"rgba(216,224,210,0.09)","sidebarRing":"#a7c080","radius":"0.5rem"},
+        "terminal": {"cursor":"#a7c080","cursorAccent":"#1c211e","selection":"rgba(167,192,128,0.20)","ansi":["#2d352f","#e67e80","#a7c080","#dbbc7f","#7fbbb3","#d699b6","#83c092","#d3c6aa","#4a554d","#ec8d8f","#b8cf94","#e3c896","#93c7bf","#e0a8c2","#95cfa1","#e8e0d0"]}
+      },
+      "light": {
+        "colors": {"background":"#f4f6f0","foreground":"#36422f","card":"#ffffff","cardForeground":"#36422f","popover":"#ffffff","popoverForeground":"#36422f","primary":"#5a7a3f","primaryForeground":"#ffffff","secondary":"#e6ecdd","secondaryForeground":"#36422f","muted":"#e8ecdf","mutedForeground":"#6b7563","accent":"#e6ecdd","accentForeground":"#36422f","destructive":"#c0392b","border":"rgba(54,66,47,0.12)","input":"rgba(54,66,47,0.16)","ring":"#5a7a3f","sidebar":"#eef1e8","sidebarForeground":"#36422f","sidebarPrimary":"#5a7a3f","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e2e8d8","sidebarAccentForeground":"#36422f","sidebarBorder":"rgba(54,66,47,0.12)","sidebarRing":"#5a7a3f","radius":"0.5rem"},
+        "terminal": {"cursor":"#5a7a3f","cursorAccent":"#f4f6f0","selection":"rgba(90,122,63,0.16)","ansi":["#3a4233","#c0392b","#4f7a2f","#a97f2a","#3a7a6e","#9a5a8a","#2a8580","#c5c8bd","#6b7563","#d04a3a","#5f8a3a","#b8902a","#4a8a7e","#aa6a9a","#3a958f","#36422f"]}
+      },
+      "soft": {
+        "colors": {"background":"#f0ede2","foreground":"#3c3c33","card":"#faf6f0","cardForeground":"#3c3c33","popover":"#fbf9f3","popoverForeground":"#3c3c33","primary":"#464c37","primaryForeground":"#faf6f0","secondary":"#e7e3d4","secondaryForeground":"#3c3c33","muted":"#ebe7da","mutedForeground":"#6a655a","accent":"#e3dece","accentForeground":"#3c3c33","destructive":"#b74f42","border":"rgba(73, 63, 42, 0.127)","input":"rgba(73, 63, 42, 0.167)","ring":"#9a9b7c","sidebar":"#f2efe5","sidebarForeground":"#3c3c33","sidebarPrimary":"#5a7a3f","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e6e2d3","sidebarAccentForeground":"#3c3c33","sidebarBorder":"rgba(73, 63, 42, 0.127)","sidebarRing":"#9a9b7c","radius":"0.5rem"},
+        "terminal": {"cursor":"#5a7a3f","cursorAccent":"#f4f6f0","selection":"rgba(90,122,63,0.16)","ansi":["#3a4233","#c0392b","#4f7a2f","#a97f2a","#3a7a6e","#9a5a8a","#2a8580","#c5c8bd","#6b7563","#d04a3a","#5f8a3a","#b8902a","#4a8a7e","#aa6a9a","#3a958f","#36422f"],"background":"#f7f4ec","foreground":"#3c3c33"}
+      }
+    }
+  },
+  {
+    "id": "caffeine",
+    "name": "Caffeine",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#111111","foreground":"#eeeeee","card":"#191919","cardForeground":"#eeeeee","popover":"#191919","popoverForeground":"#eeeeee","primary":"#ffe0c2","primaryForeground":"#081a1b","secondary":"#393028","secondaryForeground":"#ffe0c2","muted":"#222222","mutedForeground":"#b4b4b4","accent":"#2a2a2a","accentForeground":"#eeeeee","destructive":"#e54d2e","border":"#201e18","input":"#484848","ring":"#ffe0c2","sidebar":"#18181b","sidebarForeground":"#f4f4f5","sidebarPrimary":"#ffe0c2","sidebarPrimaryForeground":"#081a1b","sidebarAccent":"#27272a","sidebarAccentForeground":"#f4f4f5","sidebarBorder":"#27272a","sidebarRing":"#d4d4d8","radius":"0.5rem"},
+        "terminal": {"cursor":"#ffe0c2","cursorAccent":"#111111","selection":"rgba(255,224,194,0.20)","ansi":["#393028","#e06c75","#b5c98f","#ffd9a0","#8fb0d9","#cba6c9","#88c0c8","#d8cbb8","#5c5046","#ff8a93","#c9dba8","#ffe6c4","#a9c3e0","#ddc0db","#a4d4da","#f0e6d6"]}
+      },
+      "light": {
+        "colors": {"background":"#f9f9f9","foreground":"#202020","card":"#fcfcfc","cardForeground":"#202020","popover":"#fcfcfc","popoverForeground":"#202020","primary":"#644a40","primaryForeground":"#ffffff","secondary":"#ffdfb5","secondaryForeground":"#582d1d","muted":"#efefef","mutedForeground":"#646464","accent":"#e8e8e8","accentForeground":"#202020","destructive":"#e54d2e","border":"#d8d8d8","input":"#d8d8d8","ring":"#644a40","sidebar":"#fbfbfb","sidebarForeground":"#252525","sidebarPrimary":"#343434","sidebarPrimaryForeground":"#fbfbfb","sidebarAccent":"#f7f7f7","sidebarAccentForeground":"#343434","sidebarBorder":"#ebebeb","sidebarRing":"#b5b5b5","radius":"0.5rem"},
+        "terminal": {"cursor":"#644a40","cursorAccent":"#f9f9f9","selection":"rgba(100,74,64,0.16)","ansi":["#3a322a","#c0392b","#5a7d3c","#a9762a","#3a6ea5","#9a4f8a","#2a8589","#c8c0b4","#6b6258","#d04a3a","#6a9048","#c08a3a","#4a7eb5","#aa5f9a","#3a989c","#202020"]}
+      },
+      "soft": {
+        "colors": {"background":"#f2ede5","foreground":"#36332e","card":"#f9f6ef","cardForeground":"#36332e","popover":"#fbf8f2","popoverForeground":"#36332e","primary":"#493e37","primaryForeground":"#faf6f0","secondary":"#eedfc9","secondaryForeground":"#45362e","muted":"#ede8de","mutedForeground":"#6a635b","accent":"#e4ddd1","accentForeground":"#36332e","destructive":"#c25443","border":"rgba(118, 105, 89, 0.374)","input":"rgba(118, 105, 89, 0.402)","ring":"#9d8e7c","sidebar":"#f5f2ea","sidebarForeground":"#373430","sidebarPrimary":"#343434","sidebarPrimaryForeground":"#fbfbfb","sidebarAccent":"#ebe6dc","sidebarAccentForeground":"#3b3834","sidebarBorder":"rgba(123, 110, 95, 0.374)","sidebarRing":"#b4ac9d","radius":"0.5rem"},
+        "terminal": {"cursor":"#644a40","cursorAccent":"#f9f9f9","selection":"rgba(100,74,64,0.16)","ansi":["#3a322a","#c0392b","#5a7d3c","#a9762a","#3a6ea5","#9a4f8a","#2a8589","#c8c0b4","#6b6258","#d04a3a","#6a9048","#c08a3a","#4a7eb5","#aa5f9a","#3a989c","#202020"],"background":"#f8f5ee","foreground":"#36332e"}
+      }
+    }
+  },
+  {
+    "id": "taller",
+    "name": "Taller",
+    "variants": {
+      "dark": {
+        "colors": {"background":"#1a1a1a","foreground":"#ffffff","card":"#212121","cardForeground":"#ffffff","popover":"#141414","popoverForeground":"#ffffff","primary":"#f0f0f0","primaryForeground":"#141414","secondary":"#242424","secondaryForeground":"#ffffff","muted":"#212121","mutedForeground":"#979797","accent":"#2a2a2a","accentForeground":"#ffffff","destructive":"#fd2f3b","border":"rgba(255, 255, 255, 0.07)","input":"rgba(255, 255, 255, 0.10)","ring":"#6a6a6a","sidebar":"#1a1a1a","sidebarForeground":"#ffffff","sidebarPrimary":"#f0f0f0","sidebarPrimaryForeground":"#141414","sidebarAccent":"#2a2a2a","sidebarAccentForeground":"#ffffff","sidebarBorder":"rgba(255, 255, 255, 0.07)","sidebarRing":"#6a6a6a"},
+        "terminal": {"background":"#1a1a1a","foreground":"#e8e8e8","cursor":"#f0f0f0","cursorAccent":"#141414","selection":"rgba(0, 124, 247, 0.34)","ansi":["#2a2a2a","#fd4d57","#31cf76","#ffb03a","#3c9bff","#c27cff","#6bc7d9","#dcdcdc","#6a6a6a","#ff6f77","#5ae093","#ffc56b","#6bb4ff","#d6a3ff","#95dcea","#ffffff"]}
+      },
+      "light": {
+        "colors": {"background":"#f5f5f6","foreground":"#141414","card":"#ffffff","cardForeground":"#141414","popover":"#ffffff","popoverForeground":"#141414","primary":"#1c1c1e","primaryForeground":"#ffffff","secondary":"#f0f0f2","secondaryForeground":"#141414","muted":"#f0f0f2","mutedForeground":"#6b6b70","accent":"#e8e8eb","accentForeground":"#141414","destructive":"#e8222d","border":"rgba(20, 20, 20, 0.08)","input":"rgba(20, 20, 20, 0.12)","ring":"#8e8e93","sidebar":"#f5f5f6","sidebarForeground":"#141414","sidebarPrimary":"#1c1c1e","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e8e8eb","sidebarAccentForeground":"#141414","sidebarBorder":"rgba(20, 20, 20, 0.08)","sidebarRing":"#8e8e93"},
+        "terminal": {"background":"#ffffff","foreground":"#1c1c1e","cursor":"#1c1c1e","cursorAccent":"#ffffff","selection":"rgba(0, 124, 247, 0.22)","ansi":["#3a3a3c","#c0141d","#187a41","#9c5200","#0064c8","#8a3fd1","#16849b","#d8d8dc","#8e8e93","#e8222d","#1fa85a","#c46a00","#1f7fe0","#a35ee8","#2a9fb8","#f5f5f6"]}
+      },
+      "soft": {
+        "colors": {"background":"#f1ece4","foreground":"#322f2b","card":"#faf6f0","cardForeground":"#322f2b","popover":"#fbf9f3","popoverForeground":"#322f2b","primary":"#34322e","primaryForeground":"#faf6f0","secondary":"#eae4da","secondaryForeground":"#322f2b","muted":"#ede8df","mutedForeground":"#6c655f","accent":"#e4ddd2","accentForeground":"#322f2b","destructive":"#c34843","border":"rgba(63, 50, 34, 0.116)","input":"rgba(63, 50, 34, 0.156)","ring":"#a9a194","sidebar":"#f4f0e9","sidebarForeground":"#322f2b","sidebarPrimary":"#1c1c1e","sidebarPrimaryForeground":"#ffffff","sidebarAccent":"#e7e2d8","sidebarAccentForeground":"#322f2b","sidebarBorder":"rgba(63, 50, 34, 0.116)","sidebarRing":"#a9a194"},
+        "terminal": {"background":"#faf6f0","foreground":"#34322e","cursor":"#1c1c1e","cursorAccent":"#ffffff","selection":"rgba(0, 124, 247, 0.22)","ansi":["#3a3a3c","#c0141d","#187a41","#9c5200","#0064c8","#8a3fd1","#16849b","#d8d8dc","#8e8e93","#e8222d","#1fa85a","#c46a00","#1f7fe0","#a35ee8","#2a9fb8","#f5f5f6"]}
+      }
+    }
+  }
+]

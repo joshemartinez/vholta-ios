@@ -1,0 +1,26 @@
+{
+  "name": "vholta-ui",
+  "private": true,
+  "version": "3.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build"
+  },
+  "devDependencies": {
+    "@types/qrcode-generator": "^0.0.16",
+    "emojibase-data": "^16.0.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.0.0",
+    "@sapphi-red/web-noise-suppressor": "^0.4.2",
+    "button-sounds": "^1.0.2",
+    "jsqr": "^1.4.0",
+    "lucide-preact": "^1.96.0",
+    "preact": "^10.25.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

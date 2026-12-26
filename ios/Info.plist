@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array><string>app.vholta.refresh</string></array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Vholta uses the microphone in calls and voice messages. Nothing is recorded without you.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Vholta uses the camera in video calls, for pictures and to read codes of friends.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Vholta finds people nearby and talks to them by Bluetooth, without internet.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Vholta finds and talks to the devices of your network directly, without a server.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>bluetooth-central</string>
+		<string>bluetooth-peripheral</string>
+		<string>fetch</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>Dark</string>
+	</dict>
+</dict>
+</plist>

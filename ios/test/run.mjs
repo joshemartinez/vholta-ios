@@ -1,0 +1,259 @@
+// Uses the app like a person would, in a simulated iPhone, with a computer as the other one.
+// On a Mac, after ios/build.sh and the Debug build: node ios/test/run.mjs <Vholta.app> <test copy for computers>
+import { execFileSync, spawn } from 'node:child_process';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { chromium } from 'playwright-core';
+import { Phone, device, shots, sim, until, wait } from './phone.mjs';
+
+const [app, exe] = process.argv.slice(2).map((x) => resolve(x));
+const began = Date.now(), only = process.env.ONLY?.split(',');
+let fails = 0;
+const step = async (name, f) => {
+  if (only && !only.some((x) => name.includes(x))) return;
+  const at = ((Date.now() - began) / 1000).toFixed(0).padStart(4) + 's';
+  try {
+    const r = await f();
+    console.log(at, 'ok  ', name, r === undefined ? '' : JSON.stringify(r));
+  } catch (e) {
+    fails++;
+    console.log(at, 'FAIL', name, '::', String(e.message).split('\n')[0]);
+    phone.shot(`fail-${fails}-phone`);
+    await pc?.screenshot({ path: `${shots}/fail-${fails}-pc.png` }).catch(() => {});
+  }
+};
+
+const { id, system } = device(process.env.MODEL ?? 'iPhone 18 Pro');
+sim('boot', id);
+sim('bootstatus', id, '-b');
+sim('status_bar', id, 'override', '--time', '9:41', '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4');
+sim('install', id, app);
+for (const x of ['microphone', 'camera']) sim('privacy', id, 'grant', x, 'app.vholta');
+const phone = new Phone(id, 'phone');
+console.log('iOS', system);
+
+// The computer
+const port = 19050, dir = resolve('build/ios/test/pc');
+rmSync(dir, { recursive: true, force: true });
+mkdirSync(dir, { recursive: true });
+const engine = spawn(exe, [], { cwd: process.cwd(), env: { ...process.env, VHOLTA_BRIDGE: `127.0.0.1:${port}`, VHOLTA_DATA_DIR: dir }, stdio: ['ignore', 'ignore', 'ignore'] });
+const ask = async (m, ...a) => {
+  const r = await fetch(`http://127.0.0.1:${port}/bridge/call/${m}`, { method: 'POST', body: JSON.stringify(a) }), x = await r.text();
+  if (!r.ok) throw new Error(m + ': ' + x);
+  return JSON.parse(x);
+};
+let pc;
+const boot = () => phone.ask('Boot'), space = async (id) => (await boot()).snapshot.spaces.find((s) => s.id === id);
+let dm, me, ana;
+
+await step('it opens', async () => {
+  phone.open();
+  await wait(1200);
+  phone.shot('01-loading');
+  await phone.ready();
+  await phone.see('.gate-card');
+  phone.shot('02-welcome');
+  return phone.run(() => ({
+    agent: navigator.userAgent, secure: isSecureContext, width: innerWidth, height: innerHeight, dpr: devicePixelRatio, origin: location.origin,
+    has: Object.fromEntries(['AudioEncoder', 'AudioDecoder', 'VideoEncoder', 'VideoDecoder', 'MediaStreamTrackProcessor', 'MediaStreamTrackGenerator', 'VideoFrame', 'AudioWorkletNode', 'RTCPeerConnection'].map((x) => [x, x in window])),
+    media: !!navigator.mediaDevices?.getUserMedia,
+  }));
+});
+await step('codecs', () => phone.run(async () => {
+  const v = async (codec) => { const e = await VideoEncoder.isConfigSupported({ codec, width: 640, height: 480, bitrate: 5e5, framerate: 24, latencyMode: 'realtime', bitrateMode: 'variable' }).then((x) => x.supported, (e) => String(e)); const d = await VideoDecoder.isConfigSupported({ codec }).then((x) => x.supported, (e) => String(e)); return [e, d]; };
+  const a = (o) => AudioEncoder.isConfigSupported({ codec: 'opus', sampleRate: 48000, numberOfChannels: 1, bitrate: 28000, ...o }).then((x) => x.supported, (e) => String(e));
+  return { vp8: await v('vp8'), vp9: await v('vp09.00.51.08'), opus: await a({}), opus60: await a({ opus: { frameDuration: 60000, application: 'voip' } }) };
+}));
+await step('a new account, by hand', async () => {
+  await phone.click('.gate-card .btn.primary');
+  await phone.see('.gate-card form');
+  await phone.write('.gate-card input:not([type=checkbox])', 'Teléfono');
+  await wait(300);
+  phone.shot('03-name');
+  await phone.click('.gate-card form .btn.primary');
+  await phone.click('.gate-foot .btn.primary');
+  await phone.see('.shell .rail');
+  await wait(600);
+  phone.shot('04-ways');
+  await phone.click('.dlg-foot .btn.primary');
+  await wait(600);
+  phone.shot('05-home');
+  const b = await boot();
+  me = b.snapshot.me.id;
+  return { version: b.version, platform: b.platform, device: b.device, sealed: b.vault, tor: b.tor.binaryFound, bridges: b.tor.bridgesAvailable, bluetooth: b.nearby.btHardware, lan: b.nearby.lan };
+});
+
+execFileSync('say', ['-o', dir + '/voice.wav', '--data-format=LEI16@48000', 'Hello, this is the computer speaking to the phone. One, two, three, four, five, six, seven, eight.']);
+const chrome = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required', `--use-file-for-fake-audio-capture=${dir}/voice.wav`] });
+await step('the computer', async () => {
+  const b = await until(() => ask('Boot'), 'the engine of the computer');
+  await ask('SaveSettings', { ...b.settings, tor: false, direct: false, directAsked: true, bluetooth: false, btAuto: false, lan: true, lanAuto: true, language: 'es', port: 18950 });
+  await ask('Create', { name: 'Ana', avatar: '', color: '', bio: '', password: '', old: '' });
+  ana = (await ask('Boot')).snapshot.me.id;
+  pc = await (await chrome.newContext({ viewport: { width: 1180, height: 780 }, permissions: ['microphone', 'camera'] })).newPage();
+  pc.setDefaultTimeout(9000);
+  pc.on('pageerror', (e) => { fails++; console.log('PAGEERROR', String(e.stack).slice(0, 300)); });
+  await pc.goto(`http://127.0.0.1:${port}/`);
+  await pc.waitForSelector('.shell .rail');
+});
+await step('they become friends', async () => {
+  await phone.ask('AddFriend', await ask('MyCode'), '');
+  await until(async () => (await ask('Boot')).snapshot.friends.some((f) => f.state === 'in'), 'the request arrives', 30000);
+  await ask('AcceptFriend', me);
+  await until(async () => (await boot()).snapshot.friends.some((f) => f.id === ana && f.state === 'friend'), 'friends', 20000);
+  return (await boot()).snapshot.net;
+});
+await step('messages in both directions', async () => {
+  dm = await ask('OpenDM', me);
+  await ask('Send', dm, 'dm', { text: 'hola desde el **ordenador**' });
+  await until(async () => (await space(dm))?.last, 'the message arrives');
+  await phone.run(() => document.querySelector('.rail-dm, .chan.dm').click());
+  await phone.see('.msg-text', 'hola desde el ordenador');
+  await phone.write('.composer textarea', 'hola desde el iPhone 👋');
+  await wait(300);
+  await phone.run(() => [...document.querySelectorAll('.composer button')].at(-1).click());
+  await pc.click('.rail-dm, .chan.dm');
+  await pc.waitForSelector('.msg-text >> text=hola desde el iPhone');
+  await wait(500);
+  phone.shot('06-chat');
+});
+await step('a picture and a video come out of the sealed store', async () => {
+  const png = readFileSync('ios/Vholta/Assets.xcassets/AppIcon.appiconset/icon.png').toString('base64');
+  await pc.evaluate(async (b) => {
+    const send = async (name, blob) => {
+      const t = new DataTransfer();
+      t.items.add(new File([blob], name, { type: blob.type }));
+      document.querySelector('.composer textarea').dispatchEvent(new ClipboardEvent('paste', { clipboardData: t, bubbles: true, cancelable: true }));
+      await new Promise((r) => setTimeout(r, 1200));
+      document.querySelector('.composer textarea').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      await new Promise((r) => setTimeout(r, 1200));
+    };
+    await send('icono.png', new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], { type: 'image/png' }));
+    const c = document.createElement('canvas');
+    c.width = 640; c.height = 360;
+    const x = c.getContext('2d'), kind = ['video/mp4;codecs=avc1.42E01E', 'video/webm;codecs=vp8'].find((k) => MediaRecorder.isTypeSupported(k));
+    let n = 0;
+    const paint = setInterval(() => { x.fillStyle = '#1c8a4a'; x.fillRect(0, 0, 640, 360); x.fillStyle = '#fff'; x.fillRect((n += 9) % 640, 200, 60, 60); }, 33);
+    const r = new MediaRecorder(c.captureStream(30), { mimeType: kind }), got = [];
+    r.ondataavailable = (e) => got.push(e.data);
+    r.start(500);
+    await new Promise((ok) => setTimeout(ok, 3000));
+    await new Promise((ok) => { r.onstop = ok; r.stop(); });
+    clearInterval(paint);
+    await send('clip.' + (kind.includes('mp4') ? 'mp4' : 'webm'), new Blob(got, { type: kind.split(';')[0] }));
+  }, png);
+  const pic = await until(() => phone.run(() => { const i = document.querySelector('.pic img'); return i?.complete && i.naturalWidth ? [i.naturalWidth, i.src.slice(0, 40)] : 0; }), 'the picture', 25000);
+  const video = await until(() => phone.run(async () => {
+    const v = document.querySelector('.pic.video video');
+    if (!v) { document.querySelector('.pic.video button, .pic.video')?.click(); return 0; }
+    if (v.readyState < 2) { v.load(); await v.play().catch(() => 0); await new Promise((r) => setTimeout(r, 1500)); }
+    return v.readyState >= 2 ? [v.videoWidth, v.currentTime > 0, v.currentSrc.slice(-24)] : v.error ? ['error ' + v.error.message] : 0;
+  }), 'the video', 25000);
+  phone.shot('07-media');
+  return { pic, video };
+});
+await step('a file goes from the phone', async () => {
+  await phone.run(async () => {
+    const t = new DataTransfer();
+    t.items.add(new File([new Uint8Array(1500000).fill(7)], 'notas.bin', { type: 'application/octet-stream' }));
+    document.querySelector('.composer textarea').dispatchEvent(new ClipboardEvent('paste', { clipboardData: t, bubbles: true, cancelable: true }));
+  });
+  await wait(1500);
+  await phone.run(() => [...document.querySelectorAll('.composer button')].at(-1).click());
+  await pc.waitForSelector('.fcard >> text=notas.bin', { timeout: 20000 });
+});
+
+const heard = (n = 2) => until(() => phone.run((n) => document.querySelectorAll('.tile.talking').length >= n, n), 'everybody speaks, on the phone', 15000);
+const calls = async (name, way) => {
+  await step(`${name}: voice`, async () => {
+    await pc.click('.top-tools .ibtn >> nth=0');
+    await phone.click('.incoming .yes');
+    await pc.waitForFunction(() => document.querySelectorAll('.stage .tile').length === 2);
+    await until(() => phone.run((way) => document.querySelector(`.tile .path.${way}`) && 1, way), 'the way is ' + way, 25000);
+    await heard();
+    await until(() => pc.evaluate(() => document.querySelectorAll('.tile.talking').length === 2), 'everybody speaks, on the computer', 15000);
+    phone.shot(`08-${way}-voice`);
+  });
+  if (way === 'private') return;
+  await step(`${name}: video from the computer`, async () => {
+    await pc.click('.callbar .round >> nth=2');
+    await until(() => phone.run(() => { const v = document.querySelector('.tile.person.video video'); return v?.videoWidth; }), 'the picture', 20000);
+    await wait(1200);
+    phone.shot(`09-${way}-video`);
+    return phone.run(async () => { const v = document.querySelector('.tile.video video'); let n = 0, go = true; const f = () => { n++; if (go) v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); await new Promise((r) => setTimeout(r, 2000)); go = false; return { fps: Math.round(n / 2), width: v.videoWidth }; });
+  });
+  await step(`${name}: video from the phone`, async () => {
+    await pc.click('.callbar .round >> nth=2');
+    await wait(800);
+    await phone.run(() => document.querySelectorAll('.callbar .round')[2].click());
+    await pc.waitForFunction(() => [...document.querySelectorAll('.tile.person.video video')].some((v) => v.videoWidth), null, { timeout: 20000 });
+    await wait(1200);
+    phone.shot(`10-${way}-camera`);
+    await pc.screenshot({ path: `${shots}/10-${way}-camera-pc.png` });
+    const r = await pc.evaluate(async () => { const v = document.querySelector('.tile.video video'); let n = 0, go = true; const f = () => { n++; if (go) v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); await new Promise((r) => setTimeout(r, 2000)); go = false; return { fps: Math.round(n / 2), width: v.videoWidth }; });
+    if (r.fps < 5) throw new Error(JSON.stringify(r));
+    return r;
+  });
+};
+const hang = () => step('hang up', async () => {
+  await phone.run(() => document.querySelector('.round.hang').click());
+  await pc.waitForSelector('.calldock', { state: 'detached' });
+  await wait(1500);
+});
+const change = async (o) => {
+  for (const x of [ask, phone.ask]) await x('SaveSettings', { ...(await x('Boot')).settings, ...o });
+  await wait(300);
+};
+await calls('direct call', 'direct');
+await hang();
+await change({ privateCall: true });
+await calls('call inside the links', 'private');
+await hang();
+
+await step('settings', async () => {
+  for (const [n, name] of [['net', 'Red'], ['voice', 'Voz'], ['data', 'Datos']]) {
+    await phone.run((name) => {
+      if (!document.querySelector('.settings, .set-nav, .set')) [...document.querySelectorAll('button')].find((b) => /Ajustes|Settings/.test(b.getAttribute('aria-label') ?? b.textContent))?.click();
+    }, name);
+    await wait(700);
+    phone.shot('11-settings-' + n);
+    break;
+  }
+});
+await step('Tor starts inside the app', async () => {
+  const t0 = Date.now();
+  await until(async () => (await boot()).tor.bootstrapped, 'Tor', 120000);
+  await until(async () => (await boot()).tor.published, 'the onion address', 90000);
+  return { seconds: Math.round((Date.now() - t0) / 1000), transport: (await boot()).tor.transport };
+});
+await step('it opens again with the same account', async () => {
+  phone.close();
+  await wait(500);
+  phone.open();
+  await phone.ready();
+  await phone.see('.shell .rail', '', 20000);
+  if ((await boot()).snapshot.me.id !== me) throw new Error('another account');
+  await until(async () => (await boot()).snapshot.net.links?.length || (await boot()).snapshot.friends[0].online, 'linked again', 30000).catch(() => 0);
+  await ask('Send', dm, 'dm', { text: 'después de reiniciar' });
+  await until(async () => (await space(dm)).last?.text?.includes('después') || JSON.stringify(await space(dm)).includes('después'), 'a message after opening again', 40000);
+});
+await step('frozen in the background, it comes back', async () => {
+  sim('launch', id, 'com.apple.Preferences');
+  await wait(4000);
+  await ask('Send', dm, 'dm', { text: 'aviso mientras estás fuera' });
+  await wait(3000);
+  phone.shot('12-notice');
+  await wait(40000);
+  await ask('Send', dm, 'dm', { text: 'mensaje durante el sueño' });
+  await wait(3000);
+  sim('launch', id, 'app.vholta');
+  const t0 = Date.now();
+  await until(async () => JSON.stringify(await space(dm)).includes('durante el sueño'), 'the message that waited', 60000);
+  return { seconds: Math.round((Date.now() - t0) / 1000) };
+});
+const log = phone.log();
+if (/panic|fatal error/i.test(log)) { fails++; console.log(log.slice(-4000)); }
+console.log(fails ? fails + ' FAILURES' : 'ALL OK');
+await chrome.close();
+engine.kill();
+process.exit(fails ? 1 : 0);
