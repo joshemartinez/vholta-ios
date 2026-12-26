@@ -4,6 +4,7 @@ import './styles/places.css';
 import './styles/extra.css';
 import './styles/looks.css';
 import './styles/splash.css';
+import './styles/ios.css';
 import { render } from 'preact';
 import './theme';
 import './notices';

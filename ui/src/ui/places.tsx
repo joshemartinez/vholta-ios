@@ -33,18 +33,19 @@ async function cropPicture(f: File, max: number): Promise<string | null> {
       const [c, set] = useState<Crop>({ x: 0.5, y: 0.5, zoom: 1 });
       const [busy, setBusy] = useState(false);
       useEffect(() => () => { URL.revokeObjectURL(url); done(out); }, []);
-      const side = 260;
-      const k = (side / Math.min(img.naturalWidth, img.naturalHeight)) * c.zoom;
+      // Work in fractions of the crop square so the preview follows the available width.
+      const k = c.zoom / Math.min(img.naturalWidth, img.naturalHeight);
       const [w, h] = [img.naturalWidth * k, img.naturalHeight * k];
-      const lim = (v: number, len: number) => Math.min(1 - side / 2 / len, Math.max(side / 2 / len, v));
+      const lim = (v: number, len: number) => Math.min(1 - 0.5 / len, Math.max(0.5 / len, v));
       const [x, y] = [lim(c.x, w), lim(c.y, h)];
       const drag = (e: PointerEvent) => {
         const el = e.currentTarget as HTMLElement;
         el.setPointerCapture(e.pointerId);
+        const scale = el.clientWidth;
         let [px, py, cx0, cy0] = [e.clientX, e.clientY, x, y];
         const move = (ev: PointerEvent) => {
-          cx0 = lim(cx0 - (ev.clientX - px) / w, w);
-          cy0 = lim(cy0 - (ev.clientY - py) / h, h);
+          cx0 = lim(cx0 - (ev.clientX - px) / (w * scale), w);
+          cy0 = lim(cy0 - (ev.clientY - py) / (h * scale), h);
           [px, py] = [ev.clientX, ev.clientY];
           set((v) => ({ ...v, x: cx0, y: cy0 }));
         };
@@ -59,7 +60,7 @@ async function cropPicture(f: File, max: number): Promise<string | null> {
       return (
         <Dialog title={t('pic.crop')} size="s" onClose={close} onSubmit={() => void ok()} foot={<><Btn kind="ghost" onClick={close}>{t('ui.cancel')}</Btn><Btn kind="primary" type="submit" busy={busy}>{t('ui.use')}</Btn></>}>
           <div class="crop" onPointerDown={drag} onWheel={(e) => { e.preventDefault(); set((v) => ({ ...v, zoom: Math.min(6, Math.max(1, v.zoom * (e.deltaY > 0 ? 0.92 : 1.08))) })); }}>
-            <img src={url} alt="" draggable={false} style={{ width: w, height: h, left: side / 2 - x * w, top: side / 2 - y * h }} />
+            <img src={url} alt="" draggable={false} style={{ width: w * 100 + '%', height: h * 100 + '%', left: (0.5 - x * w) * 100 + '%', top: (0.5 - y * h) * 100 + '%' }} />
           </div>
           <input type="range" min={1} max={6} step={0.01} value={c.zoom} aria-label={t('pic.zoom')} style={{ '--p': ((c.zoom - 1) / 5) * 100 + '%' }} onInput={(e) => set({ ...c, zoom: +e.currentTarget.value })} />
           {f.type === 'image/gif' && <p class="dimmed">{t('pic.gif')}</p>}

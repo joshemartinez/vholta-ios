@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { api, windowed } from '../api';
-import { phone } from '../phone';
+import { ios, phone } from '../phone';
 import { clock, num, t, tn, why, type Key } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import {
@@ -59,7 +59,7 @@ const WinButtons = () => (
   </div>
 );
 /** The bar of the windows without session: only the name and the buttons. */
-export const BareBar = ({ quiet }: { quiet?: boolean }) => <header class="titlebar bare" onDblClick={() => void api.winMax()}>{!quiet && <Wordmark />}<span class="title-gap" />{windowed() && <WinButtons />}</header>;
+export const BareBar = ({ quiet }: { quiet?: boolean }) => <header class="titlebar bare" onDblClick={() => void api.winMax()}>{!quiet && !ios && <Wordmark />}<span class="title-gap" />{windowed() && <WinButtons />}</header>;
 
 export const Wordmark = () => {
   const l = look.value;
@@ -73,7 +73,7 @@ function TitleBar() {
   const title = s ? (s.kind === 'community' ? `${s.name}${c ? ' · #' + c.name : ''}` : spaceName(s)) : t('app.home');
   return (
     <header class="titlebar" onDblClick={(e) => { if (!(e.target as Element).closest('button')) void api.winMax(); }}>
-      <Wordmark />
+      {!ios && <Wordmark />}
       <span class="title-nav"><IconBtn n="back" size={16} side="bottom" label={t('ui.back')} onClick={goBack} /><IconBtn n="forward" size={16} side="bottom" label={t('ui.forward')} onClick={goForward} /></span>
       <span class="title-gap title-where">{title}</span>
       <NetChip />
@@ -382,6 +382,7 @@ function Footer() {
 // The IRC look keeps its menu bar, its tools and its tabs
 
 function IrcTools() {
+  const [expanded, setExpanded] = useState(false);
   const v = view.value;
   const s = spaceOf(v.space);
   const menus: { name: Key; items: () => Parameters<typeof openMenu>[1] }[] = [
@@ -399,7 +400,12 @@ function IrcTools() {
   const tabs = ui.value.tabs.map((k) => ({ k, s: spaceOf(k.split('/')[0]), ch: k.split('/')[1] })).filter((x) => x.s && (x.s.kind !== 'community' || channelOf(x.s, x.ch)));
   const order = [...tabs].sort((a, b) => a.k.localeCompare(b.k));
   return (
-    <div class="irc-tools">
+    <div class={cx('irc-tools', expanded && 'expanded')}>
+      {ios && (
+        <button type="button" class="irc-toggle" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {t('irc.tools')} <Icon n="chevDown" size={16} />
+        </button>
+      )}
       <div class="irc-menu" role="menubar">{menus.map((m) => <button type="button" role="menuitem" key={m.name} onClick={(e) => openMenu(e.currentTarget, m.items())}>{t(m.name)}</button>)}</div>
       <div class="irc-bar" role="toolbar">
         {tool('users', t('home.friends'), () => go({ page: 'friends' }), !v.space && v.page === 'friends')}{tool('explore', t('home.explore'), () => go({ page: 'explore' }), v.page === 'explore')}{tool('radar', t('home.nearby'), () => go({ page: 'nearby' }), v.page === 'nearby')}

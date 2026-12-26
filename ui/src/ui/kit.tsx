@@ -1,5 +1,5 @@
 import { signal } from '@preact/signals';
-import { phone } from '../phone';
+import { ios, phone } from '../phone';
 import type { ComponentChildren, JSX, RefObject } from 'preact';
 import { createPortal } from 'preact/compat';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
@@ -150,8 +150,13 @@ function MenuList({ items, r, side, align, done, root }: { items: MenuItem[]; r:
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<{ i: number; r: DOMRect } | null>(null);
   useLayoutEffect(() => {
-    place(ref.current!, r, side, align, root ? 4 : 2);
+    const put = () => place(ref.current!, r, side, align, root ? 4 : 2);
+    put();
     if (root) (ref.current!.querySelector('button:not(:disabled)') as HTMLElement | null)?.focus({ preventScroll: true });
+    if (ios) {
+      window.addEventListener('resize', put);
+      return () => window.removeEventListener('resize', put);
+    }
   }, [r]);
   const key = (e: KeyboardEvent) => {
     const all = [...ref.current!.querySelectorAll<HTMLElement>(':scope > button:not(:disabled)')];
@@ -213,7 +218,11 @@ function LayerBox({ l, top }: { l: Layer; top: boolean }) {
       put();
       const ro = new ResizeObserver(put);
       ro.observe(el);
-      return () => ro.disconnect();
+      if (ios) window.addEventListener('resize', put);
+      return () => {
+        ro.disconnect();
+        if (ios) window.removeEventListener('resize', put);
+      };
     }
     // On a phone a field that nobody touched would bring the keyboard up over everything.
     if (!el.contains(document.activeElement)) (phone ? el : el.querySelector<HTMLElement>('[data-autofocus]') ?? el.querySelector<HTMLElement>('input:not([type=file]):not([type=color]),textarea') ?? el).focus({ preventScroll: true });
