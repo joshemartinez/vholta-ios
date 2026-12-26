@@ -7,7 +7,6 @@
 typedef struct tor_main_configuration_t tor_main_configuration_t;
 tor_main_configuration_t *tor_main_configuration_new(void);
 int tor_main_configuration_set_command_line(tor_main_configuration_t *cfg, int argc, char *argv[]);
-int tor_main_configuration_setup_control_socket(tor_main_configuration_t *cfg);
 void tor_main_configuration_free(tor_main_configuration_t *cfg);
 int tor_run_main(const tor_main_configuration_t *cfg);
 
@@ -33,29 +32,27 @@ static void *live(void *p) {
 	return NULL;
 }
 
-int vhTorStart(const char *lines) {
+bool vhTorStart(const char *lines) {
 	struct run *r = calloc(1, sizeof *r);
-	if (!r) return -1;
+	if (!r) return false;
 	r->text = strdup(lines);
 	int most = 2, argc = 0;
 	for (const char *c = lines; *c; c++) most += *c == '\n';
 	r->argv = calloc(most + 1, sizeof *r->argv);
 	r->cfg = tor_main_configuration_new();
-	int door = -1;
+	bool ok = false;
 	if (r->text && r->argv && r->cfg) {
 		r->argv[argc++] = "tor";
 		for (char *rest = r->text, *one; (one = strsep(&rest, "\n"));) r->argv[argc++] = one;
-		if (tor_main_configuration_set_command_line(r->cfg, argc, r->argv) == 0) door = tor_main_configuration_setup_control_socket(r->cfg);
+		ok = tor_main_configuration_set_command_line(r->cfg, argc, r->argv) == 0;
 	}
 	pthread_t t;
 	pthread_attr_t how;
 	pthread_attr_init(&how);
 	pthread_attr_setstacksize(&how, 8 << 20); // as much as when it is a program
 	pthread_attr_setdetachstate(&how, PTHREAD_CREATE_DETACHED);
-	if (door < 0 || pthread_create(&t, &how, live, r) != 0) {
-		done(r);
-		door = -1;
-	}
+	ok = ok && pthread_create(&t, &how, live, r) == 0;
+	if (!ok) done(r);
 	pthread_attr_destroy(&how);
-	return door;
+	return ok;
 }

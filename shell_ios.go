@@ -10,8 +10,6 @@ import (
 	"errors"
 	"io"
 	"log"
-	"net"
-	"os"
 	"strings"
 	"sync"
 
@@ -37,19 +35,16 @@ func setTor(phoneStart) {
 	tor.Inside = &tor.Embedded{Run: runTor, Bridges: pt.Names, Listen: pt.Listen}
 }
 
-func runTor(args []string) (net.Conn, <-chan struct{}, error) {
+func runTor(args []string) (<-chan struct{}, error) {
 	torRun.Lock()
 	defer torRun.Unlock()
 	ended := make(chan struct{})
 	torRun.ended = ended
-	fd, err := upInt("tor", strings.Join(args, "\n"))
-	if err != nil {
-		return nil, nil, err
+	if _, err := up("tor", []byte(strings.Join(args, "\n"))); err != nil {
+		torRun.ended = nil
+		return nil, err
 	}
-	f := os.NewFile(uintptr(fd), "tor")
-	defer f.Close()
-	c, err := net.FileConn(f)
-	return c, ended, err
+	return ended, nil
 }
 
 // torEnded is called when the thread of Tor finishes.

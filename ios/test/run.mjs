@@ -155,16 +155,24 @@ await step('a picture and a video come out of the sealed store', async () => {
     await send('icono.png', new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], { type: 'image/png' }));
     const c = document.createElement('canvas');
     c.width = 640; c.height = 360;
-    const x = c.getContext('2d'), kind = ['video/mp4;codecs=avc1.42E01E', 'video/webm;codecs=vp8'].find((k) => MediaRecorder.isTypeSupported(k));
+    const x = c.getContext('2d');
     let n = 0;
     const paint = setInterval(() => { x.fillStyle = '#1c8a4a'; x.fillRect(0, 0, 640, 360); x.fillStyle = '#fff'; x.fillRect((n += 9) % 640, 200, 60, 60); }, 33);
-    const r = new MediaRecorder(c.captureStream(30), { mimeType: kind }), got = [];
-    r.ondataavailable = (e) => got.push(e.data);
-    r.start(500);
-    await new Promise((ok) => setTimeout(ok, 3000));
-    await new Promise((ok) => { r.onstop = ok; r.stop(); });
+    let clip;
+    for (const kind of ['video/mp4;codecs=avc1.42E01E', 'video/webm;codecs=vp8']) { // some machines say that they can, and give nothing
+      if (!MediaRecorder.isTypeSupported(kind)) continue;
+      const r = new MediaRecorder(c.captureStream(30), { mimeType: kind }), got = [];
+      r.ondataavailable = (e) => got.push(e.data);
+      const end = new Promise((ok) => { r.onstop = r.onerror = ok; });
+      r.start(500);
+      await new Promise((ok) => setTimeout(ok, 3000));
+      if (r.state !== 'inactive') r.stop();
+      await end;
+      clip = new File(got, 'clip.' + (kind.includes('mp4') ? 'mp4' : 'webm'), { type: kind.split(';')[0] });
+      if (clip.size > 2000) break;
+    }
     clearInterval(paint);
-    await send('clip.' + (kind.includes('mp4') ? 'mp4' : 'webm'), new Blob(got, { type: kind.split(';')[0] }));
+    await send(clip.name, clip);
   }, png);
   const pic = await until(() => phone.run(() => { const i = document.querySelector('.pic img'); return i?.complete && i.naturalWidth ? [i.naturalWidth, i.src.slice(0, 40)] : 0; }), 'the picture', 25000);
   const video = await until(() => phone.run(async () => {
@@ -258,6 +266,20 @@ await step('Tor starts inside the app', async () => {
   await until(async () => (await boot()).tor.bootstrapped, 'Tor', 120000);
   await until(async () => (await boot()).tor.published, 'the onion address', 90000);
   return { seconds: Math.round((Date.now() - t0) / 1000), transport: (await boot()).tor.transport };
+});
+await step('Tor off and on, and through a bridge', async () => {
+  const was = phone.pid(), took = {};
+  const set = async (o) => phone.ask('SaveSettings', { ...(await boot()).settings, ...o });
+  for (let i = 0; i < 4; i++) { await set({ tor: false }); await set({ tor: true }); }
+  for (const [name, o, on] of [['off', { tor: false }, false], ['on', { tor: true }, true], ['snowflake', { torBridges: 'snowflake' }, true], ['direct', { torBridges: 'direct' }, true]]) {
+    const t0 = Date.now();
+    await set(o);
+    await until(async () => { const t = (await boot()).tor; return on ? t.bootstrapped && (!o.torBridges || t.transport === name) : !t.running; }, 'Tor ' + name, 120000);
+    took[name] = Math.round((Date.now() - t0) / 1000);
+  }
+  await set({ torBridges: 'auto' });
+  if (phone.pid() !== was) throw new Error('the app was closed');
+  return took;
 });
 await step('it opens again with the same account', async () => {
   phone.close();

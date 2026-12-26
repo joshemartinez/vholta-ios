@@ -340,7 +340,11 @@ func (m *Manager) launch(idx, session int) (model.TorStatus, error) {
 		return m.Status(), err
 	}
 	cookiePath := filepath.Join(torDataDir, "control_auth_cookie")
-	_ = os.Remove(cookiePath)
+	if Inside != nil {
+		Inside.tor.tidy(cookiePath)
+	} else {
+		_ = os.Remove(cookiePath)
+	}
 
 	torBinDir := filepath.Dir(bin)
 	torrcPath := filepath.Join(torDataDir, "torrc-vholta")
@@ -364,7 +368,7 @@ func (m *Manager) launch(idx, session int) (model.TorStatus, error) {
 	}
 	var cmd *process
 	if Inside != nil {
-		cmd, err = startInside(ctx, torDataDir, args)
+		cmd, err = startInside(ctx, args, torrc)
 	} else {
 		cmd, err = m.startProgram(ctx, bin, torBinDir, args)
 	}
@@ -592,6 +596,9 @@ func (m *Manager) setupControlAndOnion(
 	persistOnion bool,
 ) {
 	deadline := time.Now().Add(25 * time.Second)
+	if Inside != nil {
+		deadline = time.Now().Add(insidePatience)
+	}
 	var conn net.Conn
 	var cookie []byte
 	for time.Now().Before(deadline) {
@@ -791,7 +798,9 @@ func (m *Manager) stop() int {
 	m.mu.Unlock()
 
 	if ctrl != nil && reader != nil {
-		_, _ = sendControlCmd(ctrl, reader, "SIGNAL SHUTDOWN\r\n")
+		if Inside == nil {
+			_, _ = sendControlCmd(ctrl, reader, "SIGNAL SHUTDOWN\r\n")
+		}
 		_ = ctrl.Close()
 	}
 	if cancel != nil {
@@ -950,8 +959,21 @@ func askControl(conn net.Conn, r *bufio.Reader, cmd string, most time.Duration) 
 		}
 		line = strings.TrimRight(line, "\r\n")
 		lines = append(lines, line)
-		if len(line) >= 4 && line[3] == ' ' {
-			break
+		if len(line) < 4 || line[3] == ' ' {
+			if len(line) >= 4 {
+				break
+			}
+			continue
+		}
+		for line[3] == '+' { // several lines, up to one with just a dot
+			more, err := r.ReadString('\n')
+			if err != nil {
+				return lines, err
+			}
+			if more = strings.TrimRight(more, "\r\n"); more == "." {
+				break
+			}
+			lines = append(lines, more)
 		}
 	}
 	return lines, nil

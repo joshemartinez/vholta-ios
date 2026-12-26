@@ -55,9 +55,7 @@ final class Host {
         case "unprotect": return try Guard.unprotect(data)
         case "idle": return Data(String(idle()).utf8)
         case "tor":
-            let door = vhTorStart(text)
-            if door < 0 { throw Failed("tor_failed") }
-            return Data(String(door).utf8)
+            if !vhTorStart(text) { throw Failed("tor_failed") }
         case "url":
             guard let url = URL(string: text), ["http", "https"].contains(url.scheme) else { break }
             DispatchQueue.main.async { UIApplication.shared.open(url) }
