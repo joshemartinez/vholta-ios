@@ -55,6 +55,9 @@ final class Host {
         switch what {
         case "events": page?.events(text)
         case "systemCall": DispatchQueue.main.async { SystemCalls.shared.receive(data) }
+        case "messageNotice": DispatchQueue.main.async { Notices.shared.message(data) }
+        case "noticeUpdate": DispatchQueue.main.async { Notices.shared.update(data) }
+        case "clearNotices": DispatchQueue.main.async { Notices.clear() }
         case "nets": return Data(Self.networks().utf8)
         case "protect": return try Guard.protect(data)
         case "unprotect": return try Guard.unprotect(data)

@@ -437,6 +437,22 @@ func (e *Engine) MarkRead(space, ch string) {
 	}
 }
 
+// ReadNotice acknowledges only what was visible in the notification, even if newer messages arrived.
+func (e *Engine) ReadNotice(space, room, id string) error {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	s, c, err := e.chat(space, room)
+	if err != nil {
+		return err
+	}
+	m := s.st.msgs[id]
+	if m == nil || m.room() != room || !s.st.can(e.me, c, 0, PView) {
+		return errNoPerm
+	}
+	e.readUpTo(s, room, m)
+	return nil
+}
+
 // MarkUnread puts the mark right before a message.
 func (e *Engine) MarkUnread(space, id string) error {
 	e.mu.Lock()
@@ -552,11 +568,12 @@ type msgEvent struct {
 	New   bool         `json:"new,omitempty"`
 }
 
-type notice struct {
+type Notice struct {
 	Space string       `json:"space"`
 	Ch    string       `json:"ch"`
 	Msg   *MessageView `json:"msg"`
 	Ping  bool         `json:"ping"`
+	Title string       `json:"-"` // native notifications can arrive while the web view is suspended
 }
 
 func (e *Engine) changed(s *Space, evs []*Event, replayed, mine bool) {
@@ -755,7 +772,14 @@ func (e *Engine) notify(s *Space, m *Message) {
 	if e.people.status == "dnd" {
 		return
 	}
-	e.emit("notify", notice{s.ID, m.room(), e.view(s, m), ping})
+	title := e.callerName(s, m.From)
+	if m.Bot != "" {
+		title = m.BotName
+	}
+	if s.Kind == KindCommunity {
+		title += " · #" + s.st.Channels[m.Ch].Name + " (" + s.st.Meta.Name + ")"
+	}
+	e.emit("notify", Notice{s.ID, m.room(), e.view(s, m), ping, title})
 }
 
 // SetNotify changes what a space or one of its channels notifies. mute is minutes, -1 for ever.

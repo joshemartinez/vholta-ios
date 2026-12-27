@@ -934,6 +934,8 @@ export const S = {
   'look.icon': ['App icon', 'Icono de la app', '应用图标', 'Значок приложения'],
 
   'ntf.on': ['System notices', 'Avisos del sistema', '系统通知', 'Системные уведомления'],
+  'ntf.permission': ['Allow notifications in iOS', 'Permite las notificaciones en iOS', '在 iOS 中允许通知', 'Разрешите уведомления в iOS'],
+  'ntf.settings': ['Open Settings', 'Abrir Ajustes', '打开设置', 'Открыть настройки'],
   'ntf.onHint': ['When Vholta is not in front', 'Cuando Vholta no está delante', '当 Vholta 不在前台时', 'Когда Vholta не на переднем плане'],
   'ntf.text': ['Show the message in the notice', 'Mostrar el mensaje en el aviso', '在通知中显示消息内容', 'Показывать текст в уведомлении'],
   'ntf.textHint': ['Turn it off if others look at your screen', 'Desactívalo si otros miran tu pantalla', '如果别人会看到你的屏幕，请关闭', 'Отключите, если на экран смотрят другие'],

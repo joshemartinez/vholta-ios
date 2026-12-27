@@ -56,7 +56,7 @@ func TestThreads(t *testing.T) {
 	}
 	until(t, "a notice for whoever started it", func() bool {
 		for _, n := range ana.got("notify") {
-			if n.(notice).Ch == room {
+			if n.(Notice).Ch == room {
 				return true
 			}
 		}

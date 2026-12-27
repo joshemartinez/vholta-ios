@@ -8,12 +8,13 @@ interface Native {
   ready(): void;
   bars(color: string, light: boolean): void;
   calling(on: boolean): void;
+  badge?(count: number): void;
   allow(what: Allowance): void;
   allowed(what: Allowance): boolean;
   share(text: string): void;
   scan?(id: number, prefix: string, text: string, cancel: string, other: string): void;
 }
-export type Allowance = 'bluetooth' | 'notices' | 'battery';
+export type Allowance = 'bluetooth' | 'notices' | 'battery' | 'noticeSettings';
 
 /** Undefined on a computer. */
 export const phone = (window as any).VholtaPhone as Native | undefined;

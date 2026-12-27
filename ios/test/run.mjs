@@ -145,6 +145,47 @@ await step('messages in both directions', async () => {
   await wait(500);
   phone.shot('06-chat');
 });
+await step('iOS notifications', async () => {
+  const delivered = () => phone.run(() => new Promise((resolve) => {
+    const old = window.__vholta.done;
+    const id = 700000;
+    window.__vholta.done = (i, ok, value) => {
+      if (i !== id) return old(i, ok, value);
+      window.__vholta.done = old;
+      resolve(value);
+    };
+    window.webkit.messageHandlers.vholta.postMessage({ op: 'testNotices', id });
+  }));
+  await until(() => phone.run(() => window.VholtaPhone.allowed('notices')), 'notification permission');
+  await phone.click('.burger');
+  await phone.click('.sico.home');
+  await phone.see('.main.home');
+  const send = async (text) => await ask('Send', dm, 'dm', { text });
+  const first = await send('en primer plano');
+  await until(async () => JSON.stringify(await space(dm)).includes('en primer plano'), 'foreground message');
+  if ((await delivered()).some(n => n.id === first.id)) throw Error('foreground alert');
+  sim('launch', id, 'com.apple.Preferences');
+  await wait(300);
+  const a = await send('aviso uno ||secreto||');
+  const b = await send('aviso dos');
+  await wait(1600);
+  phone.open({}, true);
+  await phone.see('.main.home');
+  const items = await until(async () => {
+    const list = await delivered();
+    return list.some(n => n.id === a.id) && list.some(n => n.id === b.id) && list;
+  }, 'two delivered notifications', 20000);
+  const one = items.find(n => n.id === a.id), two = items.find(n => n.id === b.id);
+  if (one.room !== two.room || one.room !== dm + '/dm' || one.category !== 'vholta.message' ||
+      one.text.includes('secreto') || two.text !== 'aviso dos' || two.tag !== dm + '/dm/' + b.id) {
+    throw Error('wrong preview, group or destination');
+  }
+  await phone.run(tag => window.__vholta.events([{ t: 'open', d: tag }]), two.tag);
+  await phone.see('.msg-text', 'aviso dos');
+  await phone.ask('MarkRead', dm, 'dm');
+  await until(async () => !(await delivered()).some(n => n.room === one.room), 'read notices cleared');
+  console.log('Notifications grouped, spoiler hidden, destination opened and notices cleared');
+});
 await step('send with keyboard open', async () => {
   const text = 'Mensaje con el teclado abierto';
   await phone.write('.composer textarea', Array(12).fill(text).join('\n'));

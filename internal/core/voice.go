@@ -392,20 +392,24 @@ func (e *Engine) onVoice(at, typ string, body json.RawMessage) {
 		}
 		ring := map[string]any{"space": m.S, "from": from, "on": m.On, "no": m.No, "quiet": e.people.status == "dnd" || e.level(s, dmChannel) == "none"}
 		if m.On {
-			name := e.userView(from).Name
-			if nick := s.st.Members[from].Nick; nick != "" {
-				name = nick
-			}
-			if s.Kind == KindGroup && s.st.Meta.Name != "" {
-				name += " · " + s.st.Meta.Name
-			}
-			ring["caller"] = name
+			ring["caller"] = e.callerName(s, from)
 			if u := e.voice.users[m.S][from]; u != nil {
 				ring["video"] = u.flags.Cam
 			}
 		}
 		e.emit("ring", ring)
 	}
+}
+
+func (e *Engine) callerName(s *Space, user string) string {
+	name := e.userView(user).Name
+	if member := s.st.Members[user]; member != nil && member.Nick != "" {
+		name = member.Nick
+	}
+	if s.Kind == KindGroup && s.st.Meta.Name != "" {
+		name += " · " + s.st.Meta.Name
+	}
+	return name
 }
 
 // Signal passes WebRTC negotiation to someone in the same call.

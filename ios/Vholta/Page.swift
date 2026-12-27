@@ -16,6 +16,7 @@ final class Page: NSObject {
 
     private(set) var web: WKWebView!
     private var ready = false, onScreen = false
+    private var pendingOpen: String?
     private var can = ["bluetooth": Radio.allowed, "notices": false, "battery": true]
     private var live = Set<ObjectIdentifier>() // requests that the page still wants
     private let ui = Bundle.main.bundleURL.appendingPathComponent("ui", isDirectory: true).standardizedFileURL
@@ -73,6 +74,7 @@ final class Page: NSObject {
             ready: () => post('ready'),
             bars: (color, light) => post('bars', { color, light }),
             calling: (on) => post('calling', { on }),
+            badge: (count) => post('badge', { count }),
             allow: (what) => post('allow', { what }),
             allowed: (what) => !!can[what],
             share: (text) => post('share', { text }),
@@ -90,6 +92,11 @@ final class Page: NSObject {
     }
 
     func events(_ batch: String) { js("__vholta.events(\(batch))") }
+
+    func openNotice(_ tag: String) {
+        if ready { Engine.tell("open", tag) }
+        else { pendingOpen = tag }
+    }
 
     // CallKit actions have to be acknowledged only after the page joins the call.
     func callAction(_ action: String, space: String, done: @escaping (Bool) -> Void = { _ in }) {
@@ -166,6 +173,10 @@ extension Page {
         case "ready":
             ready = true
             seen(onScreen)
+            if let tag = pendingOpen {
+                pendingOpen = nil
+                openNotice(tag)
+            }
             #if DEBUG
             Script.run(on: web)
             #endif
@@ -175,14 +186,22 @@ extension Page {
             let on = b["on"] as? Bool ?? false
             UIApplication.shared.isIdleTimerDisabled = on
             SystemCalls.shared.calling(on)
+        case "badge": Notices.badge(b["count"] as? Int ?? 0)
         case "allow":
             switch b["what"] as? String {
             case "bluetooth": Host.shared.radio.ask()
             case "notices": Notices.shared.ask()
+            case "noticeSettings":
+                if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
             default: break
             }
         case "share": Host.shared.screen?.share(b["text"] as? String ?? "")
         #if DEBUG
+        case "testNotices":
+            guard ProcessInfo.processInfo.environment["VHOLTA_TEST"] != nil else { return }
+            Notices.deliveredForTest { self.done(id, .success($0)) }
         case "log": Script.log(b["text"] as? String ?? "")
         #endif
         default: break

@@ -57,7 +57,6 @@ final class Scene: UIResponder, UIWindowSceneDelegate {
     func sceneDidBecomeActive(_: UIScene) {
         Host.shared.touched()
         Host.shared.page.seen(true)
-        Notices.clear()
         Notices.shared.refresh()
         Engine.tell("bt") // it may have been allowed in the settings
     }

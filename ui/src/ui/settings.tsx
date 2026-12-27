@@ -259,9 +259,17 @@ function LookTab() {
 
 function NotifyTab() {
   const s = settings.value;
+  const [allowed, setAllowed] = useState(() => phone?.allowed('notices'));
+  useEffect(() => {
+    if (!ios) return;
+    const refresh = () => setAllowed(phone?.allowed('notices'));
+    window.addEventListener('focus', refresh);
+    return () => window.removeEventListener('focus', refresh);
+  }, []);
   return (
     <>
       <Row title={t('ntf.on')} hint={t('ntf.onHint')} on={s.notify} set={(notify) => put({ notify })} />
+      {ios && s.notify && !allowed && <Row title={t('ntf.permission')}><Btn onClick={() => phone?.allow('noticeSettings')}>{t('ntf.settings')}</Btn></Row>}
       <Row title={t('ntf.text')} hint={t('ntf.textHint')} on={s.notifyText} disabled={!s.notify} set={(notifyText) => put({ notifyText })} />
       <Row title={t('ntf.sound')} hint={t('ntf.soundHint')} on={s.sound} set={(v) => { put({ sound: v }); if (v) setTimeout(() => sound.playMention(), 60); }} />
       <Row title={t('ntf.volume')}><Slider value={Math.round(s.volume * 100)} min={0} max={100} show={(v) => v + '%'} label={t('ntf.volume')} set={(v) => (settings.value = { ...settings.peek(), volume: v / 100 })} done={(v) => { put({ volume: v / 100 }); sound.playMention(); }} /></Row>

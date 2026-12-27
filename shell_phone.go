@@ -26,6 +26,7 @@ import (
 	"time"
 	"unsafe"
 
+	"acr/internal/core"
 	"acr/internal/nearby"
 	"acr/internal/release"
 	"acr/internal/vault"
@@ -123,6 +124,16 @@ func down(what string, data []byte) ([]byte, error) {
 		return serve(a, head, body)
 	case "open": // a notification or a link was touched
 		a.emit("open", string(data))
+	case "readNotice":
+		var args [3]string
+		if err := json.Unmarshal(data, &args); err != nil {
+			return nil, err
+		}
+		e, err := a.engine()
+		if err != nil {
+			return nil, err
+		}
+		return nil, e.ReadNotice(args[0], args[1], args[2])
 	case "net":
 		go a.addressChanged()
 	case "awake":
@@ -194,6 +205,17 @@ func startPhone(raw []byte) error {
 				switch ev.T {
 				case "ring", "voice", "locked", "wiped", "voice.out", "voice.moved":
 					_ = upJSON("systemCall", ev)
+				}
+				switch ev.T {
+				case "notify":
+					if n, ok := ev.D.(core.Notice); ok {
+						s := a.settings()
+						if s.Notify {
+							_ = upJSON("messageNotice", n.Notification(s.NotifyText, s.Sound && s.Volume > 0))
+						}
+					}
+				case "unread", "thread", "space.gone", "msg.del", "wiped":
+					_ = upJSON("noticeUpdate", ev)
 				}
 			}
 		}
@@ -291,8 +313,12 @@ func (*phoneShell) quit() {
 	}()
 }
 
-func (*phoneShell) apply(_, _ Settings) {}
-func (*phoneShell) openURL(u string)    { _, _ = up("url", []byte(u)) }
+func (*phoneShell) apply(old, next Settings) {
+	if keysName == "ios" && (!next.Notify || old.NotifyText && !next.NotifyText) {
+		_, _ = up("clearNotices", nil)
+	}
+}
+func (*phoneShell) openURL(u string) { _, _ = up("url", []byte(u)) }
 
 func (s *phoneShell) saveAs(name string) (string, error) {
 	dir, err := os.MkdirTemp(s.at.Cache, "out")
