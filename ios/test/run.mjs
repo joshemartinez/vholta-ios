@@ -251,14 +251,17 @@ const change = async (o) => {
   await pc.click('.chan.dm');
   await pc.waitForSelector('.composer textarea');
 };
-await calls('direct call', 'direct');
-await hang();
-await step('nobody sees addresses', () => change({ privateCall: true }));
-await calls('call through the other', 'relay');
-await hang();
-await step('nobody in the middle', () => change({ privateCall: true, callRelay: 'off' }));
-await calls('call inside the links', 'private');
-await hang();
+const callCases = [
+  ['direct call', 'direct'],
+  ['call through the other', 'relay', 'nobody sees addresses', { privateCall: true }],
+  ['call inside the links', 'private', 'nobody in the middle', { privateCall: true, callRelay: 'off' }],
+];
+for (const [name, way, setup, options] of callCases) {
+  if (only && !only.some((x) => name.includes(x) || x.startsWith(name))) continue;
+  if (setup) await step(setup, () => change(options));
+  await calls(name, way);
+  await hang();
+}
 
 await step('settings', async () => {
   for (const [n, name] of [['net', 'Red'], ['voice', 'Voz'], ['data', 'Datos']]) {
