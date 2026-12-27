@@ -3,13 +3,14 @@ import { api } from '../api';
 import { ago, shortDate, t, tn, until, why, type Key } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import { Markdown } from '../md';
+import { ios } from '../phone';
 import {
   above, allSpaces, colorOf, friendOf, go, has, isBlocked, linkOf, me, memberOf, nameOf, profile, rolesOf, spaceOf, ui, userOf, vault, patchUI,
 } from '../store';
 import { P, type Member, type Role, type Space } from '../types';
 import { voiceVolume } from '../voice';
 import { startCall } from './calls';
-import { QR, scan } from './scan';
+import { QR, scan, scanPhoto } from './scan';
 import { openSettings } from './settings';
 import { SureMark, openSafety } from './trust';
 import { Area, Avatar, Btn, Dialog, Field, IconBtn, Input, Slider, SpaceIcon, Status, attempt, confirmBox, copyText, cx, openMenu, openModal, openPop, toast, type MenuItem } from './kit';
@@ -280,11 +281,20 @@ export function askAddFriend(code = '') {
         close();
       } catch (e) { setErr(why(e)); }
     };
-    const read = async () => { const x = await scan(t('friend.scanText'), (c) => c.startsWith('vholta:f.')); if (x) set(x); };
+    const read = async (photo: boolean) => {
+      setErr('');
+      try {
+        const x = photo ? await scanPhoto('vholta:f.') : await scan(t('friend.scanText'), 'vholta:f.');
+        if (x) set(x);
+      } catch (e) { setErr(e instanceof Error ? e.message : t('scan.missing')); }
+    };
     return (
       <Dialog title={t('friend.add')} sub={t('friend.addText')} size="s" onClose={close} onSubmit={() => void ok()} foot={<><Btn kind="ghost" onClick={openMyCode}>{t('friend.myCode')}</Btn><Btn kind="primary" type="submit" disabled={!v.trim()}>{t('friend.send')}</Btn></>}>
         <Field label={t('friend.code')} error={err}><Area value={v} set={(x) => { set(x); setErr(''); }} code rows={3} class="input mono" placeholder="vholta:f.…" spellcheck={false} /></Field>
-        <Btn small icon="photo" onClick={() => void read()}>{t('scan.do')}</Btn>
+        <div class="btns">
+          <Btn small icon="photo" onClick={() => void read(false)}>{t('scan.do')}</Btn>
+          {ios && <Btn small icon="image" onClick={() => void read(true)}>{t('scan.photo')}</Btn>}
+        </div>
         <Field label={t('friend.hello')}><Input value={msg} set={setMsg} maxLength={200} placeholder={t('friend.helloEx')} /></Field>
       </Dialog>
     );

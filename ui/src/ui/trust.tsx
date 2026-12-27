@@ -26,7 +26,7 @@ function Safety({ id, close }: { id: string; close: () => void }) {
   useEffect(() => { void api.safety(id).then(set, (e) => setErr(why(e))); }, []);
   const read = async () => {
     setErr('');
-    const code = await scan(t('sure.scanText', { name }), (x) => x.startsWith('vholta:v.'));
+    const code = await scan(t('sure.scanText', { name }), 'vholta:v.');
     if (!code) return;
     try {
       const who = await api.checkSafety(code);
@@ -133,7 +133,7 @@ export function LinkThis({ back }: { back: () => void }) {
     setBusy(false);
   };
   const read = async () => {
-    const x = await scan(t('gate.linkText'), (c) => c.startsWith('vholta:d.'));
+    const x = await scan(t('gate.linkText'), 'vholta:d.');
     if (x) { set(x); void go(x); }
   };
   if (busy) {

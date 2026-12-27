@@ -69,6 +69,7 @@ final class Page: NSObject {
             system: 'ios', can,
             call: (id, name, args) => post('call', { id, name, args }),
             send: (id, path, body) => post('send', { id, path, body }),
+            scan: (id, prefix, text, cancel, other) => post('scan', { id, prefix, text, cancel, other }),
             ready: () => post('ready'),
             bars: (color, light) => post('bars', { color, light }),
             calling: (on) => post('calling', { on }),
@@ -140,6 +141,17 @@ extension Page {
                     guard a.status == 200 else { throw Failed(text) }
                     return Self.json(text)
                 })
+            }
+        case "scan":
+            guard let screen = Host.shared.screen, let prefix = b["prefix"] as? String,
+                  ["vholta:f.", "vholta:d.", "vholta:v."].contains(prefix),
+                  let text = b["text"] as? String, let cancel = b["cancel"] as? String,
+                  let other = b["other"] as? String else {
+                done(id, .failure(Failed("camera")))
+                return
+            }
+            screen.scan(prefix: prefix, text: text, cancel: cancel, other: other) { [weak self] result in
+                self?.done(id, result.map { Self.json($0) })
             }
         case "ready":
             ready = true

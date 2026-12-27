@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { t } from '../i18n';
+import { loadImage, pickFiles } from '../media';
+import { ios, phone, scanCamera } from '../phone';
 import { settings } from '../store';
-import { Dialog, Note, Spinner, openModal } from './kit';
+import { Dialog, Note, Spinner, openModal, toast } from './kit';
 
 // Codes on a screen, drawn and read. The picture never leaves this window.
 
@@ -13,17 +15,45 @@ export function QR({ text }: { text: string }) {
   return <div class="qr">{qr ? <svg viewBox={qr.slice(0, cut)} shape-rendering="crispEdges" role="img" aria-label="QR"><path d={qr.slice(cut + 1)} fill="#000" /></svg> : null}</div>;
 }
 
-/** Opens the camera and gives the first code it reads that `ok` accepts. */
-export function scan(text: string, ok: (code: string) => boolean): Promise<string | null> {
+/** Read a code locally. A friend code must never be treated as a pairing code. */
+export async function scan(text: string, prefix: string): Promise<string | null> {
+  if (ios && phone?.scan) {
+    try {
+      const code = await scanCamera(prefix, text, t('ui.cancel'), t('scan.other'));
+      return code.startsWith(prefix) ? code : null;
+    } catch {
+      toast(t('scan.none'), 'bad');
+      return null;
+    }
+  }
   return new Promise((done) => {
     let answer: string | null = null;
-    openModal((close) => <Scanner text={text} got={(x) => { if (!ok(x)) return false; answer = x; close(); return true; }} close={close} gone={() => done(answer)} />);
+    openModal((close) => <Scanner text={text} prefix={prefix} got={(x) => { answer = x; close(); }} close={close} gone={() => done(answer)} />);
   });
 }
 
-function Scanner({ text, got, close, gone }: { text: string; got: (code: string) => boolean; close: () => void; gone: () => void }) {
+/** A screenshot can be read even when the camera is unavailable. */
+export async function scanPhoto(prefix: string): Promise<string | null> {
+  const [file] = await pickFiles('image/*', false);
+  if (!file) return null;
+  const img = await loadImage(file).catch(() => { throw new Error(t('scan.missing')); });
+  const { default: read } = await import('jsqr');
+  const scale = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * scale);
+  c.height = Math.round(img.naturalHeight * scale);
+  const g = c.getContext('2d')!;
+  g.drawImage(img, 0, 0, c.width, c.height);
+  const code = read(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height)?.data;
+  if (!code) throw new Error(t('scan.missing'));
+  if (!code.startsWith(prefix)) throw new Error(t('scan.other'));
+  return code;
+}
+
+function Scanner({ text, prefix, got, close, gone }: { text: string; prefix: string; got: (code: string) => void; close: () => void; gone: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
   const [state, setState] = useState<'open' | 'on' | 'none'>('open');
+  const [error, setError] = useState('');
   useEffect(() => {
     let stream: MediaStream | null = null;
     let over = false;
@@ -44,13 +74,20 @@ function Scanner({ text, got, close, gone }: { text: string; got: (code: string)
         const g = c.getContext('2d', { willReadFrequently: true })!;
         const look = () => {
           if (over) return;
-          const k = Math.min(1, 900 / Math.max(1, v.videoWidth, v.videoHeight));
-          c.width = Math.round(v.videoWidth * k);
-          c.height = Math.round(v.videoHeight * k);
-          if (c.width && c.height) {
-            g.drawImage(v, 0, 0, c.width, c.height);
-            const hit = read(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
-            if (hit?.data && got(hit.data)) return;
+          try {
+            if (v.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && v.videoWidth && v.videoHeight) {
+              const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+              c.width = Math.round(v.videoWidth * k);
+              c.height = Math.round(v.videoHeight * k);
+              g.drawImage(v, 0, 0, c.width, c.height);
+              const code = read(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height)?.data;
+              if (code?.startsWith(prefix)) { got(code); return; }
+              if (code) setError(t('scan.other'));
+            }
+          } catch {
+            stream?.getTracks().forEach((x) => x.stop());
+            setState('none');
+            return;
           }
           timer = window.setTimeout(look, 140);
         };
@@ -70,6 +107,8 @@ function Scanner({ text, got, close, gone }: { text: string; got: (code: string)
   return (
     <Dialog title={t('scan.title')} sub={text} size="s" onClose={close}>
       {state === 'none' ? <Note kind="warn">{t('scan.none')}</Note> : <div class="scan"><video ref={video} muted playsInline />{state === 'open' && <Spinner size={28} />}</div>}
+      {error && <Note kind="warn">{error}</Note>}
+
     </Dialog>
   );
 }

@@ -45,6 +45,16 @@ final class Screen: UIViewController {
         return v
     }
 
+    func scan(prefix: String, text: String, cancel: String, other: String, done: @escaping (Result<String, Error>) -> Void) {
+        guard presentedViewController == nil, view.window != nil else {
+            done(.failure(Failed("camera")))
+            return
+        }
+        let scanner = CodeScanner(prefix: prefix, text: text, cancel: cancel, other: other, done: done)
+        scanner.modalPresentationStyle = .fullScreen
+        present(scanner, animated: true)
+    }
+
     func share(_ text: String) {
         let a = UIActivityViewController(activityItems: [text], applicationActivities: nil)
         a.popoverPresentationController?.sourceView = view // for the iPad

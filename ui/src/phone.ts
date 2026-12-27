@@ -11,6 +11,7 @@ interface Native {
   allow(what: Allowance): void;
   allowed(what: Allowance): boolean;
   share(text: string): void;
+  scan?(id: number, prefix: string, text: string, cancel: string, other: string): void;
 }
 export type Allowance = 'bluetooth' | 'notices' | 'battery';
 
@@ -51,6 +52,10 @@ export function join(events: (batch: any[]) => void): void {
 }
 
 export const phoneCall = <T>(name: string, ...args: unknown[]) => later<T>((id) => phone!.call(id, name, JSON.stringify(args)));
+
+export function scanCamera(prefix: string, text: string, cancel: string, other: string): Promise<string> {
+  return later((id) => phone!.scan!(id, prefix, text, cancel, other));
+}
 
 export async function phoneSend(path: string, piece?: Blob): Promise<string> {
   let text = '';
