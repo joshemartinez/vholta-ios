@@ -145,6 +145,32 @@ await step('messages in both directions', async () => {
   await wait(500);
   phone.shot('06-chat');
 });
+await step('send with keyboard open', async () => {
+  const text = 'Mensaje con el teclado abierto';
+  await phone.write('.composer textarea', Array(12).fill(text).join('\n'));
+  const pressed = await phone.run(() => {
+    const field = document.querySelector('.composer textarea');
+    const button = document.querySelector('.composer .send');
+    const down = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
+    button.dispatchEvent(down);
+    button.click();
+    return down.defaultPrevented && document.activeElement === field;
+  });
+  if (!pressed) throw Error('Send lost the keyboard focus');
+  await phone.see('.msgs .msg:last-child', text);
+  await phone.write('.composer textarea', 'Último mensaje');
+  await phone.click('.composer .send');
+  await phone.see('.msgs .msg:last-child', 'Último mensaje');
+  await until(() => phone.run(() => {
+    const list = document.querySelector('.msgs');
+    const last = list.querySelector('.msg:last-child').getBoundingClientRect();
+    const visible = list.getBoundingClientRect();
+    return document.activeElement === document.querySelector('.composer textarea') &&
+      last.top >= visible.top - 1 && last.bottom <= visible.bottom + 1 &&
+      list.scrollHeight - list.scrollTop - list.clientHeight <= 1;
+  }), 'last message visible with the composer focused');
+  phone.shot('06-keyboard');
+});
 await step('a picture and a video come out of the sealed store', async () => {
   const png = readFileSync('ios/Vholta/Assets.xcassets/AppIcon.appiconset/icon.png').toString('base64');
   await pc.evaluate(async (b) => {

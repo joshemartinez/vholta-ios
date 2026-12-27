@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { phone } from '../phone';
+import { ios, phone } from '../phone';
 import { api, uploadFile } from '../api';
 import { runCommand, usable } from '../commands';
 import { findEmoji, usedEmoji, withEmojis } from '../emoji';
@@ -287,7 +287,9 @@ export function Composer({ s, ch, last, sent, closed: closed0 }: { s: Space; ch:
             {(look.value === 'retro' || look.value === 'modern') && <span class="marks">{marks.map(([n, m, l]) => <IconBtn key={n} n={n} size={16} label={l} onPointerDown={(e) => e.preventDefault()} onClick={() => wrap(m)} />)}</span>}
             <IconBtn n="smile" label={t('emo.title')} onClick={(e) => openEmoji(e.currentTarget, s, (x) => writeIn(x, room), 'top', attach ? (d) => void send({ text: '', ...d }) : undefined)} />
             {empty && attach && <IconBtn n="mic" label={t('voice.record')} onClick={() => void record()} />}
-            <button type="button" class="send" disabled={empty || busy || wait > 0} aria-label={t('msg.send')} data-tip={t('msg.send')} onClick={() => void send()}><Icon n="send" size={look.value === 'retro' ? 30 : 19} /><b>{t('msg.send')}</b></button>
+            <button type="button" class="send" disabled={empty || busy || wait > 0} aria-label={t('msg.send')} data-tip={t('msg.send')}
+              onMouseDown={(e) => { if (ios && document.activeElement === box.current) e.preventDefault(); }}
+              onClick={() => void send()}><Icon n="send" size={look.value === 'retro' ? 30 : 19} /><b>{t('msg.send')}</b></button>
           </div>
         </div>
       )}

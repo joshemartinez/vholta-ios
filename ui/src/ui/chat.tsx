@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { hooks, phone } from '../phone';
+import { hooks, ios, phone } from '../phone';
 import { api } from '../api';
 import { num, t, tn, why } from '../i18n';
 import { Icon } from '../icons';
@@ -168,6 +168,7 @@ export function Messages({ s, c, room: at, n: news, pings, top, closed }: TalkPr
   const box = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
+  const height = useRef(0);
   const anchor = useRef<{ id: string; top: number } | null>(null);
   const seen = useRef(0); // last jump we already did
   const [flash, setFlash] = useState('');
@@ -199,6 +200,7 @@ export function Messages({ s, c, room: at, n: news, pings, top, closed }: TalkPr
   const settle = () => {
     const el = box.current;
     if (!el) return;
+    height.current = el.clientHeight;
     if (stick.current && !room.newer.peek()) el.scrollTop = el.scrollHeight;
     else if (anchor.current) {
       const kid = document.getElementById(anchor.current.id);
@@ -245,6 +247,8 @@ export function Messages({ s, c, room: at, n: news, pings, top, closed }: TalkPr
   const scroll = () => {
     const el = box.current;
     if (!el || !inner.current) return; // the last scroll may arrive after leaving the channel
+    // WebKit can scroll the list before ResizeObserver reports the keyboard or composer resizing it.
+    if (ios && stick.current && height.current !== el.clientHeight) settle();
     const end = el.scrollHeight - el.scrollTop - el.clientHeight;
     stick.current = end < 40 && !room.newer.peek();
     if (bottom !== end < 200) setBottom(end < 200);
@@ -266,6 +270,16 @@ export function Messages({ s, c, room: at, n: news, pings, top, closed }: TalkPr
     stick.current = true;
     if (room.newer.peek()) void room.load();
     else box.current?.scrollTo({ top: box.current.scrollHeight, behavior: 'smooth' });
+  };
+  const sent = () => {
+    stick.current = true;
+    anchor.current = null;
+    if (room.newer.peek()) void room.load();
+    else {
+      settle();
+      // The send reply, the message event and the keyboard layout can arrive in different frames.
+      if (ios) requestAnimationFrame(settle);
+    }
   };
 
   const rows: preact.ComponentChild[] = [];
@@ -298,7 +312,7 @@ export function Messages({ s, c, room: at, n: news, pings, top, closed }: TalkPr
       </div>
       {(!bottom || newer) && <button type="button" class="to-end" onClick={toEnd}>{news ? tn('chat.newCount', news) : t('chat.toEnd')}<Icon n="down" size={16} /></button>}
       <Typing s={s} ch={at} />
-      {s.request ? <RequestBar s={s} /> : <Composer key={s.id + at} s={s} ch={at} closed={closed} last={lastMine} sent={() => { stick.current = true; if (room.newer.peek()) void room.load(); else settle(); }} />}
+      {s.request ? <RequestBar s={s} /> : <Composer key={s.id + at} s={s} ch={at} closed={closed} last={lastMine} sent={sent} />}
     </div>
   );
 }
