@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import LocalAuthentication
 import Security
 
 /// Seals the key of the vault with one that cannot leave this device. It lives in the Secure Enclave;
@@ -9,6 +10,67 @@ enum Guard {
     private static let how = SecKeyAlgorithm.eciesEncryptionCofactorVariableIVX963SHA256AESGCM
     private static let lock = NSLock()
     private static let enclave: UInt8 = 1, keychain: UInt8 = 2
+
+    // This item is separate from the key used for accounts without a password.
+    private static var biometricItem: [CFString: Any] {
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: "app.vholta.biometric",
+         kSecAttrAccount: "vault", kSecAttrSynchronizable: false]
+    }
+
+    static var biometry: String {
+        let context = LAContext()
+        _ = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
+        switch context.biometryType {
+        case .faceID: return "Face ID"
+        case .touchID: return "Touch ID"
+        default: return ""
+        }
+    }
+
+    static func saveBiometric(_ key: Data) throws {
+        guard key.count == 32,
+              LAContext().canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil),
+              let access = SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
+                                                           .biometryCurrentSet, nil) else {
+            throw Failed("biometric_unavailable")
+        }
+        try deleteBiometric()
+        var item = biometricItem
+        item[kSecAttrAccessControl] = access
+        item[kSecValueData] = key
+        guard SecItemAdd(item as CFDictionary, nil) == errSecSuccess else { throw Failed("biometric_unavailable") }
+        // Verify the protected read before the engine commits the new slot.
+        do {
+            guard try loadBiometric() == key else { throw Failed("biometric_unavailable") }
+        } catch {
+            try? deleteBiometric()
+            throw error
+        }
+    }
+
+    static func loadBiometric() throws -> Data {
+        let context = LAContext()
+        context.localizedFallbackTitle = ""
+        context.localizedReason = Bundle.main.object(forInfoDictionaryKey: "NSFaceIDUsageDescription") as? String ?? "Unlock Vholta"
+        guard context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil) else {
+            throw Failed("biometric_unavailable")
+        }
+        var query = biometricItem
+        query[kSecUseAuthenticationContext] = context
+        query[kSecReturnData] = true
+        var out: CFTypeRef?
+        let status = SecItemCopyMatching(query as CFDictionary, &out)
+        if status == errSecUserCanceled { throw Failed("biometric_cancelled") }
+        guard status == errSecSuccess, let key = out as? Data, key.count == 32 else {
+            throw Failed("biometric_unavailable")
+        }
+        return key
+    }
+
+    static func deleteBiometric() throws {
+        let status = SecItemDelete(biometricItem as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else { throw Failed("biometric_unavailable") }
+    }
 
     static func protect(_ secret: Data) throws -> Data {
         lock.lock()

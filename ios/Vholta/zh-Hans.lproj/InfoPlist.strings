@@ -3,3 +3,4 @@
 "NSCameraUsageDescription" = "Vholta 在视频通话、拍照和扫描好友码时使用相机。";
 "NSBluetoothAlwaysUsageDescription" = "Vholta 通过蓝牙发现附近的人并与其交流，无需互联网。";
 "NSLocalNetworkUsageDescription" = "Vholta 直接发现并连接你网络中的设备，无需服务器。";
+"NSFaceIDUsageDescription" = "???? ID ??? ID ?? Vholta?";

@@ -112,12 +112,12 @@ function Locked() {
   const [busy, setBusy] = useState(false);
   const box = useRef<HTMLInputElement>(null);
   const usePin = pin && !!vault.value.pin && !vault.value.pinDead;
-  const go = async (x: string) => {
-    if (!x || busy) return;
+  const go = async (x?: string) => {
+    if (x === '' || busy) return;
     setBusy(true);
     setErr('');
     try {
-      await change(() => api.unlock(x, usePin));
+      await change(() => x === undefined ? api.unlockBiometric() : api.unlock(x, usePin));
     } catch (e) {
       setErr(why(e));
       set('');
@@ -139,6 +139,7 @@ function Locked() {
     <Frame>
       <Mark />
       <h1>{t('lock.title')}</h1>
+      {v.biometric && v.biometry && <Btn wide busy={busy} onClick={() => void go()}>{t('lock.biometric', { method: v.biometry })}</Btn>}
       <p>{t(usePin ? 'lock.pin' : 'lock.password')}</p>
       {v.pinDead && <Note kind="warn">{t('lock.pinDead')}</Note>}
       {usePin ? (

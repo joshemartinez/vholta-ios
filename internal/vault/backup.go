@@ -320,6 +320,7 @@ func (v *Vault) Restore(b *Backup) error {
 		return err
 	}
 	_ = os.Remove(filepath.Join(v.dir, recordFile))
+	v.dropBiometric(v.rec)
 	v.ring, v.rec = b.ring, nil
 	return nil
 }

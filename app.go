@@ -801,6 +801,26 @@ func (a *App) Unlock(secret string, pin bool) (*Boot, error) {
 		}
 		return nil, err
 	}
+	return a.afterUnlock()
+}
+
+func (a *App) UnlockBiometric() (*Boot, error) {
+	a.life.Lock()
+	defer a.life.Unlock()
+	if err := a.vault.UnlockBiometric(); err != nil {
+		return nil, err
+	}
+	return a.afterUnlock()
+}
+
+func (a *App) SetBiometric(password string, enabled bool) (vault.State, error) {
+	a.life.Lock()
+	defer a.life.Unlock()
+	err := a.vault.SetBiometric(password, enabled)
+	return a.vault.State(), err
+}
+
+func (a *App) afterUnlock() (*Boot, error) {
 	if _, err := a.engine(); err != nil {
 		if err := a.goOnline(); err != nil {
 			a.vault.Lock()

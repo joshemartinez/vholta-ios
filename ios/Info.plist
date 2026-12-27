@@ -8,6 +8,8 @@
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Vholta uses the microphone in calls and voice messages. Nothing is recorded without you.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Unlock Vholta with Face ID or Touch ID.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Vholta uses the camera in video calls, for pictures and to read codes of friends.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>

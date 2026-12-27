@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { Phone, device, sim } from './phone.mjs';
+
+const model = process.env.MODEL ?? 'iPhone 18 Pro';
+const { id, system } = device(model);
+console.log('Biometry on', model, 'iOS', system);
+sim('bootstatus', id, '-b');
+sim('install', id, resolve(process.argv[2]));
+const phone = new Phone(id, 'biometry');
+phone.open();
+await phone.ready();
+await phone.see('.gate-card');
+const password = 'test password';
+const boot = await phone.ask('Create', { name: 'Biometry test', password });
+assert.equal(boot.vault.password, true);
+assert.ok(!boot.vault.biometric);
+console.log('Biometry reported by iOS', boot.vault.biometry ?? 'none');
+await assert.rejects(phone.ask('SetBiometric', 'wrong password', true), /wrong_password/);
+// A new simulator has no enrolled face or fingerprint.
+await assert.rejects(phone.ask('SetBiometric', password, true), /biometric_unavailable/);
+await phone.ask('SetPin', password, '1234');
+await phone.ask('Lock');
+phone.open();
+await phone.ready();
+await phone.see('.pinpad');
+await assert.rejects(phone.ask('UnlockBiometric'), /biometric_unavailable/);
+assert.equal((await phone.ask('Boot')).vault.locked, true);
+await phone.write('.pin-hide', '1234');
+await phone.see('.shell .rail', '', 60000);
+await phone.ask('Lock');
+await phone.see('.pinpad');
+await phone.click('.pinpad .btn');
+await phone.write('.gate-card input[type=password]', password);
+await phone.click('.gate-card form .btn.primary');
+await phone.see('.shell .rail', '', 60000);
+console.log('Biometry unavailable, PIN and password passed');
+phone.close();

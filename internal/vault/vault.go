@@ -51,17 +51,18 @@ type slot struct {
 }
 
 type record struct {
-	V       int    `json:"v"`
-	Scheme  string `json:"scheme"`
-	Argon   argon  `json:"argon"`
-	Lock    lock   `json:"lock"`
-	Pass    slot   `json:"password"`
-	Pin     *slot  `json:"pin,omitempty"`
-	PinLen  int    `json:"pinLen,omitempty"`
-	Fails   int    `json:"fails,omitempty"`
-	Panic   slot   `json:"check"` // always present, so its existence says nothing
-	Ring    []byte `json:"ring"`
-	Created int64  `json:"created"`
+	V         int    `json:"v"`
+	Scheme    string `json:"scheme"`
+	Argon     argon  `json:"argon"`
+	Lock      lock   `json:"lock"`
+	Pass      slot   `json:"password"`
+	Biometric []byte `json:"biometric,omitempty"`
+	Pin       *slot  `json:"pin,omitempty"`
+	PinLen    int    `json:"pinLen,omitempty"`
+	Fails     int    `json:"fails,omitempty"`
+	Panic     slot   `json:"check"` // always present, so its existence says nothing
+	Ring      []byte `json:"ring"`
+	Created   int64  `json:"created"`
 }
 
 type Vault struct {
@@ -79,12 +80,14 @@ type Vault struct {
 }
 
 type State struct {
-	New      bool `json:"new"`
-	Locked   bool `json:"locked"`
-	Password bool `json:"password"`
-	Pin      int  `json:"pin"` // how many digits, 0 without PIN
-	PinDead  bool `json:"pinDead,omitempty"`
-	Panic    bool `json:"panic"`
+	New       bool   `json:"new"`
+	Locked    bool   `json:"locked"`
+	Password  bool   `json:"password"`
+	Biometry  string `json:"biometry,omitempty"`
+	Biometric bool   `json:"biometric,omitempty"`
+	Pin       int    `json:"pin"` // how many digits, 0 without PIN
+	PinDead   bool   `json:"pinDead,omitempty"`
+	Panic     bool   `json:"panic"`
 
 	Foreign bool   `json:"foreign,omitempty"` // it came from another computer: the recovery code opens it
 	Guard   string `json:"guard,omitempty"`   // what protects the keys without password, or "none"
@@ -131,6 +134,10 @@ func (v *Vault) State() State {
 		Foreign: v.ring == nil && v.rec == nil && v.free != nil, Guard: v.guardedBy()}
 	if v.rec != nil && v.rec.Pin != nil {
 		s.Pin, s.PinDead = v.rec.PinLen, v.rec.Fails >= maxPinTries
+	}
+	if guard, ok := v.guard.(biometricGuard); ok {
+		s.Biometry = guard.Biometry()
+		s.Biometric = v.rec != nil && len(v.rec.Biometric) != 0
 	}
 	if v.ring != nil {
 		s.Panic, s.Noted = v.ring.Panic, v.ring.Noted
@@ -356,9 +363,11 @@ func (v *Vault) SetPassword(current, next string) error {
 	if err := v.sealRing(r, &k, master); err != nil {
 		return err
 	}
+	old := v.rec
 	if err := v.saveRecord(r); err != nil {
 		return err
 	}
+	v.dropBiometric(old)
 	v.ring, v.master = &k, master
 	v.dropOpen()
 	return nil
@@ -398,6 +407,7 @@ func (v *Vault) RemovePassword(current string) error {
 	if err := os.Remove(filepath.Join(v.dir, recordFile)); err != nil {
 		return err
 	}
+	v.dropBiometric(v.rec)
 	v.ring, v.rec, v.master = &k, nil, nil
 	return nil
 }
@@ -481,6 +491,7 @@ func (v *Vault) Wipe() {
 
 func (v *Vault) wipe() {
 	v.forget()
+	v.dropBiometric(v.rec)
 	v.rec = nil
 	shred(filepath.Join(v.dir, recordFile))
 	v.dropOpen()

@@ -80,7 +80,7 @@ export interface Ban { id: string; by: string; reason?: string; at: number }
 export interface Audit { id: string; at: number; by: string; type: string; body?: Record<string, unknown> }
 export interface Admin { invites: Invite[]; bans: Ban[]; audit: Audit[] }
 
-export interface VaultState { new: boolean; locked: boolean; password: boolean; pin: number; pinDead?: boolean; panic: boolean; foreign?: boolean; guard?: string; noted?: boolean }
+export interface VaultState { new: boolean; locked: boolean; password: boolean; pin: number; pinDead?: boolean; panic: boolean; foreign?: boolean; guard?: string; noted?: boolean; biometry?: string; biometric?: boolean }
 export interface TorState {
   disabled?: boolean; running: boolean; bootstrapped: boolean; progress: number; summary: string; onionAddr?: string; published?: boolean; binaryPath?: string;
   binaryFound: boolean; error?: string; bridgesAvailable: boolean; bridgeMode?: string; transport?: string; attempt?: number; attempts?: number;

@@ -57,6 +57,10 @@ final class Host {
         case "nets": return Data(Self.networks().utf8)
         case "protect": return try Guard.protect(data)
         case "unprotect": return try Guard.unprotect(data)
+        case "biometry": return Data(Guard.biometry.utf8)
+        case "biometric.save": try Guard.saveBiometric(data)
+        case "biometric.load": return try Guard.loadBiometric()
+        case "biometric.delete": try Guard.deleteBiometric()
         case "idle": return Data(String(idle()).utf8)
         case "tor":
             if !vhTorStart(text) { throw Failed("tor_failed") }

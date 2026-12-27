@@ -19,6 +19,25 @@ import (
 
 const keysName = "ios"
 
+func (keystore) Biometry() string {
+	kind, _ := upText("biometry", "")
+	return kind
+}
+
+func (keystore) SaveBiometric(key []byte) error {
+	_, err := up("biometric.save", key)
+	return err
+}
+
+func (keystore) LoadBiometric() ([]byte, error) {
+	return up("biometric.load", nil)
+}
+
+func (keystore) DeleteBiometric() error {
+	_, err := up("biometric.delete", nil)
+	return err
+}
+
 // torRun is the Tor that lives in this program. iOS does not let us start others.
 var torRun struct {
 	sync.Mutex

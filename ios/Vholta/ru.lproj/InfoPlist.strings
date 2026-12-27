@@ -3,3 +3,4 @@
 "NSCameraUsageDescription" = "Vholta использует камеру в видеозвонках, для фото и чтения кодов друзей.";
 "NSBluetoothAlwaysUsageDescription" = "Vholta находит людей рядом и общается с ними по Bluetooth, без интернета.";
 "NSLocalNetworkUsageDescription" = "Vholta находит устройства в вашей сети и общается с ними напрямую, без сервера.";
+"NSFaceIDUsageDescription" = "????????????? Vholta ? ??????? Face ID ??? Touch ID.";

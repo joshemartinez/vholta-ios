@@ -176,10 +176,18 @@ function SecurityTab() {
     openModal((close) => <Box close={close} />);
   };
   const setPassword = () => ask({ title: t(v.password ? 'sec.changePassword' : 'sec.addPassword'), text: t('sec.passwordText'), ok: t('ui.save'), now: v.password, next: 'password', run: (a, b) => api.setPassword(a, b) });
+  const biometric = v.biometry || 'Face ID / Touch ID';
+  const toggleBiometric = () => ask({
+    title: biometric, text: t('sec.biometric', { method: biometric }), now: true,
+    ok: t(v.biometric ? 'sec.biometricOff' : 'sec.biometricOn'), run: (password) => api.setBiometric(password, !v.biometric),
+  });
   return (
     <>
       <p class="page-text">{t('sec.about')}</p>
       <h3>{t('sec.lock')}</h3>
+      {ios && (v.biometry || v.biometric) && <Row title={biometric} hint={t(v.password ? 'sec.biometric' : 'sec.biometricPassword', { method: biometric })} disabled={!v.password}>
+        <Btn disabled={!v.password} onClick={toggleBiometric}>{t(v.biometric ? 'sec.biometricOff' : 'sec.biometricOn')}</Btn>
+      </Row>}
       <Row title={t('sec.password')} hint={t(v.password ? 'sec.passwordOn' : 'sec.passwordOff')}><Btn kind={v.password ? 'plain' : 'primary'} onClick={setPassword}>{t(v.password ? 'ui.change' : 'ui.create')}</Btn>{v.password && <Btn kind="ghost" onClick={() => ask({ title: t('sec.removePassword'), text: t('sec.removeText'), ok: t('ui.remove'), danger: true, now: true, run: (a) => api.removePassword(a) })}>{t('ui.remove')}</Btn>}</Row>
       <Row title={t('sec.pin')} hint={t('sec.pinText')} disabled={!v.password}><Btn disabled={!v.password} onClick={() => ask({ title: t('sec.pin'), text: t('sec.pinText'), ok: t('ui.save'), now: true, next: 'pin', run: (a, b) => api.setPin(a, b) })}>{t(v.pin ? 'ui.change' : 'ui.create')}</Btn>{!!v.pin && <Btn kind="ghost" onClick={() => ask({ title: t('sec.removePin'), ok: t('ui.remove'), danger: true, now: true, run: (a) => api.setPin(a, '') })}>{t('ui.remove')}</Btn>}</Row>
       <Row title={t('sec.panic')} hint={t('sec.panicText')} disabled={!v.password}><Btn disabled={!v.password} onClick={() => ask({ title: t('sec.panic'), text: t('sec.panicText'), ok: t('ui.save'), now: true, next: 'pin', run: (a, b) => api.setPanic(a, b) })}>{t(v.panic ? 'ui.change' : 'ui.create')}</Btn>{v.panic && <Btn kind="ghost" onClick={() => ask({ title: t('sec.removePanic'), ok: t('ui.remove'), danger: true, now: true, run: (a) => api.setPanic(a, '') })}>{t('ui.remove')}</Btn>}</Row>
