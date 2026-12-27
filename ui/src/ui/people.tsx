@@ -5,7 +5,7 @@ import { Icon, type IconName } from '../icons';
 import { Markdown } from '../md';
 import { ios } from '../phone';
 import {
-  above, allSpaces, colorOf, friendOf, go, has, isBlocked, linkOf, me, memberOf, nameOf, profile, rolesOf, spaceOf, ui, userOf, vault, patchUI,
+  above, allSpaces, colorOf, friendOf, go, has, isBlocked, linkOf, me, memberOf, nameOf, profile, rolesOf, spaceOf, ui, userOf, vault, patchUI, toggleMembers,
 } from '../store';
 import { P, type Member, type Role, type Space } from '../types';
 import { voiceVolume } from '../voice';
@@ -189,7 +189,7 @@ export function Members({ s }: { s: Space }) {
   let left = max;
   return (
     <aside class="members" aria-label={t('chat.members')} onScroll={(e) => { const el = e.currentTarget; if (el.scrollHeight - el.scrollTop - el.clientHeight < 600 && max < s.members.length) setMax(max + 120); }}>
-      <div class="col-title">{t('chat.members')}</div>
+      <div class="col-title">{t('chat.members')}{ios && <IconBtn n="close" label={t('ui.close')} onClick={toggleMembers} />}</div>
       {groups.map((g) => {
         if (left <= 0) return null;
         const list = g.list.slice(0, left);
@@ -242,7 +242,7 @@ export function openMe(at: Element) {
     { label: t('me.edit'), icon: 'edit', run: () => openSettings('profile') },
     { label: t('friend.myCode'), icon: 'userAdd', run: openMyCode },
     vault.value.password && { sep: true },
-    vault.value.password && { label: t('lock.now'), icon: 'lock', hint: 'Ctrl+Shift+L', run: () => void api.lock() },
+    vault.value.password && { label: t('lock.now'), icon: 'lock', hint: ios ? undefined : 'Ctrl+Shift+L', run: () => void api.lock() },
   ], 'top', 'start');
 }
 function askStatus() {

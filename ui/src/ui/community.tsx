@@ -3,6 +3,7 @@ import { api } from '../api';
 import { ago, fullDate, num, shortDate, t, tn, until, why, type Key } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import { pickFiles, toBanner, toEmoji } from '../media';
+import { ios } from '../phone';
 import { above, channelOf, colorOf, has, me, nameOf, orderedChannels, rankOf, spaceOf, userOf } from '../store';
 import { S } from '../strings';
 import { P, type Admin, type Audit, type Role, type Space } from '../types';
@@ -98,21 +99,26 @@ function Roles({ s }: { s: Space }) {
     const x = await attempt(api.putRole(s.id, { name: t('role.new'), perms: 0 }), why);
     if (x) setId(x);
   };
-  const drop = (on: Role) => {
-    const from = list.findIndex((x) => x.id === drag);
-    const to = list.findIndex((x) => x.id === on.id);
-    setDrag('');
+  const move = (from: number, to: number) => {
     if (from < 0 || to < 0 || from === to) return;
     const next = list.slice();
     next.splice(to, 0, ...next.splice(from, 1));
     void attempt(api.orderRoles(s.id, next.map((x, i) => ({ id: x.id, p: '', o: next.length - i }))), why);
   };
+  const at = list.findIndex((x) => x.id === id);
+  const drop = (on: Role) => {
+    move(list.findIndex((x) => x.id === drag), list.indexOf(on));
+    setDrag('');
+  };
   return (
     <div class="roles">
       <div class="roles-list">
         <Btn small icon="plus" wide onClick={() => void add()}>{t('role.add')}</Btn>
-        {all.map((x) => <button type="button" key={x.id} class={cx('chan', x.id === r?.id && 'on')} draggable={x.id !== 'everyone' && x.pos < top} onDragStart={() => setDrag(x.id)} onDragOver={(e) => drag && e.preventDefault()} onDrop={() => drop(x)} onClick={() => setId(x.id)}><i class="dot" style={{ background: x.color || 'var(--tx3)' }} /><span>{x.id === 'everyone' ? '@everyone' : x.name}</span>{x.id !== 'everyone' && <small>{s.members.filter((m) => m.roles?.includes(x.id)).length}</small>}</button>)}
-        <p class="dimmed">{t('role.order')}</p>
+        {all.map((x) => <button type="button" key={x.id} class={cx('chan', x.id === r?.id && 'on')} draggable={!ios && x.id !== 'everyone' && x.pos < top} onDragStart={() => setDrag(x.id)} onDragOver={(e) => drag && e.preventDefault()} onDrop={() => drop(x)} onClick={() => setId(x.id)}><i class="dot" style={{ background: x.color || 'var(--tx3)' }} /><span>{x.id === 'everyone' ? '@everyone' : x.name}</span>{x.id !== 'everyone' && <small>{s.members.filter((m) => m.roles?.includes(x.id)).length}</small>}</button>)}
+        {ios ? at >= 0 && r.pos < top && <div class="btns">
+          <Btn icon="chevUp" disabled={at === 0 || list[at - 1].pos >= top} onClick={() => move(at, at - 1)}>{t('ui.up')}</Btn>
+          <Btn icon="chevDown" disabled={at === list.length - 1} onClick={() => move(at, at + 1)}>{t('ui.down')}</Btn>
+        </div> : <p class="dimmed">{t('role.order')}</p>}
       </div>
       {r && <RoleEdit key={r.id} s={s} r={r} locked={r.id !== 'everyone' && r.pos >= top} />}
     </div>

@@ -80,6 +80,88 @@
   .finder-list { min-height: 0; }
   .finder-list small { max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
   .dlg-body, .sheet-body, .page, .msgs, .panel-body, .forum-list { overscroll-behavior: contain; }
+  .menu-back { background: var(--veil); }
+  .menu {
+    inset: auto 0 0;
+    width: min(100%, 520px);
+    max-width: 100%;
+    max-height: min(82dvh, 680px);
+    margin-inline: auto;
+    padding: 0 10px 10px;
+    border-radius: var(--r4) var(--r4) 0 0;
+    overscroll-behavior: contain;
+  }
+  .menu-head {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg4);
+    padding-block: 4px;
+    z-index: 1;
+  }
+  .menu-head b { flex: 1; min-width: 0; text-align: center; }
+  .menu > button, .menu-el > button { min-height: 48px; padding: 9px 12px; text-align: start; }
+  .menu-emojis { justify-content: space-around; gap: 0; }
+  .menu-emojis button { min-width: 0; font-size: 1.4rem; }
+  .menu-slider .slider { width: 100%; }
+  .menu-head .ibtn, .sheet .ibtn, .dlg-head .ibtn, .panel-head .ibtn, .mecard .ibtn, .inbox .ibtn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .sheet .row { min-height: 54px; }
+  .members .col-title { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+  .members .col-title .ibtn { width: 44px; height: 44px; }
+  .members .member, .editor .link, .gate-card .linkish, .home .top-tools .btn, .sheet-body > .btn { min-height: 44px; }
+  .editor .link { padding-inline: 10px; }
+  .msg .editor textarea { max-height: 32dvh; }
+  .chan-row { display: flex; align-items: center; }
+  .chan-row .chan { flex: 1; min-width: 0; }
+  .chan-row .chan-act { display: inline-flex; position: static; width: 44px; height: 44px; flex: none; }
+  .chan-row:hover .chan, .chan-row:focus-within .chan { padding-right: 8px; }
+  .side .cat .ibtn { width: 44px; height: 44px; }
+  .finder-in .ibtn { width: 44px; height: 44px; }
+  .top-name h1 { min-width: 0; }
+  .sheet .row .btn, .dlg-foot .btn, .gate-card .btn, .side-find, .finder-list > button, .side .chan, .side .cat, .tabs button {
+    min-height: 44px;
+  }
+  .shell.gate > .titlebar { display: none; }
+  .gate-card .pass .ibtn { top: 0; height: 44px; }
+  .gate-card .pass .input { min-height: 44px; }
+  .picker footer { height: auto; padding: 6px; }
+  .picker footer .btn { min-height: 44px; }
+  .picker .emo-grid { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); }
+  .picker .emo-grid button, .emo-tabs button { min-height: 40px; }
+  .msg:has(> .message-actions) { padding-right: 44px; min-height: 44px; }
+  .message-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    color: var(--tx3);
+  }
+  .msg-side time { opacity: 1; }
+  .msg-av { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+  .msg .react { min-height: 36px; min-width: 40px; }
+  .composer textarea { font-size: max(16px, 1em); }
+  .composer .ibtn, .composer .send, .round { height: 44px; min-width: 44px; }
+  .composer-side .marks { display: none; }
+  .composer-side .send { width: 44px; padding: 0; margin-inline: 0 !important; }
+  .composer-side .send b { display: none; }
+  .composer-side .send .ico { display: inline-flex; }
+  &[data-look=retro] .composer-side { display: flex; gap: 2px; }
+  &[data-look=retro] .composer-side > .ibtn, &[data-look=retro] .composer-side .send { width: 44px; height: 44px; }
+  .top .ibtn, .chat .top-tools .ibtn { min-width: 44px; width: 44px; height: 44px; }
+  .top .top-name { min-height: 44px; }
+  .top .top-tools { gap: 0; }
+  .chat .top-tools .roomy { display: inline-flex; }
+  .chat .top-name .chip[class*=link-] { display: none; }
+  .chat .top-name h1 { font-size: 1.08rem; }
+  .home .top .top-name { flex: 1 1 70px; }
+  .home .top .top-tools { margin-left: auto; }
 
   @media (max-width: 960px) {
     .chat-row { position: relative; }
@@ -135,7 +217,6 @@
 
     .chat .top-name > .chip { padding: 4px; }
     .chat .top-tools { flex: 0 1 auto; }
-    .chat .top-tools .ibtn { min-width: 36px; width: 36px; }
     .msg { padding-right: 12px; }
     .msg-side { min-width: 0; }
     .composer { margin: 0 6px 6px; }
@@ -146,7 +227,7 @@
     .composer.off, .recording { flex-wrap: wrap; }
     .composer .suggest { max-height: 38dvh; }
     .callbar { gap: 5px; }
-    .round { width: 40px; height: 40px; }
+    .round { width: 44px; height: 44px; }
     .stage { padding: 10px; min-height: 0; }
     .stage-grid { overflow-y: auto; }
     .stage-grid .tile { min-width: 0; }
@@ -180,18 +261,9 @@
     .home .top .tabs button { padding-block: 6px; }
     .top .top-tools:has(.btn + .btn) { flex-basis: 100%; }
     .top-tools .btn { flex: 1 1 0; min-width: 0; }
-    .chat .top-name { flex-basis: 100px; }
+    .chat .top-name { flex-basis: 60px; }
     .chat .top-name > .chip:not([class*=link-]) { font-size: 0; gap: 0; }
-    .chat .top-tools:has(.ibtn:nth-child(5)) { flex: 1 0 100%; justify-content: space-around; }
-    .chat .top-tools .ibtn { min-width: 34px; width: 34px; }
-    .composer-side .marks { display: none; }
-    .composer-side .send { margin-inline: 0 !important; }
-    .composer-side .send b { display: none; }
-    .composer-side .send .ico { display: inline-flex; }
-    .composer-side .send { width: 36px; padding: 0; }
-    &[data-look=retro] .composer-side { display: flex; gap: 2px; }
-    &[data-look=retro] .composer-side .send { height: 40px; }
-    &[data-look=retro] .composer-side > .ibtn { width: 38px; height: 40px; }
+    .chat .top-name > .av, .chat .top-name > .sico { display: none; }
     &:is([data-look=vholta], [data-look=modern]) .msg { grid-template-columns: 50px minmax(0, 1fr); }
     .msg-av .av { width: 32px !important; height: 32px !important; }
     .voice, .fcard { padding-inline: 8px; }
@@ -202,7 +274,7 @@
 
   @media (max-height: 460px) {
     .gate-body { place-items: start center; }
-    .irc-toggle { min-height: 28px; }
+    .irc-toggle { min-height: 34px; }
     .modal-slot { padding-block: 6px; }
     .dlg { max-height: calc(100dvh - 12px); }
     .dlg-head, .dlg-foot { padding-block: 6px; }

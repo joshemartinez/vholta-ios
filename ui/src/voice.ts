@@ -101,7 +101,7 @@ function closeSound(): void {
   void ctx?.close();
   raw = mic = ctx = gate = ear = out = board = filter = null;
 }
-const opened = (c: Call) => !c.muted && !c.deaf && !mine()?.q && (!settings.peek().pushToTalk || talking.peek());
+const opened = (c: Call) => !c.muted && !c.deaf && !mine()?.q && (ios || !settings.peek().pushToTalk || talking.peek());
 function applyGate(): void {
   const c = call.peek();
   if (!c || !gate || !ctx) return;
@@ -913,7 +913,7 @@ on('keys', (d: { key: 'talk' | 'mute'; down: boolean }) => {
 });
 window.addEventListener('keydown', (e) => {
   const s = settings.peek();
-  if (!call.peek() || held || e.repeat || typing(e.code)) return;
+  if (ios || !call.peek() || held || e.repeat || typing(e.code)) return;
   if (s.pushToTalk && e.code === s.pushToTalk) talk(true);
   else if (s.muteKey && e.code === s.muteKey && !e.ctrlKey && !e.altKey) toggleMute();
 });

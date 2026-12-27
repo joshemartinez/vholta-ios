@@ -66,7 +66,8 @@ function SettingsBox({ close, deep }: { close: () => void; deep: boolean }) {
   const groups = [...new Set(tabs.map((x) => x.group))].map((g) => ({ name: t(g), items: tabs.filter((x) => x.group === g).map((x) => ({ id: x.id, name: t(x.key), icon: x.icon })) }));
   const pages: Record<Tab, () => preact.JSX.Element> = { profile: ProfileTab, privacy: PrivacyTab, security: SecurityTab, devices: DevicesTab, node: NodeTab, look: LookTab, notify: NotifyTab, voice: VoiceTab, network: NetworkTab, data: DataTab, keys: KeysTab, about: AboutTab };
   const Page = pages[at];
-  return <Sheet deep={deep} title={t('set.title')} groups={groups} at={at} set={(x) => (tab.value = x as Tab)} close={close} foot={<div class="sheet-foot"><button type="button" class="chan danger" onClick={() => void api.quit()}><Icon n="power" size={18} /><span>{t('set.quit')}</span></button></div>}><Page /></Sheet>;
+  const foot = ios ? undefined : <div class="sheet-foot"><button type="button" class="chan danger" onClick={() => void api.quit()}><Icon n="power" size={18} /><span>{t('set.quit')}</span></button></div>;
+  return <Sheet deep={deep} title={t('set.title')} groups={groups} at={at} set={(x) => (tab.value = x as Tab)} close={close} foot={foot}><Page /></Sheet>;
 }
 
 const put = (p: Partial<Settings>) => void changeSettings(p);
@@ -185,6 +186,7 @@ function SecurityTab() {
     <>
       <p class="page-text">{t('sec.about')}</p>
       <h3>{t('sec.lock')}</h3>
+      {ios && v.password && <Btn wide icon="lock" onClick={() => void api.lock()}>{t('lock.now')}</Btn>}
       {ios && (v.biometry || v.biometric) && <Row title={biometric} hint={t(v.password ? 'sec.biometric' : 'sec.biometricPassword', { method: biometric })} disabled={!v.password}>
         <Btn disabled={!v.password} onClick={toggleBiometric}>{t(v.biometric ? 'sec.biometricOff' : 'sec.biometricOn')}</Btn>
       </Row>}
@@ -274,12 +276,14 @@ function NotifyTab() {
       <Row title={t('ntf.sound')} hint={t('ntf.soundHint')} on={s.sound} set={(v) => { put({ sound: v }); if (v) setTimeout(() => sound.playMention(), 60); }} />
       <Row title={t('ntf.volume')}><Slider value={Math.round(s.volume * 100)} min={0} max={100} show={(v) => v + '%'} label={t('ntf.volume')} set={(v) => (settings.value = { ...settings.peek(), volume: v / 100 })} done={(v) => { put({ volume: v / 100 }); sound.playMention(); }} /></Row>
       <Row title={t('ntf.away')} hint={t('ntf.awayHint')}><Pick value={s.autoAway} set={(autoAway) => put({ autoAway })} options={[0, 5, 10, 30, 60].map((n) => ({ v: n, label: n ? tn('time.minutes', n) : t('ui.never') }))} /></Row>
+      {!ios && <>
       <h3>{t('ntf.touch')}</h3>
       <Row title={t('ntf.keys')} on={s.keySound} set={(keySound) => { put({ keySound }); if (keySound) setTimeout(() => sound.testKeyboard(), 60); }} />
       {s.keySound && <Row title={t('ntf.keyPack')}><Pick value={s.keyPack} set={(keyPack) => { put({ keyPack }); sound.testKeyboard(keyPack as KeySoundPack); }} options={Object.entries(KEYBOARD_PACKS).map(([v, p]) => ({ v, label: p.label }))} /></Row>}
       <Row title={t('ntf.clicks')} on={s.clicks} set={(clicks) => { put({ clicks }); if (clicks) setTimeout(() => sound.testMouse(), 60); }} />
       {s.clicks && <Row title={t('ntf.clickPack')}><Pick value={s.clickPack} set={(clickPack) => { put({ clickPack }); sound.testMouse(clickPack as MouseSoundPack); }} options={MOUSE_PACKS.map((p) => ({ v: p.id as string, label: p.label }))} /></Row>}
       {(s.keySound || s.clicks) && <Row title={t('ntf.lofi')} on={s.lofi} set={(lofi) => put({ lofi })} />}
+      </>}
     </>
   );
 }

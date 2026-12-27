@@ -6,6 +6,7 @@ import { quick, usedEmoji, withEmojis } from '../emoji';
 import { andList, clock, day, fullDate, length, num, stamp, t, tn, until, why } from '../i18n';
 import { Icon } from '../icons';
 import { EmojiFace, Line, Markdown, codeIn, plainText, type Ctx } from '../md';
+import { ios } from '../phone';
 import { boards, channelOf, colorOf, inkOf, dmCh, has, held, isBlocked, me, nameOf, openAt, openThread, roomOf, roomOfMsg, spaceOf, spaceIds, splitRoom, userOf } from '../store';
 import { look } from '../theme';
 import { P, type Msg, type Space } from '../types';
@@ -248,7 +249,7 @@ function Editor({ m, s }: { m: Msg; s: Space }) {
       <textarea ref={ref} class="input" value={v} maxLength={4000} aria-label={t('msg.edit')} onInput={(e) => set(e.currentTarget.value)} onKeyDown={(e) => {
         if (e.isComposing) return;
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); }
-        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void ok(); }
+        if (!ios && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void ok(); }
       }} />
       <p><button type="button" class="link" onClick={end}>{t('ui.cancel')}</button><button type="button" class="link" onClick={() => void ok()}>{t('ui.save')}</button></p>
     </div>
@@ -273,6 +274,7 @@ export const mayPin = (m: Msg, s: Space) => s.kind !== 'community' || has(channe
 
 function Tools({ m, s }: { m: Msg; s: Space }) {
   const [near, setNear] = useState(false);
+  if (ios) return <IconBtn class="message-actions" n="more" label={t('msg.actions')} size={18} onClick={(e) => messageMenu(e, m, s)} />;
   const c = channelOf(s, m.ch);
   const can = has(c?.perms ?? 0, P.react);
   const forum = c?.type === 'forum' && !m.th;
@@ -300,6 +302,10 @@ export function messageMenu(e: MouseEvent, m: Msg, s: Space): void {
   const pic = m.kind !== 'sticker' && m.files?.length === 1 && /^image\/(gif|webp)$/.test(m.files[0].mime);
   openMenu(e, [
     can && { el: <div class="menu-emojis">{quick(6).map((x) => <button type="button" key={x} aria-label={x} onClick={() => { usedEmoji(x); void attempt(api.react(s.id, m.id, x, !m.react?.find((r) => r.e === x)?.u.includes(me.value)), why); document.querySelector<HTMLElement>('.menu-back')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); }}>{x}</button>)}</div> },
+    ios && can && { label: t('msg.react'), icon: 'react', run: () => {
+      const row = document.getElementById('m-' + m.id);
+      if (row) openEmoji(row, s, (x) => void attempt(api.react(s.id, m.id, x, true), why));
+    } },
     !!picked && { label: t('ui.copySelection'), icon: 'copy', run: () => void copyText(picked) },
     !!link && { label: t('msg.copyLink'), icon: 'link', run: () => void copyText(link) },
     mayWrite(s, m.ch) && !(channelOf(s, m.ch)?.type === 'forum' && !m.th) && { label: t('msg.reply'), icon: 'reply', run: () => replyTo(m, s) },

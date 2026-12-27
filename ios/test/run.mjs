@@ -212,6 +212,27 @@ await step('send with keyboard open', async () => {
   }), 'last message visible with the composer focused');
   phone.shot('06-keyboard');
 });
+await step('mobile controls', async () => {
+  await phone.click('.top-tools .ibtn:last-child');
+  await phone.click('.menu > button[data-sub]');
+  await phone.click('.menu-head .ibtn:first-child');
+  await phone.click('.menu-head .ibtn:last-child');
+  await phone.click('.msgs .msg:last-child .message-actions');
+  await phone.see('.menu-emojis');
+  phone.shot('07-message-menu');
+  await phone.click('.menu-head .ibtn:last-child');
+  await phone.click('.composer-side > .ibtn:first-of-type');
+  await phone.click('.picker footer .btn');
+  await phone.click('.burger');
+  await phone.click('.mecard-who');
+  await phone.see('.menu-head');
+  if (await phone.run(() => document.querySelector('kbd') !== null || /Ctrl\s*\+/i.test(document.body.innerText))) {
+    throw Error('Desktop shortcut visible in the iPhone interface');
+  }
+  phone.shot('08-profile-menu');
+  await phone.click('.menu-head .ibtn:last-child');
+  await phone.click('.veil');
+});
 await step('a picture and a video come out of the sealed store', async () => {
   const png = readFileSync('ios/Vholta/Assets.xcassets/AppIcon.appiconset/icon.png').toString('base64');
   await pc.evaluate(async (b) => {

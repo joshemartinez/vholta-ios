@@ -35,7 +35,7 @@ export function Shell() {
   useEffect(() => { askWays(); if (settings.peek().notify) phone?.allow('notices'); }, []);
   return (
     <div class={cx('shell', drawer.value && 'drawer-open')}>
-      <TitleBar />
+      {!ios && <TitleBar />}
       {l === 'irc' && <IrcTools />}
       <div class="body">
         <div class="left">
@@ -46,7 +46,7 @@ export function Shell() {
         <div class="veil" onClick={() => (drawer.value = false)} />
         {v.space ? <ChatView /> : <Home />}
       </div>
-      {(l === 'retro' || l === 'irc') && <Footer />}
+      {!ios && (l === 'retro' || l === 'irc') && <Footer />}
     </div>
   );
 }
@@ -276,7 +276,7 @@ function Side() {
     <aside class="side">
       {community ? <CommunitySide s={community} /> : (
         <>
-          <button type="button" class="side-find" onClick={openSwitcher}><Icon n="search" size={15} /><span>{t('find.title')}</span><kbd>Ctrl K</kbd></button>
+          <button type="button" class="side-find" onClick={openSwitcher}><Icon n="search" size={15} /><span>{t('find.title')}</span>{!ios && <kbd>Ctrl K</kbd>}</button>
           <div class="side-scroll"><HomeSide /></div>
         </>
       )}
@@ -357,7 +357,10 @@ function MeCard() {
         <Avatar id={me.value} size={36} status talking={false} />
         <span><b>{u.name || '…'}</b><small>{u.text || statusText(u.status)}</small></span>
       </button>
-      <IconBtn n={c.muted || c.deaf ? 'micOff' : 'mic'} size={19} danger={c.muted || c.deaf} label={t(c.muted ? 'call.unmute' : 'call.mute')} onClick={toggleMute} /><IconBtn n={c.deaf ? 'phonesOff' : 'phones'} size={19} danger={c.deaf} label={t(c.deaf ? 'call.undeafen' : 'call.deafen')} onClick={toggleDeaf} />
+      {(!ios || call.value) && <>
+        <IconBtn n={c.muted || c.deaf ? 'micOff' : 'mic'} size={19} danger={c.muted || c.deaf} label={t(c.muted ? 'call.unmute' : 'call.mute')} onClick={toggleMute} />
+        <IconBtn n={c.deaf ? 'phonesOff' : 'phones'} size={19} danger={c.deaf} label={t(c.deaf ? 'call.undeafen' : 'call.deafen')} onClick={toggleDeaf} />
+      </>}
       {!call.value && vault.value.password && <IconBtn n="lock" size={18} label={t('lock.now')} onClick={() => void api.lock()} />}
       <IconBtn n="gear" size={19} label={t('set.title')} onClick={() => openSettings()} />
     </section>
@@ -388,13 +391,13 @@ function IrcTools() {
   const menus: { name: Key; items: () => Parameters<typeof openMenu>[1] }[] = [
     { name: 'irc.file', items: () => [
       { label: t('space.create'), run: askCreate }, { label: t('space.haveCode'), run: () => askJoin('') }, { label: t('dm.new'), run: askNewDM }, { sep: true },
-      !!s && { label: t('export.title'), run: () => exportChat(s, v.ch) }, vault.value.password && { label: t('lock.now'), run: () => void api.lock() }, { sep: true }, { label: t('set.quit'), run: () => void api.quit() },
+      !!s && { label: t('export.title'), run: () => exportChat(s, v.ch) }, vault.value.password && { label: t('lock.now'), run: () => void api.lock() }, !ios && { sep: true }, !ios && { label: t('set.quit'), run: () => void api.quit() },
     ] },
     { name: 'irc.tools', items: () => [{ label: t('set.title'), run: () => openSettings() }, { label: t('home.network'), run: () => go({ page: 'network' }) }, { label: t('home.nearby'), run: () => go({ page: 'nearby' }) }, { label: t('search.title'), off: !v.space, run: searchHere }, { label: t('find.title'), run: openSwitcher }] },
     { name: 'irc.dcc', items: () => [{ label: t('friend.myCode'), run: openMyCode }, ...dms.value.slice(0, 10).map((d) => ({ label: spaceName(d), run: () => go({ space: d.id, ch: dmCh }) }))] },
     { name: 'irc.commands', items: () => ['/me', '/msg', '/nick', '/topic', '/roll', '/poll', '/help'].map((x) => ({ label: x, off: !v.space, run: () => void import('./composer').then((m) => m.writeIn(x + ' ')) })) },
     { name: 'irc.window', items: () => [{ label: t('irc.members'), check: true, on: membersShown.value, run: toggleMembers }, { label: t('look.top'), check: true, on: settings.value.onTop, run: () => void changeSettings({ onTop: !settings.peek().onTop }) }, { sep: true }, { label: t('win.min'), run: () => void api.winMin() }, { label: t('win.max'), run: () => void api.winMax() }, { label: t('irc.closeTabs'), run: () => patchUI({ tabs: [] }) }] },
-    { name: 'irc.help', items: () => [{ label: t('set.keys'), run: () => openSettings('keys') }, { label: t('set.about'), run: () => openSettings('about') }, { label: t('me.copyId'), run: () => void copyText(me.value) }] },
+    { name: 'irc.help', items: () => [!ios && { label: t('set.keys'), run: () => openSettings('keys') }, { label: t('set.about'), run: () => openSettings('about') }, { label: t('me.copyId'), run: () => void copyText(me.value) }] },
   ];
   const tool = (n: IconName, label: string, run: () => void, on = false) => <IconBtn n={n} label={label} side="bottom" active={on} onClick={run} />;
   const tabs = ui.value.tabs.map((k) => ({ k, s: spaceOf(k.split('/')[0]), ch: k.split('/')[1] })).filter((x) => x.s && (x.s.kind !== 'community' || channelOf(x.s, x.ch)));
@@ -406,7 +409,7 @@ function IrcTools() {
           {t('irc.tools')} <Icon n="chevDown" size={16} />
         </button>
       )}
-      <div class="irc-menu" role="menubar">{menus.map((m) => <button type="button" role="menuitem" key={m.name} onClick={(e) => openMenu(e.currentTarget, m.items())}>{t(m.name)}</button>)}</div>
+      <div class="irc-menu" role="menubar">{menus.filter((m) => !ios || m.name !== 'irc.window').map((m) => <button type="button" role="menuitem" key={m.name} onClick={(e) => openMenu(e.currentTarget, m.items())}>{t(m.name)}</button>)}</div>
       <div class="irc-bar" role="toolbar">
         {tool('users', t('home.friends'), () => go({ page: 'friends' }), !v.space && v.page === 'friends')}{tool('explore', t('home.explore'), () => go({ page: 'explore' }), v.page === 'explore')}{tool('radar', t('home.nearby'), () => go({ page: 'nearby' }), v.page === 'nearby')}
         <i />{tool('plus', t('space.create'), askCreate)}{tool('at', t('friend.myCode'), openMyCode)}{tool('chat', t('dm.new'), askNewDM)}

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   app:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -54,11 +54,11 @@ jobs:
           if-no-files-found: error
 
   test:
-    name: notifications
-    runs-on: macos-26
+    name: mobile
+    runs-on: xcode-27
     timeout-minutes: 60
     env:
-      MODEL: iPhone 17 Pro
+      MODEL: iPhone 18 Pro
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -95,12 +95,12 @@ jobs:
         timeout-minutes: 20
         run: |
           go build -modfile=go.ios.mod -tags devbridge -o build/ios/pc .
-          ONLY="it opens,a new account,the computer,they become friends,messages in both directions,iOS notifications" node ios/test/run.mjs build/ios/xcode/Build/Products/Debug-iphonesimulator/Vholta.app build/ios/pc
+          ONLY="it opens,a new account,the computer,they become friends,messages in both directions,send with keyboard open,mobile controls" node ios/test/run.mjs build/ios/xcode/Build/Products/Debug-iphonesimulator/Vholta.app build/ios/pc
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: screens-notices
+          name: screens-mobile
           path: |
             build/ios/shots
             build/ios/test/phone/*.txt

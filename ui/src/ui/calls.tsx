@@ -4,7 +4,7 @@ import { api } from '../api';
 import { andList, length, t, tn, why } from '../i18n';
 import { Icon } from '../icons';
 import { channelOf, dmCh, go, has, me, nameOf, on, peekSpace, settings, spaceOf, view, voice } from '../store';
-import { phone } from '../phone';
+import { ios, phone } from '../phone';
 import { P, type ChannelView, type Space } from '../types';
 import {
   answer, call, decline, incomingCall, joinCall, leaveCall, look, middle, paths, speaking, streams, talking, toggleCam, toggleDeaf, toggleMute, toggleScreen,
@@ -149,7 +149,7 @@ export function CallDock() {
       </button>
       {!phone && <IconBtn n="share" size={18} label={t(c.screen ? 'call.screenOff' : 'call.screenOn')} active={!!c.screen} disabled={!canVideo()} onClick={() => void toggleScreen().catch((e) => (e as Error)?.name !== 'NotAllowedError' && toast(videoWhy(e), 'bad'))} />}
       <IconBtn n="phoneOff" size={18} danger label={t('call.leave')} onClick={() => void leaveCall()} />
-      {settings.value.pushToTalk && <span class={cx('ptt', talking.value && 'on')}>{t('call.ptt', { key: keyLabel(settings.value.pushToTalk) })}</span>}
+      {!ios && settings.value.pushToTalk && <span class={cx('ptt', talking.value && 'on')}>{t('call.ptt', { key: keyLabel(settings.value.pushToTalk) })}</span>}
     </section>
   );
 }

@@ -3,6 +3,7 @@ import { api, fileURL } from '../api';
 import { ago, fullDate, num, t, tn, why } from '../i18n';
 import { Icon } from '../icons';
 import { pickFiles } from '../media';
+import { ios } from '../phone';
 import { channelOf, has, me, nameOf, on, openThread, patchUI, side, splitRoom, thread, ui } from '../store';
 import { P, type ChannelView, type Msg, type Space, type Thread } from '../types';
 import { addFiles, dropPending, takeFiles, trayOf } from '../upload';
@@ -95,7 +96,7 @@ export function ThreadPanel({ s, c, room }: { s: Space; c: ChannelView; room: st
   const name = x?.name ? threadName(x, s) : (first && plainText(first.title || first.text, s)) || t('thread.one');
   return (
     <aside class="panel thread" ref={box} style={{ width: ui.value.panel }}>
-      <i class="panel-grip" aria-hidden="true" onPointerDown={drag} />
+      {!ios && <i class="panel-grip" aria-hidden="true" onPointerDown={drag} />}
       <header class="panel-head">
         <Icon n={forum ? 'forum' : 'thread'} size={18} />
         <h2 title={name}>{name}</h2>

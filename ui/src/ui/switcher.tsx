@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { t, type Key } from '../i18n';
 import { Icon, type IconName } from '../icons';
+import { ios } from '../phone';
 import { allSpaces, dmCh, friends, go, me, nameOf, openThread, userOf } from '../store';
-import { Avatar, SpaceIcon, closeLayers, cx, openModal, spaceName } from './kit';
+import { Avatar, IconBtn, SpaceIcon, closeLayers, cx, openModal, spaceName } from './kit';
 import { messageUser } from './people';
 import { askCreate, askJoin } from './places';
 import { openSettings } from './settings';
@@ -61,7 +62,7 @@ function Switcher({ close }: { close: () => void }) {
         else if (e.key === 'Enter') run(list[at]);
         else return;
         e.preventDefault();
-      }} /></div>
+      }} />{ios && <IconBtn n="close" label={t('ui.close')} onClick={close} />}</div>
       <div class="finder-list" ref={listRef} role="listbox">
         {list.map((x, i) => <button type="button" key={x.id} role="option" aria-selected={i === at} class={cx(i === at && 'on')} onPointerMove={() => i !== at && setAt(i)} onClick={() => run(x)}><span class="finder-el">{x.el}</span><b>{x.name}</b><small>{x.sub}</small>{x.hot && <i class="dot" />}</button>)}
         {!list.length && <p>{t('find.none')}</p>}

@@ -3,6 +3,7 @@ import { generateRandomAvatar } from '../avatar';
 import { api } from '../api';
 import { lang, languages, t, why, type Lang } from '../i18n';
 import { Icon } from '../icons';
+import { ios } from '../phone';
 import { bootInfo, change, changeSettings, fatal, profile, settings, vault } from '../store';
 import type { Look, OldCopy } from '../types';
 import { Btn, Check, Field, Input, Note, Pass, attempt, cx, toast } from './kit';
@@ -125,9 +126,9 @@ function Locked() {
       if (b) vault.value = b.vault;
     }
     setBusy(false);
-    box.current?.focus();
+    if (!ios) box.current?.focus();
   };
-  useEffect(() => box.current?.focus(), [usePin]);
+  useEffect(() => { if (!ios) box.current?.focus(); }, [usePin]);
   const press = (d: string) => {
     if (busy) return;
     const next = d === '<' ? text.slice(0, -1) : (text + d).slice(0, 8);

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { emojis, findEmoji, usedEmoji, type Emo } from '../emoji';
 import { t, type Key } from '../i18n';
+import { ios } from '../phone';
 import { patchUI, ui } from '../store';
 import type { Draft, Emoji, Space } from '../types';
 import { EmojiFace } from '../md';
-import { cx, openPop } from './kit';
+import { Btn, cx, openPop } from './kit';
 import { GifShelf, StickerShelf } from './stickers';
 
 const groups: { g: number; key: Key; face: string }[] = [
@@ -16,7 +17,7 @@ export const customCode = (e: Emoji) => `<:${e.name}:${e.id}>`;
 
 export function openEmoji(at: Element, s: Space | null, pick: (e: string) => void, side: 'top' | 'bottom' | 'left' | 'right' = 'top', send?: (d: Partial<Draft>) => void) {
   openPop(at, (close) => {
-    const emoji = <Picker s={s} pick={(e, keep) => { usedEmoji(e); pick(e); if (!keep) close(); }} />;
+    const emoji = <Picker s={s} multiple={ios && !!send} close={close} pick={(e, keep) => { usedEmoji(e); pick(e); if (!keep) close(); }} />;
     return send ? <Shelves s={s} send={(d) => { send(d); close(); }}>{emoji}</Shelves> : emoji;
   }, side, 'end');
 }
@@ -39,7 +40,7 @@ function Shelves({ s, send, children }: { s: Space | null; send: (d: Partial<Dra
   );
 }
 
-function Picker({ s, pick }: { s: Space | null; pick: (e: string, keep: boolean) => void }) {
+function Picker({ s, pick, multiple, close }: { s: Space | null; pick: (e: string, keep: boolean) => void; multiple: boolean; close: () => void }) {
   const [q, setQ] = useState('');
   const [over, setOver] = useState('');
   const body = useRef<HTMLDivElement>(null);
@@ -52,13 +53,13 @@ function Picker({ s, pick }: { s: Space | null; pick: (e: string, keep: boolean)
   const custom = (s?.emojis ?? []).filter((e) => !q || e.name.toLowerCase().includes(q.toLowerCase().replace(/:/g, '')));
   const recent = ui.value.emojis.filter((e) => !e.startsWith('<') || s?.emojis?.some((x) => customCode(x) === e)).slice(0, 27);
   const btn = (e: string, name: string) => (
-    <button type="button" key={e} aria-label={name} onPointerEnter={() => setOver(name)} onFocus={() => setOver(name)} onClick={(ev) => pick(e, ev.shiftKey)}><EmojiFace e={e} s={s} /></button>
+    <button type="button" key={e} aria-label={name} onPointerEnter={() => setOver(name)} onFocus={() => setOver(name)} onClick={(ev) => pick(e, multiple || ev.shiftKey)}><EmojiFace e={e} s={s} /></button>
   );
   const jump = (id: string) => body.current?.querySelector(`[data-g="${id}"]`)?.scrollIntoView({ block: 'start' });
   const list = (l: Emo[]) => <div class="emo-grid">{l.map((x) => btn(x.e, x.code))}</div>;
   return (
     <div class="picker">
-      <input class="input" value={q} placeholder={t('emo.search')} aria-label={t('emo.search')} onInput={(e) => { setQ(e.currentTarget.value); body.current?.scrollTo(0, 0); }} data-autofocus ref={(el) => { if (el && !el.dataset.f) { el.dataset.f = '1'; setTimeout(() => el.focus(), 0); } }}
+      <input class="input" value={q} placeholder={t('emo.search')} aria-label={t('emo.search')} onInput={(e) => { setQ(e.currentTarget.value); body.current?.scrollTo(0, 0); }} data-autofocus ref={(el) => { if (!ios && el && !el.dataset.f) { el.dataset.f = '1'; setTimeout(() => el.focus(), 0); } }}
         onKeyDown={(e) => { if (e.key === 'Enter' && (custom[0] || found[0])) { e.preventDefault(); pick(custom[0] ? customCode(custom[0]) : found[0].e, e.shiftKey); } }} />
       <div class="picker-main">
         <nav>
@@ -77,7 +78,8 @@ function Picker({ s, pick }: { s: Space | null; pick: (e: string, keep: boolean)
           )}
         </div>
       </div>
-      <footer class={cx(!over && 'dim')}>{over ? <><EmojiFace e={over.length <= 14 && !/^\w+$/.test(over) ? over : emojis.value.find((x) => x.code === over)?.e ?? (custom.find((x) => x.name === over) ? customCode(custom.find((x) => x.name === over)!) : '')} s={s} /><span>{/^\w/.test(over) ? `:${over}:` : ''}</span></> : t('emo.shift')}</footer>
+      {ios ? <footer><Btn wide onClick={close}>{t(multiple ? 'ui.done' : 'ui.close')}</Btn></footer> :
+        <footer class={cx(!over && 'dim')}>{over ? <><EmojiFace e={over.length <= 14 && !/^\w+$/.test(over) ? over : emojis.value.find((x) => x.code === over)?.e ?? (custom.find((x) => x.name === over) ? customCode(custom.find((x) => x.name === over)!) : '')} s={s} /><span>{/^\w/.test(over) ? `:${over}:` : ''}</span></> : t('emo.shift')}</footer>}
     </div>
   );
 }

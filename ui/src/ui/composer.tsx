@@ -71,7 +71,7 @@ export function Composer({ s, ch, last, sent, closed: closed0 }: { s: Space; ch:
     const b = el?.selectionEnd ?? a;
     const gap = a > 0 && !/\s$/.test(text.slice(0, a)) ? ' ' : '';
     change(text.slice(0, a) + gap + add + text.slice(b), a + gap.length + add.length);
-    el?.focus();
+    if (!ios) el?.focus();
   }, [insert.value]);
 
   // Suggestions for @someone, #channel, :emoji: and /command

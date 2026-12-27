@@ -1,7 +1,8 @@
 import type { Space } from '../types';
 import { useState } from 'preact/hooks';
 import { api } from '../api';
-import { phone } from '../phone';
+import { ios, phone } from '../phone';
+import { InboxButton } from './inbox';
 import { ago, bytes, num, t, tn, why, type Key } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import { plainText } from '../md';
@@ -31,7 +32,12 @@ export function Home() {
 }
 const previewOf = (s: Space) => (s.preview === '\x01' ? t('msg.voice') : plainText(s.preview ?? '', s));
 const Top = ({ icon, title, children }: { icon: IconName; title: string; children?: preact.ComponentChildren }) => (
-  <header class="top"><IconBtn n="menu" class="burger" label={t('ui.menu')} onClick={() => (drawer.value = !drawer.value)} /><div class="top-name"><Icon n={icon} size={20} /><h1>{title}</h1></div>{children}</header>
+  <header class="top">
+    <IconBtn n="menu" class="burger" label={t('ui.menu')} onClick={() => (drawer.value = !drawer.value)} />
+    <div class="top-name"><Icon n={icon} size={20} /><h1>{title}</h1></div>
+    {children}
+    {ios && <InboxButton />}
+  </header>
 );
 
 function Friends() {

@@ -1,5 +1,5 @@
 import { api } from './api';
-import { hooks, phone } from './phone';
+import { hooks, ios, phone } from './phone';
 import { channelOf, closeMembers, dms, drawer, go, goBack, goForward, online, orderedChannels, peekSpace, rail, folders, roomOf, side, unreadOf, vault, view } from './store';
 import { sound } from './sound';
 import { anyLayer, closeLayers, closeTop } from './ui/kit';
@@ -32,7 +32,7 @@ function stepSpace(by: number): void {
 }
 
 window.addEventListener('keydown', (e) => {
-  if (!online.peek()) return;
+  if (ios || !online.peek()) return;
   const k = e.key.toLowerCase();
   const ctrl = e.ctrlKey || e.metaKey;
   const done = (fn: () => void) => { e.preventDefault(); fn(); };
@@ -85,9 +85,14 @@ hooks.back = () => {
 };
 if (phone) {
   let x = 0, y = 0;
-  addEventListener('touchstart', (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; if ((e.target as Element).closest('input,.slider,pre,.modal-back,.emo-tabs')) x = NaN; }, { passive: true });
+  addEventListener('touchstart', (e) => {
+    x = e.touches[0].clientX;
+    y = e.touches[0].clientY;
+    if (e.touches.length !== 1 || (e.target as Element).closest('input,textarea,.slider,pre,.modal-back,.emo-tabs,.menu-back,.pop-back,.panel,.stage,video')) x = NaN;
+    if (ios && !drawer.peek() && x > 28) x = NaN;
+  }, { passive: true });
   addEventListener('touchend', (e) => {
     const dx = e.changedTouches[0].clientX - x, dy = Math.abs(e.changedTouches[0].clientY - y);
-    if (Math.abs(dx) > 70 && dy < 50 && !getSelection()?.toString()) drawer.value = dx > 0;
+    if (Math.abs(dx) > 70 && dy < 50 && !anyLayer() && !getSelection()?.toString()) drawer.value = dx > 0;
   }, { passive: true });
 }

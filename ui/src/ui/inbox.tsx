@@ -2,13 +2,17 @@ import { useEffect, useState } from 'preact/hooks';
 import { api } from '../api';
 import { t, tn, why } from '../i18n';
 import { Icon } from '../icons';
-import { allSpaces, channelOf, go, incoming, isMuted, levelOf, nameOf, openThread, requests } from '../store';
+import { allSpaces, channelOf, go, incoming, isMuted, levelOf, nameOf, openThread, requests, totalPings } from '../store';
 import type { Hit } from '../types';
 import { Avatar, Btn, Empty, IconBtn, SpaceIcon, attempt, cx, openPop, spaceName } from './kit';
 import { Found } from './message';
 import { threadName } from './threads';
 
 export function openInbox(at: Element) { openPop(at, (close) => <Inbox close={close} />, 'bottom', 'end'); }
+
+export function InboxButton() {
+  return <IconBtn n="inbox" label={t('inbox.title')} badge={totalPings.value} onClick={(e) => openInbox(e.currentTarget)} />;
+}
 
 /** Everything waiting for us in one place: requests, unread channels and mentions. */
 function Inbox({ close }: { close: () => void }) {

@@ -104,7 +104,7 @@ function push(l: Omit<Layer, 'id' | 'close' | 'el'>, make: (close: () => void) =
   const close = () => {
     const gone = layers.peek().find((x) => x.id === id);
     layers.value = layers.peek().filter((x) => x.id !== id);
-    if (gone?.from instanceof HTMLElement && gone.from.isConnected && gone.kind === 'modal') gone.from.focus({ preventScroll: true });
+    if (!ios && gone?.from instanceof HTMLElement && gone.from.isConnected && gone.kind === 'modal') gone.from.focus({ preventScroll: true });
   };
   layers.value = [...layers.peek(), { ...l, id, close, el: make(close), from: document.activeElement }];
   return close;
@@ -149,15 +149,18 @@ export function openMenu(at: MouseEvent | Element, items: (MenuItem | false | nu
 function MenuList({ items, r, side, align, done, root }: { items: MenuItem[]; r: DOMRect; side: Side; align: 'start' | 'end'; done: () => void; root?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<{ i: number; r: DOMRect } | null>(null);
+  const [pages, setPages] = useState<MenuItem[]>([]);
+  const page = pages.at(-1);
+  const visible = page?.sub ?? items;
   useLayoutEffect(() => {
+    if (ios) {
+      ref.current!.scrollTop = 0;
+      return;
+    }
     const put = () => place(ref.current!, r, side, align, root ? 4 : 2);
     put();
     if (root) (ref.current!.querySelector('button:not(:disabled)') as HTMLElement | null)?.focus({ preventScroll: true });
-    if (ios) {
-      window.addEventListener('resize', put);
-      return () => window.removeEventListener('resize', put);
-    }
-  }, [r]);
+  }, [r, page]);
   const key = (e: KeyboardEvent) => {
     const all = [...ref.current!.querySelectorAll<HTMLElement>(':scope > button:not(:disabled)')];
     const i = all.indexOf(document.activeElement as HTMLElement);
@@ -171,13 +174,19 @@ function MenuList({ items, r, side, align, done, root }: { items: MenuItem[]; r:
   return (
     <>
       <div class="menu" role="menu" ref={ref} onKeyDown={key}>
-        {items.map((it, i) =>
+        {ios && <header class="menu-head">
+          {page && <IconBtn n="back" label={t('ui.back')} onClick={() => setPages(pages.slice(0, -1))} />}
+          <b>{page?.label}</b>
+          <IconBtn n="close" label={t('ui.close')} onClick={done} />
+        </header>}
+        {visible.map((it, i) =>
           it.sep ? <hr key={i} /> : it.el ? <div key={i} class="menu-el">{it.el}</div> : (
             <button
               key={i} type="button" role={it.check || it.radio ? 'menuitemcheckbox' : 'menuitem'} aria-checked={it.check || it.radio ? !!it.on : undefined}
               class={cx(it.danger && 'danger', open?.i === i && 'open')} disabled={it.off} data-sub={it.sub ? '1' : undefined}
-              onPointerEnter={(e) => (it.sub ? setOpen({ i, r: (e.currentTarget as Element).getBoundingClientRect() }) : setOpen(null))}
+              onPointerEnter={ios ? undefined : (e) => (it.sub ? setOpen({ i, r: (e.currentTarget as Element).getBoundingClientRect() }) : setOpen(null))}
               onClick={(e) => {
+                if (ios && it.sub) return setPages([...pages, it]);
                 if (it.sub) return setOpen({ i, r: (e.currentTarget as Element).getBoundingClientRect() });
                 if (!it.check) done();
                 it.run?.();

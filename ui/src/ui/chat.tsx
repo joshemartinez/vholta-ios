@@ -6,7 +6,7 @@ import { num, t, tn, why } from '../i18n';
 import { Icon } from '../icons';
 import { Line } from '../md';
 import {
-  channelOf, dmCh, drawer, membersShown, toggleMembers, friendOf, has, isMuted, levelOf, me, roomOf, side, spaceOf, splitRoom, syncing, thread, userOf, view, type Room,
+  channelOf, dmCh, drawer, go, membersShown, toggleMembers, friendOf, has, isMuted, levelOf, me, roomOf, side, spaceOf, splitRoom, syncing, thread, userOf, view, type Room,
 } from '../store';
 import { look } from '../theme';
 import { P, type ChannelView, type Msg, type Space } from '../types';
@@ -18,6 +18,7 @@ import { DayLine, Found, MessageRow, NewLine, editing, follows, isSystem, mayEdi
 import { LinkChip, Members, addFriend, openProfile, spanName, userMenu } from './people';
 import { openPlans } from './plans';
 import { reader } from './reader';
+import { InboxButton } from './inbox';
 import { SearchPanel, search } from './search';
 import { askAddPeople, askGroup, askLeave, editChannel, newChannel, openInvite } from './places';
 import { SureMark } from './trust';
@@ -86,6 +87,17 @@ function Header({ s, c }: { s: Space; c: ChannelView }) {
   const peer = s.peer ? userOf(s.peer) : null;
   const muted = levelOf(s, c) === 'none';
   const calling = inCallHere(s.id, c.id);
+  const togglePanel = (panel: 'threads' | 'pins' | 'search') => (side.value = side.value === panel ? '' : panel);
+  const mobileActions = (at: Element) => openMenu(at, [
+    s.kind === 'group' && { icon: 'userAdd', label: t('dm.addPeople'), run: () => askAddPeople(s) },
+    s.kind !== 'dm' && { icon: 'users', label: t('chat.members'), run: toggleMembers },
+    c.type !== 'forum' && { icon: 'thread', label: t('thread.all'), run: () => togglePanel('threads') },
+    { icon: 'pin', label: t('chat.pins'), run: () => togglePanel('pins') },
+    { icon: 'search', label: t('search.title'), run: () => togglePanel('search') },
+    !!s.plans?.length && { icon: 'plan', label: t('plan.title'), run: () => openPlans(s) },
+    { icon: muted ? 'bellOff' : 'bell', label: t('notify.title'), sub: notifyItems(s, c) },
+    { icon: 'mesh', label: t('home.network'), run: () => go({ page: 'network' }) },
+  ]);
   return (
     <header class="top">
       <IconBtn n="menu" class="burger" label={t('ui.menu')} onClick={() => (drawer.value = !drawer.value)} />
@@ -101,6 +113,10 @@ function Header({ s, c }: { s: Space; c: ChannelView }) {
       {(c.topic || peer?.text) && <button type="button" class="top-topic" onClick={() => c.topic && openModal((close) => <div class="dlg s" role="dialog" aria-modal="true"><header class="dlg-head"><div><h2>#{c.name}</h2></div><IconBtn n="close" label={t('ui.close')} onClick={close} /></header><div class="dlg-body"><p class="dlg-text"><Line text={c.topic!} c={{ s }} /></p></div></div>)}><Line text={c.topic || peer!.text!} c={{ s }} /></button>}
       <div class="top-tools">
         {s.kind !== 'community' && !calling && <><IconBtn n="phone" side="bottom" label={t('call.call')} onClick={() => void startCall('', s.id)} /><IconBtn n="video" class="roomy" side="bottom" label={t('call.video')} onClick={() => void startCall('', s.id, true)} /></>}
+        {ios ? <>
+          <InboxButton />
+          <IconBtn n="more" label={t('ui.more')} onClick={(e) => mobileActions(e.currentTarget)} />
+        </> : <>
         {s.kind === 'group' && <IconBtn n="userAdd" side="bottom" label={t('dm.addPeople')} onClick={() => askAddPeople(s)} />}
         <IconBtn n={muted ? 'bellOff' : 'bell'} class={s.kind === 'community' ? '' : 'roomy'} side="bottom" label={t('notify.title')} onClick={(e) => openMenu(e.currentTarget, notifyItems(s, c), 'bottom', 'end')} />
         {c.type !== 'forum' && <IconBtn n="thread" side="bottom" class={s.kind === 'community' ? '' : 'roomy'} label={t('thread.all')} active={side.value === 'threads'} badge={(c.threads ?? []).reduce((n, x) => n + (x.pings ?? 0), 0)} onClick={() => (side.value = side.value === 'threads' ? '' : 'threads')} />}
@@ -111,6 +127,7 @@ function Header({ s, c }: { s: Space; c: ChannelView }) {
           <Icon n="search" size={16} /><input name="q" class="input" placeholder={t('search.title')} aria-label={t('search.title')} autocomplete="off" onFocus={(e) => e.currentTarget.select()} />
         </form>
         <IconBtn n="search" class="only-narrow" side="bottom" label={t('search.title')} active={side.value === 'search'} onClick={() => (side.value = side.value === 'search' ? '' : 'search')} />
+        </>}
       </div>
     </header>
   );
