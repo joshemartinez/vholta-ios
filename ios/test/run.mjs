@@ -203,7 +203,11 @@ const heard = (n = 2) => until(() => phone.run((n) => document.querySelectorAll(
 const calls = async (name, way) => {
   await step(`${name}: voice`, async () => {
     await pc.click('.top-tools .ibtn >> nth=0');
-    await phone.click('.incoming .yes');
+    await until(() => phone.run(async (space) => {
+      const fallback = document.querySelector('.incoming .yes');
+      if (fallback) { fallback.click(); return true; }
+      return window.__vholta.systemCall('answer', space);
+    }, dm), 'accept incoming call', 20000);
     await pc.waitForFunction(() => document.querySelectorAll('.stage .tile').length === 2);
     await until(() => phone.run((way) => document.querySelector(`.tile .path.${way}`) && 1, way), 'the way is ' + way, 25000);
     await heard();

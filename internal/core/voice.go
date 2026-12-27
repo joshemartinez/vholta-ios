@@ -369,15 +369,42 @@ func (e *Engine) onVoice(at, typ string, body json.RawMessage) {
 			}
 			return
 		}
+		// A friend can call before either person has sent a message.
+		if s == nil && m.On && e.isFriend(from) && m.S == dmSpaceID(e.me, from) {
+			var err error
+			s, err = e.dm(from)
+			if err != nil {
+				return
+			}
+			e.touch(s.ID)
+		}
 		if s == nil || s.Kind == KindCommunity || s.st.Members[from] == nil || e.people.requests[m.S] {
 			return
 		}
 		key := m.S + "|" + from
-		if m.On && time.Since(e.voice.rings[key]) < 2*time.Second {
-			return
+		if m.On {
+			if time.Since(e.voice.rings[key]) < 2*time.Second {
+				return
+			}
+			e.voice.rings[key] = time.Now()
+		} else {
+			delete(e.voice.rings, key)
 		}
-		e.voice.rings[key] = time.Now()
-		e.emit("ring", map[string]any{"space": m.S, "from": from, "on": m.On, "no": m.No, "quiet": e.people.status == "dnd" || e.level(s, dmChannel) == "none"})
+		ring := map[string]any{"space": m.S, "from": from, "on": m.On, "no": m.No, "quiet": e.people.status == "dnd" || e.level(s, dmChannel) == "none"}
+		if m.On {
+			name := e.userView(from).Name
+			if nick := s.st.Members[from].Nick; nick != "" {
+				name = nick
+			}
+			if s.Kind == KindGroup && s.st.Meta.Name != "" {
+				name += " · " + s.st.Meta.Name
+			}
+			ring["caller"] = name
+			if u := e.voice.users[m.S][from]; u != nil {
+				ring["video"] = u.flags.Cam
+			}
+		}
+		e.emit("ring", ring)
 	}
 }
 

@@ -32,6 +32,7 @@ export const hooks = {
   back: (): boolean => false,
   /** Whether Vholta is on the screen. */
   seen: (_on: boolean): void => undefined,
+  systemCall: async (_action: string, _space: string): Promise<boolean> => false,
 };
 
 export function join(events: (batch: any[]) => void): void {
@@ -46,6 +47,7 @@ export function join(events: (batch: any[]) => void): void {
     events,
     back: () => hooks.back(),
     seen: (on: boolean) => hooks.seen(on),
+    systemCall: (action: string, space: string) => hooks.systemCall(action, space),
     quit: () => void phoneCall('WinQuit'),
   };
   phone.ready();

@@ -1,11 +1,11 @@
 import { effect, signal } from '@preact/signals';
 import { api, assetURL } from './api';
 import type { Filter } from './filter';
-import { phone } from './phone';
+import { hooks, ios, phone } from './phone';
 import { soundOf } from './tracks';
 import { Feed, View, canSee, canShow, fromB64, streamOf, toB64, type Kind } from './sight';
 import { sound } from './sound';
-import { dmCh, me, net, on, peekSpace, settings, ui, voice } from './store';
+import { dmCh, go, me, net, on, peekSpace, settings, ui, voice } from './store';
 import type { VoiceUser } from './types';
 
 // Calls go straight from one computer to another with WebRTC. When someone hides their address, or
@@ -20,7 +20,7 @@ export const call = signal<Call | null>(null);
 export const speaking = signal<Record<string, boolean>>({});
 export const streams = signal<Record<string, { cam?: MediaStream; screen?: MediaStream }>>({});
 export const paths = signal<Record<string, { path: Path; rtt?: number }>>({});
-export const incomingCall = signal<{ space: string; from: string; quiet: boolean } | null>(null);
+export const incomingCall = signal<{ space: string; from: string; quiet: boolean; system?: boolean } | null>(null);
 export const talking = signal(false); // push to talk is pressed
 /** Who passes on our call, if anyone does. */
 export const middle = signal<{ via: string; node: boolean; me: boolean }>({ via: '', node: false, me: false });
@@ -790,6 +790,43 @@ export function decline(): void {
   void api.ring(r.space, false, true);
 }
 
+if (ios) hooks.systemCall = async (action, space) => {
+  const pending = incomingCall.peek();
+  const active = call.peek();
+  if (action === 'end' && active?.space === space) {
+    await leaveCall();
+    return true;
+  }
+  if (action === 'audio' && active?.space === space) {
+    await ctx?.resume();
+    return true;
+  }
+  if ((action === 'mute' || action === 'unmute') && active?.space === space) {
+    if (active.muted !== (action === 'mute')) toggleMute();
+    return true;
+  }
+  if (pending?.space !== space) return false;
+  if (action === 'end') decline();
+  if (action === 'dismiss') {
+    incomingCall.value = null;
+    sound.stopRing();
+  }
+  if (action === 'fallback') {
+    incomingCall.value = { ...pending, system: false };
+    if (!active && !pending.quiet) sound.ring(false);
+  }
+  if (action === 'answer') {
+    await answer();
+    if (call.peek()?.space !== space) return false;
+    if (call.peek()?.noMic) {
+      await leaveCall();
+      return false;
+    }
+    go({ space, ch: dmCh });
+  }
+  return true;
+};
+
 on('voice', (d: { space: string; users: VoiceUser[] | null }) => {
   if (call.peek()?.space === d.space) sync();
   const r = incomingCall.peek();
@@ -817,8 +854,10 @@ on('voice.audio', (d: { from: string; data: string }) => {
 on('ring', (d: { space: string; from: string; on: boolean; no: boolean; quiet: boolean }) => {
   if (d.on) {
     if (call.peek()?.space === d.space) return;
-    incomingCall.value = { space: d.space, from: d.from, quiet: d.quiet };
-    if (!d.quiet && !call.peek()) sound.ring(false);
+    if (ios && incomingCall.peek()?.system) return;
+    const system = ios && !call.peek() && !d.quiet;
+    incomingCall.value = { space: d.space, from: d.from, quiet: d.quiet, system };
+    if (!system && !d.quiet && !call.peek()) sound.ring(false);
     return;
   }
   if (incomingCall.peek()?.space === d.space && !d.no) {
@@ -843,7 +882,11 @@ on('voice.want', (d: { cam: boolean; screen: boolean; lostCam: number; lostScree
 });
 on('voice.moved', () => void leaveCall(true));
 on('voice.out', () => void leaveCall(true));
-on('offline', () => void leaveCall());
+on('offline', () => {
+  incomingCall.value = null;
+  sound.stopRing();
+  void leaveCall();
+});
 
 // Keys. With permission they also work while another program, such as a game, is in front.
 

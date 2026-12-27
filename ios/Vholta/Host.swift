@@ -54,6 +54,7 @@ final class Host {
         func list() -> [String] { (try? JSONDecoder().decode([String].self, from: data)) ?? [] }
         switch what {
         case "events": page?.events(text)
+        case "systemCall": DispatchQueue.main.async { SystemCalls.shared.receive(data) }
         case "nets": return Data(Self.networks().utf8)
         case "protect": return try Guard.protect(data)
         case "unprotect": return try Guard.unprotect(data)

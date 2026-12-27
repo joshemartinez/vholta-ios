@@ -158,7 +158,7 @@ export const keyLabel = (code: string) => code.replace(/^Key|^Digit/, '').replac
 
 export function Incoming() {
   const r = incomingCall.value;
-  if (!r || r.quiet) return null;
+  if (!r || r.quiet || r.system) return null;
   const s = peekSpace(r.space);
   if (!s) return null;
   return (

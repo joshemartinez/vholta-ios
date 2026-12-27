@@ -91,6 +91,16 @@ final class Page: NSObject {
 
     func events(_ batch: String) { js("__vholta.events(\(batch))") }
 
+    // CallKit actions have to be acknowledged only after the page joins the call.
+    func callAction(_ action: String, space: String, done: @escaping (Bool) -> Void = { _ in }) {
+        guard ready else { done(false); return }
+        web.callAsyncJavaScript("return await window.__vholta.systemCall(action, space)",
+                                arguments: ["action": action, "space": space], in: nil, in: .page) { result in
+            guard case .success(let value) = result else { done(false); return }
+            done(value as? Bool == true)
+        }
+    }
+
     /// Tells the page whether somebody can see it.
     func seen(_ on: Bool) {
         onScreen = on
@@ -161,7 +171,10 @@ extension Page {
             #endif
         case "bars":
             Host.shared.screen?.bars(b["color"] as? String ?? "", light: b["light"] as? Bool ?? false)
-        case "calling": UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false
+        case "calling":
+            let on = b["on"] as? Bool ?? false
+            UIApplication.shared.isIdleTimerDisabled = on
+            SystemCalls.shared.calling(on)
         case "allow":
             switch b["what"] as? String {
             case "bluetooth": Host.shared.radio.ask()

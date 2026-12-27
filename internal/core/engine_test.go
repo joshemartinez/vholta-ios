@@ -586,6 +586,46 @@ func TestFiles(t *testing.T) {
 	fetch(caro)
 }
 
+func TestIncomingCall(t *testing.T) {
+	ana, beto := newPeer(t, "Ana"), newPeer(t, "Beto")
+	ana.befriend(beto)
+	dm, err := ana.OpenDM(beto.me)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ana.Ring(dm, true, false)
+	until(t, "first call creates the DM", func() bool { return beto.members(dm) == 2 && len(beto.got("ring")) == 1 })
+	ana.Ring(dm, false, false)
+	until(t, "first call ended", func() bool { return len(beto.got("ring")) == 2 })
+	if err := ana.JoinVoice(dm, dmChannel, VoiceFlags{Cam: true}); err != nil {
+		t.Fatal(err)
+	}
+	until(t, "caller present", func() bool {
+		beto.Engine.mu.Lock()
+		defer beto.Engine.mu.Unlock()
+		return beto.voice.users[dm][ana.me] != nil
+	})
+	ana.Ring(dm, true, false)
+	until(t, "incoming ring", func() bool { return len(beto.got("ring")) == 3 })
+	ring := beto.got("ring")[2].(map[string]any)
+	if ring["caller"] != "Ana" || ring["video"] != true || ring["quiet"] != false || ring["space"] != dm {
+		t.Fatal(ring)
+	}
+	beto.Ring(dm, false, true)
+	until(t, "declined", func() bool { return len(ana.got("ring")) == 1 })
+	if ana.got("ring")[0].(map[string]any)["no"] != true {
+		t.Fatal("decline not delivered")
+	}
+	beto.SetStatus("dnd", "")
+	ana.Ring(dm, false, false)
+	until(t, "ring stopped", func() bool { return len(beto.got("ring")) == 4 })
+	ana.Ring(dm, true, false)
+	until(t, "quiet ring", func() bool { return len(beto.got("ring")) == 5 })
+	if beto.got("ring")[4].(map[string]any)["quiet"] != true {
+		t.Fatal("do not disturb ignored")
+	}
+}
+
 func TestVoicePresenceAndSignals(t *testing.T) {
 	t.Parallel()
 	ana, beto := newPeer(t, "Ana"), newPeer(t, "Beto")

@@ -184,7 +184,21 @@ func startPhone(raw []byte) error {
 		return err
 	}
 	a.exe = s.Data
-	a.sink = func(batch []any) { _ = upJSON("events", batch) }
+	a.sink = func(batch []any) {
+		if keysName == "ios" {
+			for _, item := range batch {
+				ev, ok := item.(event)
+				if !ok {
+					continue
+				}
+				switch ev.T {
+				case "ring", "voice", "locked", "wiped", "voice.out", "voice.moved":
+					_ = upJSON("systemCall", ev)
+				}
+			}
+		}
+		_ = upJSON("events", batch)
+	}
 	ctx, stop := context.WithCancel(context.Background())
 	phone.app, phone.stop = a, stop
 	go a.pump(ctx)
