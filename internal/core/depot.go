@@ -60,13 +60,17 @@ func (e *Engine) saveDepot() {
 func (e *Engine) keepElsewhere(s *Space, files []File) {
 	var away []string
 	here := 0
+	limit := 25
+	if s.Kind == KindGroup {
+		limit = maxGroup - 1
+	}
 	for u := range s.st.Members {
 		if u == e.me {
 			continue
 		}
 		if e.node.LinkTo(u) != nil {
 			here++
-		} else if len(away) < 25 {
+		} else if len(away) < limit {
 			away = append(away, u)
 		}
 	}
@@ -101,7 +105,7 @@ func (e *Engine) depotUsed() (total int64) {
 func (e *Engine) onDepot(at, typ string, body json.RawMessage, l *Link) {
 	from := userOf(at)
 	var m keepAsk
-	if json.Unmarshal(body, &m) != nil || !validBlobID(m.ID) || m.Size <= 0 || m.Size > MaxFileSize || len(m.To) > 50 {
+	if json.Unmarshal(body, &m) != nil || !validBlobID(m.ID) || m.Size <= 0 || m.Size > MaxFileSize || len(m.To) > maxGroup-1 {
 		return
 	}
 	switch typ {

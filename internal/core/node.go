@@ -19,7 +19,7 @@ const (
 	seenFor       = 12 * time.Minute
 	routeFor      = 6 * time.Minute
 	ridFor        = 40 * time.Minute
-	maxLinks      = 80
+	maxLinks      = 128 // a full group of 99 other people, with room for other devices
 	maxNeighbours = 8
 	maxDials      = 10
 

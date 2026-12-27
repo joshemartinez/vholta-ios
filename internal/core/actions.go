@@ -11,8 +11,9 @@ import (
 )
 
 var (
-	errNoPerm = errors.New("no_permission")
-	errEmpty  = errors.New("empty")
+	errNoPerm    = errors.New("no_permission")
+	errEmpty     = errors.New("empty")
+	errGroupFull = errors.New("group_full")
 )
 
 func contextTimeout(ctx context.Context, d time.Duration) (context.Context, context.CancelFunc) {
@@ -1312,8 +1313,11 @@ func (e *Engine) CreateGroup(name string, users []string) (string, error) {
 			list = append(list, u)
 		}
 	}
-	if len(list) == 0 || len(list) >= maxGroup {
+	if len(list) == 0 {
 		return "", errEmpty
+	}
+	if len(list) >= maxGroup {
+		return "", errGroupFull
 	}
 	sort.Strings(list)
 	s, err := e.found(KindGroup, clip(oneLine(name), 60), "", list)
@@ -1344,10 +1348,16 @@ func (e *Engine) AddToGroup(id string, users []string) error {
 		if s.Kind != KindGroup {
 			return errNoPerm
 		}
+		var additions []string
 		for _, u := range users {
-			if !e.isFriend(u) || s.st.Members[u] != nil {
-				continue
+			if e.isFriend(u) && s.st.Members[u] == nil && indexOf(additions, u) < 0 {
+				additions = append(additions, u)
 			}
+		}
+		if len(s.st.Members)+len(additions) > maxGroup {
+			return errGroupFull
+		}
+		for _, u := range additions {
 			if _, err := e.act(s, "add", &bUser{User: u}); err != nil {
 				return err
 			}

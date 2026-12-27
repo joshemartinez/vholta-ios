@@ -61,7 +61,7 @@ const (
 	maxChannels = 300
 	maxRoles    = 100
 	maxEmojis   = 200
-	maxGroup    = 25
+	maxGroup    = 100
 )
 
 type Meta struct {

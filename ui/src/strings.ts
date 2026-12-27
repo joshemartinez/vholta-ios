@@ -1194,6 +1194,7 @@ export const S = {
   'err.too_large': ['It is too large', 'Es demasiado grande', '过大', 'Слишком большой размер'],
   'err.too_long': ['It is too long', 'Es demasiado largo', '过长', 'Слишком длинно'],
   'err.too_many': ['There are too many', 'Son demasiados', '数量过多', 'Слишком много'],
+  'err.group_full': ['A group can have up to 100 people, including you.', 'Un grupo admite hasta 100 personas, incluyéndote a ti.', '群组最多容纳 100 人，包括你自己。', 'В группе может быть до 100 человек, включая вас.'],
   'err.tor_off': ['Tor is off or still connecting', 'Tor está apagado o aún se conecta', 'Tor 已关闭或仍在连接', 'Tor выключен или ещё подключается'],
   'err.unknown_transport': ['That way of connecting is not known', 'No se conoce esa vía de conexión', '未知的连接方式', 'Неизвестный способ соединения'],
   'err.unreachable': ['It could not be reached', 'No se pudo conectar', '无法连接', 'Не удалось соединиться'],
