@@ -212,6 +212,20 @@ async function askWipe() {
 }
 
 const lookAccent: Record<Look, string[]> = { vholta: ['#17171c', '#101014', '#6d78f0'], modern: ['#1b1b24', '#121217', '#f2f2f5'], retro: ['#1c1c1c', '#000000', '#d9a441'], irc: ['#000000', '#000000', '#efbb8d'] };
+export function ColorChoices() {
+  const s = settings.value;
+  return (
+    <div class="themes">
+      {ownThemes.map((x) => (
+        <button type="button" key={x.id} class={cx('theme own', 't-' + x.id, s.theme === x.id && 'on')}
+          data-look={s.style} aria-pressed={s.theme === x.id} onClick={() => put({ theme: x.id })}>
+          <i /><span>{t(('color.' + x.id) as Key)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function LookCards({ value, set }: { value: Look; set: (l: Look) => void }) {
   return (
     <div class="looks" role="radiogroup">
@@ -233,10 +247,12 @@ function LookTab() {
   const [q, setQ] = useState('');
   return (
     <>
-      <h3>{t('look.style')}</h3>
-      <LookCards value={s.style} set={(style) => put({ style })} />
+      {!phone && <>
+        <h3>{t('look.style')}</h3>
+        <LookCards value={s.style} set={(style) => put({ style })} />
+      </>}
       <h3>{t('look.color')}</h3>
-      <div class="themes">{ownThemes.map((x) => <button type="button" key={x.id} class={cx('theme own', 't-' + x.id, s.theme === x.id && 'on')} data-look={s.style} aria-pressed={s.theme === x.id} onClick={() => put({ theme: x.id })}><i /><span>{t(('color.' + x.id) as Key)}</span></button>)}</div>
+      <ColorChoices />
       <details class="more" open={!!mode}><summary>{t('look.more', { n: moreThemes.length })}</summary>
         <Input value={q} set={setQ} placeholder={t('ui.filter')} />
         <div class="themes">{moreThemes.filter((x) => x.name.toLowerCase().includes(q.toLowerCase())).map((x) => <button type="button" key={x.id} class={cx('theme', s.theme === x.id && 'on')} aria-pressed={s.theme === x.id} onClick={() => put({ theme: x.id })}><i style={{ background: `linear-gradient(135deg, ${x.dark} 0 46%, ${x.card} 46% 62%, ${x.accent} 62%)` }} /><span>{x.name}</span></button>)}</div>
@@ -247,7 +263,7 @@ function LookTab() {
       <Row title={t('look.compact')} hint={t('look.compactHint')} on={s.compact} set={(compact) => put({ compact })} />
       <Row title={t('look.motion')} hint={t('look.motionHint')} on={s.motion} set={(motion) => put({ motion })} />
       <Row title={t('look.scan')} hint={t('look.scanHint')}><Seg value={s.scanlines} set={(scanlines) => put({ scanlines })} options={[{ v: 'off', label: t('ui.off') }, { v: 'subtle', label: t('scan.subtle') }, { v: 'crt', label: 'CRT' }]} /></Row>
-      <h3>{t('look.window')}</h3>
+      {!phone && <h3>{t('look.window')}</h3>}
       <Row title={t('look.lang')}><Pick<string> value={lang.value} set={(language) => put({ language: language as Lang })} options={languages.map((l) => ({ v: l.id as string, label: l.name }))} /></Row>
       {!phone && <>
         <Row title={t('look.top')} on={s.onTop} set={(onTop) => put({ onTop })} />

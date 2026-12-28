@@ -1,7 +1,7 @@
 import {
   ArrowDown, ArrowLeft, ArrowRight, AtSign, Ban, BarChart3, Bell, BellOff, BellRing, Bluetooth, Bold, Bookmark, Bug, CalendarClock, Camera, CameraOff, Check,
   CheckCheck, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Circle, CircleAlert, CircleCheck, CircleHelp, Clock, Cloud, Code, Command, Compass, Copy, Crown, Dices, Download,
-  Ellipsis, ExternalLink, Eye, EyeOff, File, FileArchive, FileAudio, FileImage, FileText, FileVideo, Flame, FolderOpen, FolderPlus, Gauge, Globe, GripVertical, HardDrive, Hash, Headphones,
+  Ellipsis, ExternalLink, Eye, EyeOff, File, FileArchive, FileAudio, FileImage, FileText, FileVideo, FingerprintPattern, Flame, FolderOpen, FolderPlus, Gauge, Globe, GripVertical, HardDrive, Hash, Headphones,
   HeadphoneOff, History, Image, Inbox, Info, Italic, KeyRound, Keyboard, Languages, Link, List, LoaderCircle, Lock, LogOut, MailOpen, Maximize, Maximize2, Menu, MessageCircle,
   MessageSquare, Mic, MicOff, Minimize2, Minus, Monitor, MonitorOff, MonitorUp, Network, Palette, Paperclip, Pause, Pencil, Phone, PhoneIncoming, PhoneOff, Pin, PinOff, Play, Plus, Power,
   Quote, Radar, Radio, RefreshCw, Reply, Router, RotateCcw, Save, ScanFace, ScrollText, Search, SendHorizontal, Settings, Share2, Shield, ShieldAlert, ShieldCheck, Signal, SlidersHorizontal, Smartphone, Smile, SmilePlus,
@@ -21,7 +21,7 @@ const lines = {
   link: Link, list: List, load: LoaderCircle, lock: Lock, leave: LogOut, unread: MailOpen, max: Maximize, expand: Maximize2, menu: Menu, chat: MessageCircle, message: MessageSquare,
   mic: Mic, micOff: MicOff, mobile: Smartphone, shrink: Minimize2, min: Minus, screen: Monitor, screenOff: MonitorOff, share: MonitorUp, network: Network, palette: Palette, clip: Paperclip, pause: Pause,
   edit: Pencil, phone: Phone, phoneIn: PhoneIncoming, phoneOff: PhoneOff, pin: Pin, pinOff: PinOff, play: Play, plus: Plus, power: Power, quote: Quote, radar: Radar, radio: Radio,
-  refresh: RefreshCw, reply: Reply, router: Router, undo: RotateCcw, save: Save, face: ScanFace, log: ScrollText, search: Search, send: SendHorizontal, gear: Settings, forwardMsg: Share2, shield: Shield, shieldBad: ShieldAlert,
+  refresh: RefreshCw, reply: Reply, router: Router, undo: RotateCcw, save: Save, face: ScanFace, fingerprint: FingerprintPattern, log: ScrollText, search: Search, send: SendHorizontal, gear: Settings, forwardMsg: Share2, shield: Shield, shieldBad: ShieldAlert,
   shieldOk: ShieldCheck, signal: Signal, sliders: SlidersHorizontal, smile: Smile, react: SmilePlus, sparkles: Sparkles, square: Square, star: Star, strike: Strikethrough, tag: Tag, terminal: Terminal,
   timer: Timer, trash: Trash2, warn: TriangleAlert, underline: Underline, unlink: Unlink, upload: Upload, user: User, userOk: UserCheck, userMinus: UserMinus, userAdd: UserPlus, person: UserRound, userX: UserX, users: Users,
   bot: Bot, hand: Hand, announce: Megaphone, plan: CalendarDays, filter: ListFilter, place: MapPin, forum: MessagesSquare, board: Music4, wide: PanelRightClose, thread: Rows3, sticker: Sticker, note: StickyNote,

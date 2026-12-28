@@ -13,7 +13,8 @@ export const dmCh = 'dm';
 export const ready = signal(false); // Boot answered
 export const fatal = signal('');
 export const vault = signal<VaultState>({ new: true, locked: false, password: false, pin: 0, panic: false });
-export const settings = signal<Settings>({ style: 'vholta', theme: 'kordus', appearance: 'dark', language: '', fontSize: 15, ...last } as Settings);
+const withStyle = (s: Settings): Settings => phone ? { ...s, style: 'vholta' } : s;
+export const settings = signal<Settings>(withStyle({ style: 'vholta', theme: 'kordus', appearance: 'dark', language: '', fontSize: 15, ...last } as Settings));
 export const bootInfo = signal<Boot | null>(null);
 export const online = signal(false); // the engine is running and its snapshot is here
 
@@ -413,10 +414,10 @@ window.addEventListener('blur', () => uiTimer && saveUI());
 export async function changeSettings(p: Partial<Settings>): Promise<void> {
   if (p.bluetooth) phone?.allow('bluetooth');
   if (p.notify) phone?.allow('notices');
-  settings.value = { ...settings.peek(), ...p };
+  settings.value = withStyle({ ...settings.peek(), ...p });
   try {
     const s = await api.saveSettings(settings.peek());
-    settings.value = s;
+    settings.value = withStyle(s);
   } catch (e) {
     console.error(e);
   }
@@ -621,7 +622,7 @@ export function enter(b: Boot): void {
   batch(() => {
     bootInfo.value = b;
     vault.value = b.vault;
-    settings.value = b.settings;
+    settings.value = withStyle(b.settings);
     tor.value = b.tor;
     reach.value = b.reach;
     nearby.value = b.nearby;

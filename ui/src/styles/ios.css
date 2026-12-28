@@ -5,6 +5,8 @@
   .ways { grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); }
   .boards { grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); }
   .gate-body { grid-template-columns: minmax(0, 1fr); }
+  .theme { min-height: 44px; }
+  .pin-keys .pin-biometric { color: var(--accent-tx); }
   .gate-card, .sheet-body, .sheet-nav, .dlg-body, .page, .panel-body { min-width: 0; }
   .gate-foot, .dlg-foot, .row-side, .hello-tools, .pending,
   .inbox > header, .boardbox > header, .linkask, .callbar, .request-bar { flex-wrap: wrap; }

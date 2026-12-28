@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 
 	"acr/internal/tor"
@@ -108,7 +109,11 @@ func between(v, lo, hi, def int) int {
 func (s Settings) clean() Settings {
 	d := defaultSettings()
 	s.Language = oneOf(s.Language, "", "en", "es", "zh", "ru")
-	s.Style = oneOf(s.Style, d.Style, "vholta", "modern", "retro", "irc")
+	if runtime.GOOS == "ios" || runtime.GOOS == "android" {
+		s.Style = d.Style
+	} else {
+		s.Style = oneOf(s.Style, d.Style, "vholta", "modern", "retro", "irc")
+	}
 	s.Appearance = oneOf(s.Appearance, d.Appearance, "dark", "light", "soft", "system")
 	s.Scanlines = oneOf(s.Scanlines, d.Scanlines, "off", "subtle", "crt")
 	s.LinkPreview = oneOf(s.LinkPreview, d.LinkPreview, "ask", "auto", "off")

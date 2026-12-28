@@ -79,6 +79,12 @@ await step('a new account, by hand', async () => {
   phone.shot('03-name');
   await phone.click('.gate-card form .btn.primary');
   const t0 = Date.now();
+  await phone.see('.gate-card .themes .theme.own');
+  if (await phone.run(() => !!document.querySelector('.looks') || document.documentElement.dataset.look !== 'vholta')) {
+    throw Error('The iPhone setup must use the default interface');
+  }
+  await phone.click('.theme.t-green');
+  await until(async () => (await boot()).settings.theme === 'green', 'color saved');
   await phone.click('.gate-foot .btn.primary');
   await phone.see('.shell .rail', '', 90000);
   const seconds = Math.round((Date.now() - t0) / 1000);
@@ -231,7 +237,27 @@ await step('mobile controls', async () => {
   }
   phone.shot('08-profile-menu');
   await phone.click('.menu-head .ibtn:last-child');
+  await phone.click('.mecard > .ibtn:last-child');
+  await phone.click('.sheet-nav .chan', 'Appearance');
+  await phone.see('.sheet-body .theme.t-green.on');
+  if (await phone.run(() => !!document.querySelector('.looks') || document.documentElement.dataset.look !== 'vholta')) {
+    throw Error('Only colors should be selectable on iPhone');
+  }
+  phone.shot('09-appearance');
+  await phone.click('.sheet-body .theme.t-kordus');
+  await until(async () => (await boot()).settings.theme === 'kordus', 'original color restored');
+  await phone.click('.sheet-main header .ibtn:last-child');
   await phone.click('.veil');
+});
+await step('fixed mobile style', async () => {
+  const original = (await boot()).settings;
+  for (const style of ['modern', 'retro', 'irc']) {
+    const saved = await phone.ask('SaveSettings', { ...original, style, theme: 'amber', fontSize: 18 });
+    if (saved.style !== 'vholta' || saved.theme !== 'amber' || saved.fontSize !== 18) {
+      throw Error('Mobile settings must preserve colors and text size while ignoring other styles');
+    }
+  }
+  await phone.ask('SaveSettings', original);
 });
 await step('a picture and a video come out of the sealed store', async () => {
   const png = readFileSync('ios/Vholta/Assets.xcassets/AppIcon.appiconset/icon.png').toString('base64');

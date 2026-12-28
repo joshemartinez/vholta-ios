@@ -3,12 +3,12 @@ import { generateRandomAvatar } from '../avatar';
 import { api } from '../api';
 import { lang, languages, t, why, type Lang } from '../i18n';
 import { Icon } from '../icons';
-import { ios } from '../phone';
+import { ios, phone } from '../phone';
 import { bootInfo, change, changeSettings, fatal, profile, settings, vault } from '../store';
 import type { Look, OldCopy } from '../types';
 import { Btn, Check, Field, Input, Note, Pass, attempt, cx, toast } from './kit';
 import { IconPick } from './places';
-import { LookCards, askRestore } from './settings';
+import { ColorChoices, LookCards, askRestore } from './settings';
 import { BareBar } from './shell';
 import { Foreign, LinkThis } from './trust';
 
@@ -46,7 +46,7 @@ function Welcome() {
     if (o) {
       const style = ({ industrial: 'retro', modern: 'modern', irc: 'irc', retro: 'retro' } as Record<string, Look>)[o.look.uiStyle ?? ''];
       void changeSettings({
-        ...(style ? { style } : {}), ...(o.look.theme ? { theme: o.look.theme } : {}), ...(o.look.themeAppearance ? { appearance: o.look.themeAppearance } : {}),
+        ...(!phone && style ? { style } : {}), ...(o.look.theme ? { theme: o.look.theme } : {}), ...(o.look.themeAppearance ? { appearance: o.look.themeAppearance } : {}),
         ...(o.look.language ? { language: o.look.language } : {}), ...(o.look.appIcon ? { appIcon: o.look.appIcon } : {}),
       });
     }
@@ -97,9 +97,14 @@ function Welcome() {
   }
   return (
     <Frame wide>
-      <h1>{t('gate.look')}</h1>
-      <p>{t('gate.lookText')}</p>
-      <LookCards value={settings.value.style} set={(style) => void changeSettings({ style })} />
+      {phone ? <>
+        <h1>{t('look.color')}</h1>
+        <ColorChoices />
+      </> : <>
+        <h1>{t('gate.look')}</h1>
+        <p>{t('gate.lookText')}</p>
+        <LookCards value={settings.value.style} set={(style) => void changeSettings({ style })} />
+      </>}
       <div class="gate-foot"><Btn kind="ghost" disabled={busy} onClick={() => setStep('you')}>{t('ui.back')}</Btn><Btn kind="primary" busy={busy} onClick={() => void create()}>{t('gate.go')}</Btn></div>
     </Frame>
   );
@@ -113,6 +118,7 @@ function Locked() {
   const [busy, setBusy] = useState(false);
   const box = useRef<HTMLInputElement>(null);
   const usePin = pin && !!vault.value.pin && !vault.value.pinDead;
+  const biometric = v.biometric && v.biometry ? t('lock.biometric', { method: v.biometry }) : '';
   const go = async (x?: string) => {
     if (x === '' || busy) return;
     setBusy(true);
@@ -140,14 +146,25 @@ function Locked() {
     <Frame>
       <Mark />
       <h1>{t('lock.title')}</h1>
-      {v.biometric && v.biometry && <Btn wide busy={busy} onClick={() => void go()}>{t('lock.biometric', { method: v.biometry })}</Btn>}
+      {biometric && !(ios && usePin) && <Btn wide busy={busy} onClick={() => void go()}>{biometric}</Btn>}
       <p>{t(usePin ? 'lock.pin' : 'lock.password')}</p>
       {v.pinDead && <Note kind="warn">{t('lock.pinDead')}</Note>}
       {usePin ? (
         <div class="pinpad">
           <input ref={box} class="pin-hide" type="password" inputMode="numeric" aria-label={t('sec.pin')} value={text} onInput={(e) => { const x = e.currentTarget.value.replace(/\D/g, '').slice(0, 8); set(x); setErr(''); if (x.length === v.pin) void go(x); }} onKeyDown={(e) => e.key === 'Enter' && void go(text)} />
           <div class={cx('pin-dots', err && 'bad')} aria-hidden="true">{Array.from({ length: Math.max(v.pin, text.length) }, (_, i) => <i key={i} class={cx(i < text.length && 'on')} />)}</div>
-          <div class="pin-keys">{['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].map((d) => (d ? <button type="button" key={d} disabled={busy} aria-label={d === '<' ? t('ui.delete') : d} onClick={() => press(d)}>{d === '<' ? <Icon n="back" size={20} /> : d}</button> : <span key="gap" />))}</div>
+          <div class="pin-keys">
+            {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
+              <button type="button" key={d} disabled={busy} onClick={() => press(d)}>{d}</button>
+            ))}
+            {ios && biometric ? (
+              <button type="button" class="pin-biometric" disabled={busy} aria-label={biometric} onClick={() => void go()}>
+                <Icon n={v.biometry === 'Touch ID' ? 'fingerprint' : 'face'} size={30} />
+              </button>
+            ) : <span />}
+            <button type="button" disabled={busy} onClick={() => press('0')}>0</button>
+            <button type="button" disabled={busy} aria-label={t('ui.delete')} onClick={() => press('<')}><Icon n="back" size={20} /></button>
+          </div>
           <p class="field-err" role="alert">{err}</p>
           <Btn kind="ghost" onClick={() => { setPin(false); set(''); setErr(''); }}>{t('lock.usePassword')}</Btn>
         </div>
