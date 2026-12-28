@@ -449,6 +449,9 @@ await step('mobile lock screen', async () => {
   await phone.ask('SetPassword', '', password);
   await phone.ask('SetPin', password, '1234');
   await phone.ask('Lock');
+  // The test changed the vault directly, so reload its saved state before checking the keypad.
+  phone.open();
+  await phone.ready();
   await phone.see('.pinpad');
   const fits = await phone.run(() => {
     const body = document.querySelector('.gate-body');
