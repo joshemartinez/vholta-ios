@@ -6,7 +6,31 @@
   .boards { grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); }
   .gate-body { grid-template-columns: minmax(0, 1fr); }
   .theme { min-height: 44px; }
+  .gate-body:has(.pinpad) { padding: 0; place-items: center; }
+  .gate-card:has(.pinpad) { padding: 8px; gap: 0; align-items: center; }
+  .pinpad { gap: 10px; }
+  .pin-hide { width: 1px; height: 1px; }
+  .pinpad .field-err { min-height: 0; text-align: center; }
+  .pinpad .field-err:empty { display: none; }
+  .pin-keys { grid-template-columns: repeat(3, clamp(58px, 19vw, 76px)); }
+  .pin-keys button { height: clamp(44px, 11dvh, 68px); }
   .pin-keys .pin-biometric { color: var(--accent-tx); }
+  @media (max-height: 410px) and (orientation: landscape) {
+    .gate-card:has(.pinpad) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr auto auto;
+      max-width: 540px;
+      column-gap: 12px;
+      justify-items: center;
+    }
+    .pinpad { display: contents; }
+    .pin-dots { grid-area: 1 / 1; margin-bottom: 8px; }
+    .pin-keys { grid-area: 2 / 1 / 5; gap: 6px; }
+    .pinpad .field-err { grid-area: 2 / 2; }
+    .pinpad > .btn { grid-area: 3 / 2; }
+    .gate-card:has(.pinpad) > .linkish { grid-area: 4 / 2; }
+  }
   .gate-card, .sheet-body, .sheet-nav, .dlg-body, .page, .panel-body { min-width: 0; }
   .gate-foot, .dlg-foot, .row-side, .hello-tools, .pending,
   .inbox > header, .boardbox > header, .linkask, .callbar, .request-bar { flex-wrap: wrap; }

@@ -444,6 +444,30 @@ await step('frozen in the background, it comes back', async () => {
   phone.shot('13-back');
   return { seconds, tor: back, onion: Math.round((Date.now() - t0) / 1000), transport: tor.transport };
 });
+await step('mobile lock screen', async () => {
+  const password = 'test password';
+  await phone.ask('SetPassword', '', password);
+  await phone.ask('SetPin', password, '1234');
+  await phone.ask('Lock');
+  await phone.see('.pinpad');
+  const fits = await phone.run(() => {
+    const body = document.querySelector('.gate-body');
+    const controls = body.querySelectorAll('.pin-dots, .pin-keys button, .pinpad > .btn, .linkish');
+    return !body.querySelector('.gate-mark, h1, .gate-card > p') &&
+      body.scrollHeight <= body.clientHeight && body.scrollWidth <= body.clientWidth &&
+      [...controls].every(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
+      });
+  });
+  if (!fits) throw Error('The PIN screen must fit without scrolling');
+  phone.shot('14-pin');
+  await phone.click('.pinpad .btn');
+  await phone.see('.gate-card input[type=password]');
+  await phone.click('.gate-card form .btn:last-child');
+  for (const digit of '1234') await phone.click('.pin-keys button', digit);
+  await phone.see('.shell .rail', '', 60000);
+});
 if (fails) console.log('--- why\n' + phone.why());
 const log = phone.log();
 if (/panic|fatal error/i.test(log)) fails++;

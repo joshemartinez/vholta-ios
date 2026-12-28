@@ -144,10 +144,9 @@ function Locked() {
   };
   return (
     <Frame>
-      <Mark />
-      <h1>{t('lock.title')}</h1>
+      {!ios && <><Mark /><h1>{t('lock.title')}</h1></>}
       {biometric && !(ios && usePin) && <Btn wide busy={busy} onClick={() => void go()}>{biometric}</Btn>}
-      <p>{t(usePin ? 'lock.pin' : 'lock.password')}</p>
+      {!ios && <p>{t(usePin ? 'lock.pin' : 'lock.password')}</p>}
       {v.pinDead && <Note kind="warn">{t('lock.pinDead')}</Note>}
       {usePin ? (
         <div class="pinpad">
