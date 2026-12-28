@@ -104,7 +104,7 @@ export interface NodeView {
 }
 export interface Version { version: string; platform: string; date: string; notes?: Record<string, string>; size: number; fits: boolean }
 export interface Program { path: string; sha256: string; signed: boolean; version?: string; date?: string; error?: string }
-export type Look = 'vholta' | 'modern' | 'retro' | 'irc';
+export type Look = 'vholta' | 'retro' | 'irc';
 export interface Settings {
   language: string; style: Look; theme: string; appearance: string; appIcon: string; fontSize: number; compact: boolean; timestamps: boolean;
   scanlines: string; motion: boolean; sound: boolean; volume: number; keySound: boolean; keyPack: string; clickPack: string; clicks: boolean;

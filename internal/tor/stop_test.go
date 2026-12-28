@@ -134,6 +134,69 @@ func TestFrozenWhileStarting(t *testing.T) {
 	quiet(t, h, 1)
 }
 
+func TestDesktopResumeWithOfflinePeer(t *testing.T) {
+	if Inside != nil {
+		t.Skip("embedded Tor checks its own route")
+	}
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	ctrl, server := net.Pipe()
+	defer ctrl.Close()
+	defer server.Close()
+	commands := make(chan string, 2)
+	go func() {
+		r := bufio.NewReader(server)
+		for {
+			line, err := r.ReadString('\n')
+			if err != nil {
+				return
+			}
+			commands <- line
+			_, _ = io.WriteString(server, "250 OK\r\n")
+		}
+	}()
+	m := NewManager(t.TempDir(), nil)
+	m.ctrlConn, m.ctrlReader = ctrl, bufio.NewReader(ctrl)
+	m.targetPort = 1234
+	m.status = model.TorStatus{Running: true, Bootstrapped: true, Published: true,
+		SocksAddr: ln.Addr().String(), OnionAddr: "self.onion"}
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	if !m.Resume(ctx, 1234) || <-commands != "SIGNAL ACTIVE\r\n" {
+		t.Fatal("the local daemon should remain active")
+	}
+	if !m.Status().Published {
+		t.Fatal("resuming should preserve the service")
+	}
+	go func() {
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			_ = c.SetDeadline(time.Now().Add(time.Second))
+			var greeting [3]byte
+			if _, err := io.ReadFull(c, greeting[:]); err == nil {
+				_, _ = c.Write([]byte{5, 0})
+				_, _ = io.ReadFull(c, make([]byte, 5+len("peer.onion")+2))
+				_, _ = c.Write([]byte{5, 0xf0, 0, 1, 0, 0, 0, 0, 0, 0})
+			}
+			_ = c.Close()
+		}
+	}()
+	if _, err := m.DialContext(ctx, "tcp", "peer.onion:80"); err == nil {
+		t.Fatal("the peer is offline")
+	}
+	select {
+	case cmd := <-commands:
+		t.Fatalf("a missing peer changed Tor state: %q", cmd)
+	case <-time.After(50 * time.Millisecond):
+	}
+}
+
 // The local ports are healthy, but the SOCKS server can still reject the onion route.
 func TestWokeChecksOnionRoute(t *testing.T) {
 	for name, replies := range map[string][]byte{

@@ -902,8 +902,6 @@ export const S = {
   'look.style': ['Style', 'Estilo', '风格', 'Стиль'],
   'look.vholta': ['Vholta', 'Vholta', 'Vholta', 'Vholta'],
   'look.vholtaHint': ['The new one: dark and calm', 'El nuevo: oscuro y sereno', '全新风格：深色沉静', 'Новый: тёмный и спокойный'],
-  'look.modern': ['Modern Studio', 'Modern Studio', 'Modern Studio', 'Modern Studio'],
-  'look.modernHint': ['Rounded cards that float', 'Tarjetas redondeadas que flotan', '悬浮的圆角卡片', 'Парящие скруглённые карточки'],
   'look.retro': ['Retro Industrial', 'Retro Industrial', 'Retro Industrial', 'Retro Industrial'],
   'look.retroHint': ['Steel, gold and typewriter text', 'Acero, dorado y letra de máquina', '钢铁、金色与打字机字体', 'Сталь, золото и машинописный текст'],
   'look.irc': ['Classic IRC', 'IRC Clásico', '经典 IRC', 'Классический IRC'],

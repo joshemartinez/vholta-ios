@@ -211,7 +211,7 @@ async function askWipe() {
   await attempt(change(() => api.wipe(x)), why);
 }
 
-const lookAccent: Record<Look, string[]> = { vholta: ['#17171c', '#101014', '#6d78f0'], modern: ['#1b1b24', '#121217', '#f2f2f5'], retro: ['#1c1c1c', '#000000', '#d9a441'], irc: ['#000000', '#000000', '#efbb8d'] };
+const lookAccent: Record<Look, string[]> = { vholta: ['#17171c', '#101014', '#6d78f0'], retro: ['#1c1c1c', '#000000', '#d9a441'], irc: ['#000000', '#000000', '#efbb8d'] };
 export function ColorChoices() {
   const s = settings.value;
   return (
@@ -257,7 +257,7 @@ function LookTab() {
         <Input value={q} set={setQ} placeholder={t('ui.filter')} />
         <div class="themes">{moreThemes.filter((x) => x.name.toLowerCase().includes(q.toLowerCase())).map((x) => <button type="button" key={x.id} class={cx('theme', s.theme === x.id && 'on')} aria-pressed={s.theme === x.id} onClick={() => put({ theme: x.id })}><i style={{ background: `linear-gradient(135deg, ${x.dark} 0 46%, ${x.card} 46% 62%, ${x.accent} 62%)` }} /><span>{x.name}</span></button>)}</div>
       </details>
-      {(mode || s.style === 'vholta' || s.style === 'modern') && <Row title={t('look.mode')}><Seg value={s.appearance} set={(appearance) => put({ appearance })} options={(['dark', 'light', ...(mode ? ['soft'] : []), 'system'] as string[]).filter((m) => m !== 'light' || !mode || mode.modes.includes('light')).map((m) => ({ v: m, label: t(('mode.' + m) as Key) }))} /></Row>}
+      {(mode || s.style === 'vholta') && <Row title={t('look.mode')}><Seg value={s.appearance} set={(appearance) => put({ appearance })} options={(['dark', 'light', ...(mode ? ['soft'] : []), 'system'] as string[]).filter((m) => m !== 'light' || !mode || mode.modes.includes('light')).map((m) => ({ v: m, label: t(('mode.' + m) as Key) }))} /></Row>}
       <h3>{t('look.text')}</h3>
       <Row title={t('look.size')}><Slider value={s.fontSize} min={12} max={20} show={(v) => v + ' px'} label={t('look.size')} set={(fontSize) => (settings.value = { ...settings.peek(), fontSize })} done={(fontSize) => put({ fontSize })} /></Row>
       <Row title={t('look.compact')} hint={t('look.compactHint')} on={s.compact} set={(compact) => put({ compact })} />

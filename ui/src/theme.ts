@@ -19,7 +19,7 @@ export const moreThemes: ColorTheme[] = themes.map((x) => {
   return { id: x.id, name: x.name, dark: c.background, card: c.card, accent: c.sidebarPrimary ?? c.primary, modes: Object.keys(x.variants) };
 });
 
-export const looks: Look[] = ['vholta', 'modern', 'retro', 'irc'];
+export const looks: Look[] = ['vholta', 'retro', 'irc'];
 export const look = signal<Look>('vholta');
 
 /** What people can choose for a role, to know how much of it a theme can bear. */
@@ -82,7 +82,7 @@ function paint(s: Settings): void {
   if (!all) {
     delete root.dataset.mq;
     // The IRC and Retro looks are dark by nature.
-    root.dataset.mode = light && (s.style === 'vholta' || s.style === 'modern') ? 'light' : 'dark';
+    root.dataset.mode = light && s.style === 'vholta' ? 'light' : 'dark';
     return;
   }
   const mode = s.appearance === 'soft' && all.soft ? 'soft' : light && all.light ? 'light' : 'dark';

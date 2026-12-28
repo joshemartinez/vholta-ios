@@ -15,7 +15,7 @@ import (
 // the lock screen needs them, so nothing about people or conversations goes here.
 type Settings struct {
 	Language   string `json:"language"`   // "", en, es, zh, ru
-	Style      string `json:"style"`      // vholta, modern, retro, irc
+	Style      string `json:"style"`      // vholta, retro, irc
 	Theme      string `json:"theme"`      // color theme
 	Appearance string `json:"appearance"` // dark, light, soft, system
 	AppIcon    string `json:"appIcon"`
@@ -112,7 +112,7 @@ func (s Settings) clean() Settings {
 	if runtime.GOOS == "ios" || runtime.GOOS == "android" {
 		s.Style = d.Style
 	} else {
-		s.Style = oneOf(s.Style, d.Style, "vholta", "modern", "retro", "irc")
+		s.Style = oneOf(s.Style, d.Style, "vholta", "retro", "irc")
 	}
 	s.Appearance = oneOf(s.Appearance, d.Appearance, "dark", "light", "soft", "system")
 	s.Scanlines = oneOf(s.Scanlines, d.Scanlines, "off", "subtle", "crt")

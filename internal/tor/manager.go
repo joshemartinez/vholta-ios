@@ -54,7 +54,6 @@ type Manager struct {
 	planIdx      int
 	attemptStart time.Time
 	lastProgress time.Time
-	lastForget   time.Time
 	session      int           // changes every time somebody stops Tor on purpose
 	launching    sync.Mutex    // one program at a time gets to start
 	crashes      int           // in a row
@@ -579,6 +578,23 @@ func (m *Manager) againLocked() {
 	}
 }
 
+// Resume checks the local daemon. A slow rendezvous is not a reason to tear
+// down working connections. On iOS also check the onion route to recover a
+// missed publication event, without treating it as a test of the daemon.
+func (m *Manager) Resume(ctx context.Context, targetPort int) bool {
+	m.mu.Lock()
+	m.againLocked()
+	cmd, st := m.cmd, m.status
+	m.mu.Unlock()
+	if !m.Alive(targetPort) {
+		return false
+	}
+	if Inside != nil && st.Bootstrapped && st.OnionAddr != "" && !m.checkOnion(ctx, cmd, st) {
+		return ctx.Err() != nil || m.Alive(targetPort)
+	}
+	return true
+}
+
 // Woke checks the route through Tor after a suspension or network change.
 // Use our own service so the check needs neither an online friend nor a third party.
 func (m *Manager) Woke(ctx context.Context, targetPort int) bool {
@@ -602,7 +618,7 @@ func (m *Manager) Woke(ctx context.Context, targetPort int) bool {
 
 func (m *Manager) checkOnion(ctx context.Context, cmd *process, st model.TorStatus) bool {
 	addr := net.JoinHostPort(st.OnionAddr, "80")
-	for range 2 {
+	for attemptNo := range 2 {
 		attempt, cancel := context.WithTimeout(ctx, 15*time.Second)
 		conn, err := dialSOCKS(attempt, st.SocksAddr, "tcp", addr)
 		cancel()
@@ -622,7 +638,15 @@ func (m *Manager) checkOnion(ctx context.Context, cmd *process, st model.TorStat
 		if changed || ctx.Err() != nil {
 			return true
 		}
-		m.forgetFailures()
+		if attemptNo == 1 {
+			break
+		}
+		// Refresh just this service, leaving other conversations on their circuits.
+		m.mu.Lock()
+		if m.cmd == cmd && m.status.OnionAddr == st.OnionAddr && m.ctrlConn != nil && m.serviceID != "" {
+			_, _ = askControl(m.ctrlConn, m.ctrlReader, "HSFETCH "+m.serviceID+"\r\n", 2*time.Second)
+		}
+		m.mu.Unlock()
 	}
 	return false
 }
@@ -959,11 +983,7 @@ func (m *Manager) DialContext(ctx context.Context, network string, addr string) 
 	if socks == "" {
 		return nil, errors.New("Tor SOCKS5 proxy is not running — enable Tor in Settings > Tor & Mesh P2P")
 	}
-	conn, err := dialSOCKS(ctx, socks, network, addr)
-	if err != nil && strings.Contains(addr, ".onion") {
-		go m.forgetFailures()
-	}
-	return conn, err
+	return dialSOCKS(ctx, socks, network, addr)
 }
 
 func dialSOCKS(ctx context.Context, socks, network, addr string) (net.Conn, error) {
@@ -972,18 +992,6 @@ func dialSOCKS(ctx context.Context, socks, network, addr string) (net.Conn, erro
 		return nil, err
 	}
 	return d.(proxy.ContextDialer).DialContext(ctx, network, addr)
-}
-
-// forgetFailures lets Tor look up onion addresses again. When it does not find one, it refuses to ask
-// the same directories for 15 minutes, which is too long for somebody who opened the app a moment ago.
-func (m *Manager) forgetFailures() {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	if m.ctrlConn == nil || !m.status.Bootstrapped || time.Since(m.lastForget) < 10*time.Second {
-		return
-	}
-	m.lastForget = time.Now()
-	_, _ = sendControlCmd(m.ctrlConn, m.ctrlReader, "SIGNAL NEWNYM\r\n")
 }
 
 // watchDescriptor notices when the directories have our onion address, so that others can find it.

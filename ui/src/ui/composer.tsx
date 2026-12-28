@@ -284,7 +284,7 @@ export function Composer({ s, ch, last, sent, closed: closed0 }: { s: Space; ch:
           <div class="composer-side">
             {left < 400 && <span class={cx('remain', left < 0 && 'over')}>{num(left)}</span>}
             {wait > 0 && <span class="slow" data-tip={t('chat.slow')}><Icon n="timer" size={14} />{length(wait)}</span>}
-            {(look.value === 'retro' || look.value === 'modern') && <span class="marks">{marks.map(([n, m, l]) => <IconBtn key={n} n={n} size={16} label={l} onPointerDown={(e) => e.preventDefault()} onClick={() => wrap(m)} />)}</span>}
+            {look.value === 'retro' && <span class="marks">{marks.map(([n, m, l]) => <IconBtn key={n} n={n} size={16} label={l} onPointerDown={(e) => e.preventDefault()} onClick={() => wrap(m)} />)}</span>}
             <IconBtn n="smile" label={t('emo.title')} onClick={(e) => openEmoji(e.currentTarget, s, (x) => writeIn(x, room), 'top', attach ? (d) => void send({ text: '', ...d }) : undefined)} />
             {empty && attach && <IconBtn n="mic" label={t('voice.record')} onClick={() => void record()} />}
             <button type="button" class="send" disabled={empty || busy || wait > 0} aria-label={t('msg.send')} data-tip={t('msg.send')}

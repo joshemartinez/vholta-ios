@@ -13,7 +13,7 @@ export const dmCh = 'dm';
 export const ready = signal(false); // Boot answered
 export const fatal = signal('');
 export const vault = signal<VaultState>({ new: true, locked: false, password: false, pin: 0, panic: false });
-const withStyle = (s: Settings): Settings => phone ? { ...s, style: 'vholta' } : s;
+const withStyle = (s: Settings): Settings => !phone && (s.style === 'retro' || s.style === 'irc') ? s : { ...s, style: 'vholta' };
 export const settings = signal<Settings>(withStyle({ style: 'vholta', theme: 'kordus', appearance: 'dark', language: '', fontSize: 15, ...last } as Settings));
 export const bootInfo = signal<Boot | null>(null);
 export const online = signal(false); // the engine is running and its snapshot is here

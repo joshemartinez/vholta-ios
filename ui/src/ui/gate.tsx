@@ -44,7 +44,7 @@ function Welcome() {
     setName(o?.name ?? '');
     setAvatar(o?.avatar || generateRandomAvatar(128));
     if (o) {
-      const style = ({ industrial: 'retro', modern: 'modern', irc: 'irc', retro: 'retro' } as Record<string, Look>)[o.look.uiStyle ?? ''];
+      const style = ({ industrial: 'retro', modern: 'vholta', irc: 'irc', retro: 'retro' } as Record<string, Look>)[o.look.uiStyle ?? ''];
       void changeSettings({
         ...(!phone && style ? { style } : {}), ...(o.look.theme ? { theme: o.look.theme } : {}), ...(o.look.themeAppearance ? { appearance: o.look.themeAppearance } : {}),
         ...(o.look.language ? { language: o.look.language } : {}), ...(o.look.appIcon ? { appIcon: o.look.appIcon } : {}),

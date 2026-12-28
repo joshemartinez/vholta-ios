@@ -124,9 +124,9 @@ type want struct {
 }
 
 type dialState struct {
-	next  time.Time
-	fails int
-	busy  bool
+	next   time.Time
+	fails  int
+	cancel context.CancelFunc
 }
 
 // Node keeps the links with other people and moves packets across the mesh.
@@ -210,6 +210,13 @@ func (n *Node) listen(host string, port int) (int, error) {
 func (n *Node) awake(host string) int {
 	n.mu.Lock()
 	ln := n.ln
+	// A dial started on the old network must not occupy a slot until its
+	// timeout or put the contact into backoff on the new network.
+	for _, d := range n.dials {
+		if d.cancel != nil {
+			d.cancel()
+		}
+	}
 	var all []*Link
 	for _, list := range n.links {
 		all = append(all, list...)
@@ -392,7 +399,12 @@ func (n *Node) Connect(ctx context.Context, user string, ep Endpoint) (*Link, er
 
 // Greet starts a link over a connection that is already open.
 func (n *Node) Greet(ctx context.Context, c net.Conn, user string, ep Endpoint) (*Link, error) {
+	stop := context.AfterFunc(ctx, func() { _ = c.Close() })
 	l, err := handshake(ctx, c, handshakeConfig{id: n.cfg.ID, device: n.cfg.Device, kind: ep.Kind, initiator: true, expect: user, mask: n.maskNow()})
+	if !stop() || ctx.Err() != nil {
+		_ = c.Close()
+		return nil, ctx.Err()
+	}
 	if err != nil {
 		_ = c.Close()
 		return nil, err
@@ -717,7 +729,7 @@ func (n *Node) poke() {
 func (n *Node) Retry(user string) {
 	n.mu.Lock()
 	for at, d := range n.dials {
-		if userOf(at) == user && !d.busy {
+		if userOf(at) == user && d.cancel == nil {
 			delete(n.dials, at)
 		}
 	}
@@ -728,7 +740,7 @@ func (n *Node) Retry(user string) {
 func (n *Node) RetryAll() {
 	n.mu.Lock()
 	for u, d := range n.dials {
-		if !d.busy {
+		if d.cancel == nil {
 			delete(n.dials, u)
 		}
 	}
@@ -776,13 +788,14 @@ func (n *Node) dialRound() {
 			d = &dialState{}
 			n.dials[at] = d
 		}
-		if d.busy || now.Before(d.next) {
+		if d.cancel != nil || now.Before(d.next) {
 			continue
 		}
-		d.busy = true
+		ctx, cancel := context.WithCancel(n.ctx)
+		d.cancel = cancel
 		n.nDial++
 		n.wg.Add(1)
-		go n.dialTarget(at, points, d)
+		go n.dialTarget(ctx, at, points, d)
 	}
 }
 
@@ -795,7 +808,7 @@ func trace(format string, args ...any) {
 	}
 }
 
-func (n *Node) dialTarget(at string, points []Endpoint, d *dialState) {
+func (n *Node) dialTarget(ctx context.Context, at string, points []Endpoint, d *dialState) {
 	defer n.wg.Done()
 	user := userOf(at)
 	sort.SliceStable(points, func(i, j int) bool { return kindRank(points[i].Kind) > kindRank(points[j].Kind) })
@@ -804,20 +817,27 @@ func (n *Node) dialTarget(at string, points []Endpoint, d *dialState) {
 	n.mu.Unlock()
 	ok := false
 	for _, p := range points {
-		ctx, cancel := context.WithTimeout(n.ctx, dialTimeout(p.Kind, fails))
+		attempt, cancel := context.WithTimeout(ctx, dialTimeout(p.Kind, fails))
 		began := time.Now()
-		_, err := n.Connect(ctx, user, p)
+		_, err := n.Connect(attempt, user, p)
 		cancel()
 		trace("dial %s %s: %v after %v", user[:4], p.Kind, err, time.Since(began).Round(time.Millisecond))
-		if err == nil || n.ctx.Err() != nil {
+		if err == nil || ctx.Err() != nil {
 			ok = true
 			break
 		}
 	}
 	n.mu.Lock()
 	n.nDial--
-	d.busy = false
-	if ok {
+	interrupted := ctx.Err() != nil
+	d.cancel()
+	d.cancel = nil
+	n.poke() // let the next waiting contact use the freed slot
+	if n.dials[at] != d {
+		n.mu.Unlock()
+		return
+	}
+	if ok || interrupted {
 		delete(n.dials, at)
 	} else {
 		d.next = time.Now().Add(backoff(d.fails))

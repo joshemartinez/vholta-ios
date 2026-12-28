@@ -53,6 +53,7 @@ type App struct {
 	punch     *netx.Puncher
 	netStop   context.CancelFunc
 	wakeCheck context.CancelFunc
+	lastWake  time.Time
 	linking   context.CancelFunc
 	calls     map[string]time.Time // neighbours called a moment ago
 	quit      bool
@@ -338,6 +339,7 @@ func (a *App) goOffline() {
 		a.wakeCheck()
 		a.wakeCheck = nil
 	}
+	a.lastWake = time.Time{}
 	e, near, stop, punch := a.eng, a.near, a.netStop, a.punch
 	a.eng, a.near, a.netStop, a.punch = nil, nil, nil, nil
 	for id, u := range a.uploads {
@@ -613,6 +615,13 @@ func (a *App) awake() {
 	if err != nil {
 		return
 	}
+	// iOS can report the same wake through the scene, the network and the
+	// clock. Do not cancel a fresh dial because a second notice arrived.
+	now := time.Now()
+	if now.Sub(a.lastWake) < time.Second {
+		return
+	}
+	a.lastWake = now
 	e.Awake()
 	a.mu.Lock()
 	if a.wakeCheck != nil {
@@ -638,7 +647,7 @@ func (a *App) awake() {
 		if !set.Tor || ctx.Err() != nil {
 			return
 		}
-		alive := a.tor.Woke(ctx, e.Port())
+		alive := a.tor.Resume(ctx, e.Port())
 		a.life.Lock()
 		defer a.life.Unlock()
 		if ctx.Err() != nil || !a.settings().Tor {

@@ -290,7 +290,7 @@
     .chat .top-name { flex-basis: 60px; }
     .chat .top-name > .chip:not([class*=link-]) { font-size: 0; gap: 0; }
     .chat .top-name > .av, .chat .top-name > .sico { display: none; }
-    &:is([data-look=vholta], [data-look=modern]) .msg { grid-template-columns: 50px minmax(0, 1fr); }
+    &[data-look=vholta] .msg { grid-template-columns: 50px minmax(0, 1fr); }
     .msg-av .av { width: 32px !important; height: 32px !important; }
     .voice, .fcard { padding-inline: 8px; }
     .player { gap: 5px; flex-wrap: wrap; }

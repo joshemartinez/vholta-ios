@@ -20,7 +20,7 @@ function raise(): void {
 }
 
 const SPIN = 1200; // one turn of the ring, as in splash.css
-const lasts: Record<Look, number> = { vholta: 2 * SPIN, modern: 3300, retro: 2900, irc: 2900 };
+const lasts: Record<Look, number> = { vholta: 2 * SPIN, retro: 2900, irc: 2900 };
 const still = () => document.hidden || settings.peek().motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const tips: Key[] = ['tip.server', 'tip.away', 'tip.near', 'tip.sure', 'tip.rescue', 'tip.devices', 'tip.keys', ...(phone ? [] : ['tip.jump', 'tip.drop', 'tip.edit'] as Key[])];
@@ -71,7 +71,7 @@ function Act({ look: l }: { look: Look }) {
   const words = <p class="boot-tip" key={String(slow)}>{t(slow ? 'boot.slow' : tip)}</p>;
   return (
     <div class="boot-stage" aria-hidden="true">
-      {l === 'vholta' ? <Rings /> : l === 'modern' ? <Lockup /> : l === 'retro' ? <Meter part={part} /> : <Motd part={part} />}
+      {l === 'vholta' ? <Rings /> : l === 'retro' ? <Meter part={part} /> : <Motd part={part} />}
       {words}
     </div>
   );
@@ -92,27 +92,6 @@ const Rings = () => (
     <g class="b-inner">{INNER.map((d) => <path key={d} d={d} />)}<path d={BAR} clip-path="url(#b-in)" /></g>
     <path class="b-head" d={HEAD} />
     <g class="b-eyes"><Eyes /></g>
-  </svg>
-);
-
-/** Modern: both rings turn until they fit, and the name comes out from behind. */
-const Lockup = () => (
-  <svg class="boot-lockup" viewBox="0 0 3617 1024">
-    <defs>
-      <linearGradient id="b-metal" x1="180" y1="100" x2="820" y2="920" gradientUnits="userSpaceOnUse"><stop offset="0" class="b-m1" /><stop offset=".42" class="b-m2" /><stop offset=".78" class="b-m3" /><stop offset="1" class="b-m4" /></linearGradient>
-      <linearGradient id="b-name" x1="1213" y1="120" x2="3000" y2="1500" gradientUnits="userSpaceOnUse"><stop offset="0" class="b-m1" /><stop offset=".42" class="b-m2" /><stop offset=".9" class="b-m3" /></linearGradient>
-      <clipPath id="b-in"><circle cx="512" cy="512" r="285" /></clipPath>
-      <mask id="b-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
-        <g fill="none" stroke="#fff" stroke-width="61">
-          <path class="b-outer" d={OUTER} stroke-width="80" />
-          <g class="b-inner">{INNER.map((d) => <path key={d} d={d} />)}</g>
-          <g clip-path="url(#b-in)"><path class="b-bar" d={BAR} /></g>
-        </g>
-        <g class="b-tilt"><path d={HEAD} fill="#fff" /><Eyes /></g>
-      </mask>
-    </defs>
-    <text class="b-name" x="1213" y="778" textLength="2300" fill="url(#b-name)">Vholta</text>
-    <g class="b-slide"><rect width="1024" height="1024" fill="url(#b-metal)" mask="url(#b-mark)" /></g>
   </svg>
 );
 

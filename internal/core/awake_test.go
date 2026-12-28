@@ -1,12 +1,54 @@
 package core
 
 import (
+	"context"
 	"fmt"
+	"io"
 	"net"
 	"sync/atomic"
 	"testing"
 	"time"
 )
+
+func TestAwakeReleasesPendingDial(t *testing.T) {
+	peer := mustID(t).ID
+	started := make(chan struct{})
+	n := newNode(NodeConfig{
+		ID: mustID(t),
+		Targets: func() []Target {
+			return []Target{{User: peer, Points: []Endpoint{{KindTor, "peer.onion:80"}}}}
+		},
+		DialTor: func(context.Context, string) (net.Conn, error) {
+			client, server := net.Pipe()
+			go func() {
+				defer server.Close()
+				var first [1]byte
+				if _, err := io.ReadFull(server, first[:]); err != nil {
+					return
+				}
+				close(started)
+				_, _ = io.Copy(io.Discard, server)
+			}()
+			return client, nil
+		},
+	})
+	defer n.close()
+	if _, err := n.listen("127.0.0.1", 0); err != nil {
+		t.Fatal(err)
+	}
+	n.dialRound()
+	select {
+	case <-started:
+	case <-time.After(time.Second):
+		t.Fatal("the handshake did not start")
+	}
+	n.awake("127.0.0.1")
+	until(t, "the previous network releases the dial slot", func() bool {
+		n.mu.Lock()
+		defer n.mu.Unlock()
+		return n.dials[peer] == nil && n.nDial == 0
+	})
+}
 
 // A phone freezes the app for a while: when it runs again its door is gone and some of its links are
 // dead, though nothing told it so.
