@@ -554,19 +554,25 @@ func (m *Manager) bootstrapWatchdog(ctx context.Context, cmd *process, transport
 }
 
 // The embedded Tor can lose its descriptor event during a network transition.
-// Give the directories time to respond before checking the service directly.
+// A bridge may also take longer to publish than to bootstrap. Keep checking
+// the current service with a bounded backoff, even if it is still being added.
 func (m *Manager) checkPublication(ctx context.Context, cmd *process) {
-	select {
-	case <-ctx.Done():
-		return
-	case <-time.After(25 * time.Second):
-	}
-	m.mu.Lock()
-	st := m.status
-	current := m.cmd == cmd && !st.Published && st.OnionAddr != ""
-	m.mu.Unlock()
-	if current {
-		m.checkOnion(ctx, cmd, st)
+	for delay := 10 * time.Second; ; delay = min(2*delay, time.Minute) {
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(delay):
+		}
+		m.mu.Lock()
+		st := m.status
+		current := m.cmd == cmd && !st.Published
+		m.mu.Unlock()
+		if !current {
+			return
+		}
+		if st.OnionAddr != "" && m.checkOnion(ctx, cmd, st) {
+			return
+		}
 	}
 }
 

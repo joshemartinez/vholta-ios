@@ -440,7 +440,19 @@ await step('frozen in the background, it comes back', async () => {
   await ask('Send', dm, 'dm', { text: 'y otro al volver' });
   await until(async () => JSON.stringify(await space(dm)).includes('otro al volver'), 'a message after coming back', 20000);
   const tor = await until(async () => { const t = (await boot()).tor; return t.bootstrapped && t; }, 'Tor again', 120000), back = Math.round((Date.now() - t0) / 1000);
-  await until(async () => (await boot()).tor.published, 'the onion address again', 120000);
+  const published = await until(async () => {
+    const state = (await boot()).tor;
+    return state.published && state.onionAddr && state;
+  }, 'the onion address again', 120000).catch(async (err) => {
+    const state = (await boot()).tor;
+    console.log('Tor after wake', JSON.stringify({
+      transport: state.transport, running: state.running, progress: state.progress,
+      address: !!state.onionAddr, published: state.published, error: state.error,
+      attempt: state.attempt, seconds, back,
+    }));
+    throw err;
+  });
+  if (!published.bootstrapped) throw Error('Tor lost its circuit after publishing');
   phone.shot('13-back');
   return { seconds, tor: back, onion: Math.round((Date.now() - t0) / 1000), transport: tor.transport };
 });
